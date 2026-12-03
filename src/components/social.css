@@ -1193,7 +1193,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 0.25rem;
+  /* Sits close to the top edge; the head below it tightens to match. */
+  margin-top: -0.5rem;
+}
+.profile-bar + .profile-head {
+  padding-top: 0.75rem;
 }
 .profile-bar .glass-button {
   border: 0;
@@ -1226,7 +1230,7 @@
   line-height: 1.1;
 }
 .settings-note {
-  margin-top: -0.75rem;
+  margin-top: -0.5rem;
   font-size: 0.9375rem;
   color: var(--graphite);
 }
