@@ -45,12 +45,12 @@ export function PostPage({ post }: { post: Post }) {
     <>
       <article className={`post-page post-${post.kind}`}>
         <PostHead post={post} />
-        {life ? null : (
-          <div className="post-page-heading">
-            <h1>{post.title}</h1>
-            {post.caption ? <p className="post-lead">{post.caption}</p> : null}
-          </div>
-        )}
+        {/* The title always sits above the pictures. Photos and videos keep
+            their description below them, like the feed. */}
+        <div className="post-page-heading">
+          {post.title ? <h1>{post.title}</h1> : <h1 className="sr-only">{postTitle(post)}</h1>}
+          {post.caption && !life ? <p className="post-lead">{post.caption}</p> : null}
+        </div>
         <Media post={post} onDoubleTap={like} eager />
         {facts.length || d.liveUrl || d.sourceUrl ? (
           <section className="facts-card" aria-label="Project information">
@@ -83,12 +83,7 @@ export function PostPage({ post }: { post: Post }) {
           </section>
         ) : null}
         <Actions post={post} />
-        {life ? (
-          <div className="post-page-heading">
-            <h1>{postTitle(post)}</h1>
-            {post.caption && post.title ? <p className="post-lead">{post.caption}</p> : null}
-          </div>
-        ) : null}
+        {life && post.caption ? <p className="post-lead post-caption-below">{post.caption}</p> : null}
         <Tags post={post} />
         {post.html ? (
           <div className="prose post-body" dangerouslySetInnerHTML={{ __html: post.html }} />

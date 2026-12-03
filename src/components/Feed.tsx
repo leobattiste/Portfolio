@@ -4,6 +4,7 @@ import {
   useState,
   type CSSProperties,
   type PointerEvent,
+  type MouseEvent,
 } from "react";
 import type { Post } from "@/types";
 import {
@@ -126,12 +127,10 @@ export function PostHead({ post, onTag }: { post: Post; onTag?: (tag: string) =>
 /* Pictures and video: swipe or use the arrows; double-tap to like. */
 export function Media({
   post,
-  open,
   onDoubleTap,
   eager = false,
 }: {
   post: Post;
-  open?: string;
   onDoubleTap?: () => void;
   eager?: boolean;
 }) {
@@ -152,21 +151,20 @@ export function Media({
     tap.current.x = e.clientX;
     tap.current.y = e.clientY;
   }
+  // Tapping a picture never leaves the feed: a double tap likes it, and a
+  // video's own controls take its taps.
   function up(e: PointerEvent) {
     const t = tap.current;
     if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10) return;
-    if ((e.target as HTMLElement).closest("button")) return;
-    if (open && e.pointerType === "mouse") return void location.assign(open);
+    if ((e.target as HTMLElement).closest("button, video")) return;
     const now = Date.now();
     if (now - t.at < 320) {
-      clearTimeout(t.timer);
       t.at = 0;
       onDoubleTap?.();
       setBurst((b) => b + 1);
       return;
     }
     t.at = now;
-    if (open) t.timer = window.setTimeout(() => location.assign(open), 320);
   }
   return (
     <div
@@ -187,13 +185,17 @@ export function Media({
           <figure className="slide" key={m.src + i}>
             {isVideo(m.src) ? (
               <video
-                src={media(m.src)}
-                muted
-                loop
-                autoPlay
+                // #t=0.1 shows the first frame before it plays (iOS shows black otherwise).
+                src={`${media(m.src)}#t=0.1`}
+                controls
                 playsInline
                 preload="metadata"
                 aria-label={m.alt || undefined}
+                onPlay={(e) => {
+                  // One video plays at a time.
+                  for (const v of document.querySelectorAll("video"))
+                    if (v !== e.currentTarget) v.pause();
+                }}
               />
             ) : (
               <img
@@ -292,28 +294,24 @@ export function PostCard({
 }) {
   const open = postHref(post);
   const { like } = useLike(post);
-  const life = isMediaKind(post.kind);
+  // Anywhere on the card opens the post, except the pictures, links and buttons.
+  function openFromCard(e: MouseEvent) {
+    if (!open || e.defaultPrevented) return;
+    const target = e.target as HTMLElement;
+    if (target.closest("a, button, video, input, .media")) return;
+    if (window.getSelection()?.toString()) return;
+    location.assign(open);
+  }
   return (
-    <article className={`post post-${post.kind}`}>
+    <article className={`post post-${post.kind}`} onClick={openFromCard}>
       <PostHead post={post} onTag={onTag} />
-      {life ? null : (
+      {post.title ? (
         <a className="post-title" href={open}>
           <h2>{post.title}</h2>
         </a>
-      )}
-      <Media post={post} open={open} onDoubleTap={like} eager={eager} />
-      {life ? (
-        <div className="post-caption">
-          {post.title ? (
-            <h2>
-              <a href={open}>{post.title}</a>
-            </h2>
-          ) : null}{" "}
-          <p>{post.caption}</p>
-        </div>
-      ) : post.caption ? (
-        <p className="post-caption">{post.caption}</p>
       ) : null}
+      <Media post={post} onDoubleTap={like} eager={eager} />
+      {post.caption ? <p className="post-caption">{post.caption}</p> : null}
       <Tags post={post} onTag={onTag} />
       <Actions post={post} open={open} />
     </article>

@@ -44,8 +44,9 @@ Glass is for controls that float over content: the bars, the feed filter, the co
 
 - **Projects:** title first, then the cover, caption, hashtags and "Read case study".
 - **Writings:** title first, read time in the byline, no picture needed.
-- **Photos, Videos** (and older posts): picture first, the title in bold at the start of the caption.
-- Pictures are framed between 4:5 and 1.91:1, set by the first one. Swipe or use the arrows; double-tap to like.
+- **Photos, Videos** (and older posts): the title (optional) above, the pictures, then the description.
+- Tapping a picture or video stays in the feed (double-tap a photo to like it; videos have their own controls, with sound). Tapping anywhere else on the card opens the post.
+- Pictures are framed between 4:5 and 1.91:1, set by the first one. Swipe or use the arrows.
 - The feed filter is All, Projects, Writings, Photos and Videos, in plain words; on a phone the five share one row. Hashtags live only on posts; tapping one filters the feed to it and adds a chip that clears it. The choice is kept in the address (`/?tag=journal`).
 - The pinned post (the welcome) leads with its title when it has no picture.
 
