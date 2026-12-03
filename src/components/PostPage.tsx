@@ -7,9 +7,20 @@ import { Icon, Link01Icon, Github01Icon } from "./Icon";
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
 /* Posts that share the most hashtags come first, then the newest. */
+const moreHeading = {
+  journal: "Read from the journal",
+  work: "Explore other case studies",
+  life: "Discover others",
+} as const;
+
 function related(post: Post, posts: Post[]) {
   return posts
-    .filter((p) => p.slug !== post.slug && !p.pinned)
+    .filter(
+      (p) =>
+        p.slug !== post.slug &&
+        !p.pinned &&
+        (post.kind === "life" || p.kind === post.kind),
+    )
     .map((p) => ({ p, shared: p.tags.filter((t) => post.tags.includes(t)).length }))
     .sort((a, b) => b.shared - a.shared || b.p.date.localeCompare(a.p.date))
     .slice(0, 3)
@@ -83,7 +94,7 @@ export function PostPage({ post }: { post: Post }) {
       </article>
       {more.length ? (
         <section className="related" aria-labelledby="more-heading">
-          <h2 id="more-heading">More posts</h2>
+          <h2 id="more-heading">{moreHeading[post.kind]}</h2>
           <div className="feed">
             {more.map((p) => (
               <PostCard key={p.slug} post={p} />
