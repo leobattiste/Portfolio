@@ -1189,9 +1189,22 @@
   margin: 0.25rem 0 0.75rem;
   text-decoration: none;
 }
-.profile-gear {
-  margin-left: auto;
+.profile-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.25rem;
+}
+.profile-bar .glass-button {
+  border: 0;
+  padding: 0;
+  font: inherit;
   text-decoration: none;
+  cursor: pointer;
+}
+.profile-bar .glass-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 .settings {
   display: grid;

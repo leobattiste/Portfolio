@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { site, href, useContent } from "@/lib/site";
 import { Avatar } from "./Layout";
-import { Icon, Location01Icon, Settings01Icon } from "./Icon";
+import { Icon, Location01Icon, Settings01Icon, Share08Icon } from "./Icon";
+import { shareLink } from "@/lib/social";
 
 const tabs = [
   { id: "bio", label: "Biography" },
@@ -19,6 +20,23 @@ export function Profile() {
   const approach = (about.approach || []).filter((a) => a.trim());
   return (
     <div className="profile">
+      <header className="profile-bar">
+        <a
+          className="glass glass-button"
+          href={href("/settings/")}
+          aria-label="Settings"
+        >
+          <Icon icon={Settings01Icon} size={20} />
+        </a>
+        <button
+          type="button"
+          className="glass glass-button"
+          aria-label="Share profile"
+          onClick={() => shareLink(site.name, "/profile/", site.role)}
+        >
+          <Icon icon={Share08Icon} size={20} />
+        </button>
+      </header>
       <section className="profile-head">
         <Avatar size={92} />
         <div>
@@ -31,13 +49,6 @@ export function Profile() {
             </p>
           ) : null}
         </div>
-        <a
-          className="profile-gear glass glass-button"
-          href={href("/settings/")}
-          aria-label="Settings"
-        >
-          <Icon icon={Settings01Icon} size={20} />
-        </a>
       </section>
       <div className="profile-tabs" role="tablist" aria-label="About">
         {tabs

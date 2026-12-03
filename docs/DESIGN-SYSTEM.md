@@ -66,7 +66,9 @@ All motion answers an action. `prefers-reduced-motion` turns transitions off.
 
 ## Settings
 
-The gear on the Profile page opens `/settings/`, a page with a top back button (it returns to the page you came from, or to Profile). Choices live in this browser only (`localStorage["leo-settings"]`, code in `src/lib/settings.ts`) and are never sent to the database.
+The Profile page has a header row: the gear (left) opens `/settings/` and the share button (right) shares the profile link.
+
+The settings page, a page with a top back button (it returns to the page you came from, or to Profile). Choices live in this browser only (`localStorage["leo-settings"]`, code in `src/lib/settings.ts`) and are never sent to the database.
 
 | Setting | Default | Effect |
 | --- | --- | --- |
