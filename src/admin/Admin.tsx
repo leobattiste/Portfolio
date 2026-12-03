@@ -1226,7 +1226,6 @@ function Insights() {
       .then(({ data }) => {
         const map: Record<string, string> = {
           "/": "Feed",
-          "/search/": "Explore",
           "/dm/": "DM",
           "/profile/": "Profile",
           "/privacy/": "Privacy",

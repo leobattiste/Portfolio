@@ -3,7 +3,6 @@ import { ContentProvider, useContent, getPage, site, href } from "@/lib/site";
 import { Layout } from "@/components/Layout";
 import { Feed } from "@/components/Feed";
 import { PostPage } from "@/components/PostPage";
-import { Explore } from "@/components/Explore";
 import { Messages } from "@/components/Messages";
 import { Profile } from "@/components/Profile";
 import { AspectRatio } from "@/components/Experiments";
@@ -17,10 +16,6 @@ function NotFound() {
         It may have moved when the site became a feed. Start again from the{" "}
         <a className="link" href={href("/")}>
           feed
-        </a>
-        , or search for it in{" "}
-        <a className="link" href={href("/search/")}>
-          Explore
         </a>
         .
       </p>
@@ -37,7 +32,6 @@ function Site({ path }: { path: string }) {
   }, [path, content]);
   let page;
   if (path === "/") page = <Feed />;
-  else if (path === "/search/") page = <Explore />;
   else if (path === "/dm/") page = <Messages />;
   else if (path === "/profile/") page = <Profile />;
   else if (path === "/studio/aspect-ratio/") page = <AspectRatio />;

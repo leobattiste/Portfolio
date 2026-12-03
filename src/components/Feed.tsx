@@ -3,7 +3,6 @@ import {
   useRef,
   useState,
   type CSSProperties,
-  type MouseEvent,
   type PointerEvent,
 } from "react";
 import type { Post } from "@/types";
@@ -19,7 +18,7 @@ import {
   useContent,
 } from "@/lib/site";
 import { useLike, share } from "@/lib/social";
-import { allTags, matches, kinds } from "../content-model.mjs";
+import { matches } from "../content-model.mjs";
 import { AspectRatioArt } from "./Experiments";
 import { Avatar } from "./Layout";
 import {
@@ -32,6 +31,7 @@ import {
   Briefcase01Icon,
   BookOpen01Icon,
   Camera01Icon,
+  Cancel01Icon,
 } from "./Icon";
 
 export const kindIcon = {
@@ -327,7 +327,7 @@ export function PostCard({
   );
 }
 
-/* A square for the Explore and Profile grids. */
+/* A square for the Profile grid and related posts. */
 export function Tile({ post }: { post: Post }) {
   const picture = post.media.find((m) => !isVideo(m.src));
   return (
@@ -353,42 +353,47 @@ export function Tile({ post }: { post: Post }) {
   );
 }
 
-/* Chips across the top: kinds first, then every hashtag in use. */
-function TagBar({
-  posts,
+/* All, Work, Journal. A hashtag picked on a post shows as one more chip,
+   which clears the filter when pressed. */
+const sections = [
+  { id: "", label: "All" },
+  { id: "work", label: "Work" },
+  { id: "journal", label: "Journal" },
+];
+function FilterBar({
   chosen,
-  onToggle,
-  onClear,
+  onPick,
 }: {
-  posts: Post[];
   chosen: string[];
-  onToggle: (tag: string) => void;
-  onClear: () => void;
+  onPick: (tags: string[]) => void;
 }) {
-  const used = kinds.filter((k) => posts.some((p) => p.kind === k));
-  const tags = [...used, ...allTags(posts).map((t) => t.tag)];
+  const tag = chosen.length === 1 && !sections.some((x) => x.id === chosen[0]) ? chosen[0] : "";
   return (
-    <div className="tagbar" role="group" aria-label="Filter by hashtag">
+    <div className="tagbar" role="group" aria-label="Show">
       <div className="tagbar-track">
-        <button
-          type="button"
-          className="tag-chip glass"
-          aria-pressed={!chosen.length}
-          onClick={onClear}
-        >
-          All
-        </button>
-        {tags.map((t) => (
+        {sections.map((x) => (
           <button
-            key={t}
+            key={x.label}
             type="button"
             className="tag-chip glass"
-            aria-pressed={chosen.includes(t)}
-            onClick={() => onToggle(t)}
+            aria-pressed={x.id ? chosen.length === 1 && chosen[0] === x.id : !chosen.length}
+            onClick={() => onPick(x.id ? [x.id] : [])}
           >
-            #{t}
+            {x.label}
           </button>
         ))}
+        {tag ? (
+          <button
+            type="button"
+            className="tag-chip glass"
+            aria-pressed="true"
+            aria-label={`#${tag}, show everything instead`}
+            onClick={() => onPick([])}
+          >
+            #{tag}
+            <Icon icon={Cancel01Icon} size={14} stroke={2} />
+          </button>
+        ) : null}
       </div>
     </div>
   );
@@ -418,46 +423,19 @@ export function Feed() {
     for (const t of next) url.searchParams.append("tag", t);
     history.replaceState(history.state, "", url);
   }
-  const toggle = (tag: string) =>
-    update(chosen.includes(tag) ? chosen.filter((t) => t !== tag) : [...chosen, tag]);
   function pick(tag: string) {
     update([tag]);
     const top = list.current?.getBoundingClientRect().top;
     if (top !== undefined && top < 0)
       window.scrollBy({ top: top - 120, behavior: "smooth" });
   }
-  const go = (tags: string[]) => (e: MouseEvent) => {
-    e.preventDefault();
-    update(tags);
-    document.querySelector(".tagbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
   const shown = posts.filter((p) => matches(p, chosen));
   return (
     <>
-      <section className="feed-intro">
-        <a className="feed-avatar" href={href("/profile/")} aria-label="Profile">
-          <Avatar size={56} />
-        </a>
-        <h1 className="statement">
-          I’m {site.name}, a {site.role.toLowerCase()} based in {site.location}.
-        </h1>
-        <p>
-          I enjoy creating digital products that solve everyday problems and bring
-          people together.
-        </p>
-        <p>
-          Explore my{" "}
-          <a href={href("/?tag=work&tag=playground")} onClick={go(["work", "playground"])}>
-            studio
-          </a>
-          , or read what’s on my mind in the{" "}
-          <a href={href("/?tag=journal")} onClick={go(["journal"])}>
-            journal
-          </a>
-          .
-        </p>
-      </section>
-      <TagBar posts={posts} chosen={chosen} onToggle={toggle} onClear={() => update([])} />
+      <h1 className="sr-only">
+        {site.name}, {site.role.toLowerCase()} in {site.location}
+      </h1>
+      <FilterBar chosen={chosen} onPick={update} />
       <div className="feed" ref={list}>
         <h2 className="sr-only">Posts</h2>
         {shown.map((p, i) => (
@@ -465,7 +443,7 @@ export function Feed() {
         ))}
         {!shown.length ? (
           <div className="empty">
-            <p>Nothing tagged {chosen.map((t) => `#${t}`).join(" or ")} yet.</p>
+            <p>Nothing here yet.</p>
             <button type="button" className="pill" onClick={() => update([])}>
               Show everything
             </button>

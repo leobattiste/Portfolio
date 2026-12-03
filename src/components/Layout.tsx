@@ -4,7 +4,6 @@ import { recordView } from "@/lib/backend";
 import {
   Icon,
   Home01Icon,
-  Search01Icon,
   BubbleChatIcon,
   DarkModeIcon,
   ArrowLeft01Icon,
@@ -19,15 +18,13 @@ const tabs = [
   { id: "profile", label: "Profile", path: "/profile/", icon: null },
 ] as const;
 const sectionOf = (path: string) =>
-  path === "/search/"
-    ? "search"
-    : path === "/dm/"
+  path === "/dm/"
       ? "dm"
       : ["/profile/", "/privacy/", "/terms/"].includes(path)
         ? "profile"
         : "feed";
 const isTabPage = (path: string) =>
-  ["/", "/search/", "/dm/", "/profile/"].includes(path);
+  ["/", "/dm/", "/profile/"].includes(path);
 
 export function Avatar({ size = 32 }: { size?: number }) {
   const { about } = useContent();
@@ -216,14 +213,6 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
             </a>
           ))}
         </div>
-        <a
-          className="tab-search glass glass-lens"
-          href={href("/search/")}
-          aria-label="Explore"
-          aria-current={section === "search" ? "page" : undefined}
-        >
-          <Icon icon={Search01Icon} size={24} />
-        </a>
       </nav>
       <Toast />
       <GlassFilter />

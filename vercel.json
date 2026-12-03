@@ -7,12 +7,12 @@
   "redirects": [
     {
       "source": "/studio",
-      "destination": "/?tag=work&tag=playground",
+      "destination": "/?tag=work",
       "permanent": true
     },
     {
       "source": "/studio/",
-      "destination": "/?tag=work&tag=playground",
+      "destination": "/?tag=work",
       "permanent": true
     },
     {
@@ -103,6 +103,16 @@
     {
       "source": "/studio/:slug((?!aspect-ratio)[^/]+)/",
       "destination": "/p/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/search",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/search/",
+      "destination": "/",
       "permanent": true
     }
   ]

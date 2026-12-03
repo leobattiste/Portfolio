@@ -10,7 +10,7 @@ type Bubble = { from: "leo" | "you"; text: string; status?: string };
 const opening: Bubble[] = [
   {
     from: "leo",
-    text: "Want to work together, have a question, or just want to say hi? Send me a message.",
+    text: "Interested in working together, have a question, or just want to say hi? Feel free to send me a message.",
   },
   { from: "leo", text: "Start with your email, so I can write back." },
 ];
@@ -32,6 +32,22 @@ export function Messages() {
   const field = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const started = useRef(false);
+  // The opening messages arrive one by one, with typing dots, as if just sent.
+  // Before scripts run they're all there (a CSS rule only hides [data-wait] once JS is on).
+  const [arrived, setArrived] = useState(0);
+  const [typing, setTyping] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setArrived(opening.length);
+      return;
+    }
+    const timers = [window.setTimeout(() => setTyping(true), 350)];
+    opening.forEach((_, i) =>
+      timers.push(window.setTimeout(() => setArrived(i + 1), 1300 + i * 1500)),
+    );
+    timers.push(window.setTimeout(() => setTyping(false), 1300 + (opening.length - 1) * 1500));
+    return () => timers.forEach(clearTimeout);
+  }, []);
 
   useEffect(() => {
     if (!started.current) {
@@ -118,8 +134,15 @@ export function Messages() {
         <p>{site.role}, replies by email</p>
       </header>
       <div className="thread" role="log" aria-live="polite" aria-label="Conversation">
+        <p className="thread-time" data-wait={arrived ? undefined : ""}>
+          Just now
+        </p>
         {thread.map((b, i) => (
-          <div key={i} className={`bubble-row from-${b.from}`}>
+          <div
+            key={i}
+            className={`bubble-row from-${b.from}`}
+            data-wait={i < opening.length && i >= arrived ? "" : undefined}
+          >
             <p className="bubble">{b.text}</p>
             {b.status ? (
               <span className="bubble-status">
@@ -129,6 +152,15 @@ export function Messages() {
             ) : null}
           </div>
         ))}
+        {typing && arrived < opening.length ? (
+          <div className="bubble-row from-leo">
+            <p className="bubble typing" aria-label="Typing">
+              <i />
+              <i />
+              <i />
+            </p>
+          </div>
+        ) : null}
         {step === "sending" ? (
           <div className="bubble-row from-leo">
             <p className="bubble typing" aria-label="Sending">

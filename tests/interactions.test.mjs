@@ -103,22 +103,30 @@ test("Feed filters, likes, theme, the Aspect ratio experiment and DM work togeth
     assert.ok(posts().length >= 3, "the feed shows every kind of post");
     assert.ok(posts()[0].querySelector(".post-pin"), "the pinned post comes first");
 
-    // Hashtag chips filter in place and keep the filter in the address.
-    await click(chip("#journal"));
-    assert.equal(chip("#journal").getAttribute("aria-pressed"), "true");
+    assert.match(posts()[0].textContent, /Welcome to my small corner of the internet/);
+    assert.deepEqual(
+      [...document.querySelectorAll(".tagbar button")].map((b) => b.textContent.trim()),
+      ["All", "Work", "Journal"],
+      "the filter is plain words, not hashtags",
+    );
+
+    // The filter works in place and keeps its choice in the address.
+    await click(chip("Journal"));
+    assert.equal(chip("Journal").getAttribute("aria-pressed"), "true");
     assert.ok(posts().length > 0 && posts().every((p) => p.classList.contains("post-journal")));
     assert.equal(new URL(location.href).searchParams.getAll("tag").join(), "journal");
-    await click(chip("#film"));
-    assert.ok(posts().some((p) => p.classList.contains("post-work")), "chips combine: journal or film");
+    await click(chip("Work"));
+    assert.ok(posts().every((p) => p.classList.contains("post-work")));
     await click(chip("All"));
     assert.equal(location.search, "");
-    // A hashtag on a card narrows the feed to that tag alone.
+    // A hashtag on a post narrows the feed to it and appears as a chip that clears it.
     await click(document.querySelector('.feed .tags a[href="/?tag=playground"]'));
     assert.equal(posts().length, 1);
-    await click(chip("All"));
+    await click(chip("#playground"));
+    assert.equal(location.search, "");
 
     // Likes: the heart fills and the post is remembered in this browser only.
-    const heart = posts()[0].querySelector(".like");
+    const heart = posts().find((p) => p.querySelector("h2")?.textContent === "Pheelm").querySelector(".like");
     await click(heart);
     assert.equal(heart.getAttribute("aria-pressed"), "true");
     assert.ok(JSON.parse(localStorage.getItem("leo-likes")).includes("pheelm"));
@@ -157,7 +165,7 @@ test("Feed filters, likes, theme, the Aspect ratio experiment and DM work togeth
       await click(document.querySelector(".send"));
     };
     const bubbles = () => [...document.querySelectorAll(".bubble")].map((b) => b.textContent);
-    assert.match(bubbles()[0], /work together/);
+    assert.match(bubbles()[0], /working together/);
     assert.match(bubbles()[1], /email/);
     await send("not an email");
     assert.match(document.querySelector(".dm-problem").textContent, /doesn’t look like an email/);

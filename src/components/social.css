@@ -230,24 +230,10 @@
     0 0 0 1.5px var(--paper),
     0 0 0 3px var(--ink);
 }
-.tab-search {
-  display: grid;
-  place-items: center;
-  width: var(--bar);
-  height: var(--bar);
-  border-radius: 50%;
-  color: color-mix(in srgb, var(--ink) 68%, transparent);
-}
-.tab-search[aria-current="page"],
-.tab-search:hover {
-  color: var(--ink);
-}
-.tab:active,
-.tab-search:active {
+.tab:active {
   transform: scale(0.94);
 }
-.tab,
-.tab-search {
+.tab {
   transition:
     color 0.2s,
     transform 0.3s var(--ease);
@@ -326,36 +312,6 @@
 }
 
 /* Feed -------------------------------------------------------------- */
-.feed-intro {
-  padding: 0.75rem 0.25rem 1.25rem;
-}
-.feed-avatar {
-  display: inline-block;
-  margin-bottom: 0.75rem;
-  border-radius: 50%;
-}
-.feed-intro .statement {
-  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
-}
-.feed-intro p {
-  margin-top: 0.625rem;
-  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
-  line-height: 1.5;
-  color: var(--graphite);
-  max-width: 34rem;
-  text-wrap: pretty;
-}
-.feed-intro p a {
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.2em;
-  text-decoration-color: var(--marigold);
-}
 .tagbar {
   position: sticky;
   top: calc(3.75rem + env(safe-area-inset-top));
@@ -377,6 +333,7 @@
 }
 .tagbar-track {
   position: relative;
+  padding-top: 0.5rem !important;
   display: flex;
   gap: 0.5rem;
   overflow-x: auto;
@@ -874,80 +831,6 @@
   font-weight: 650;
 }
 
-/* Explore ----------------------------------------------------------- */
-.search {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  height: 3rem;
-  padding: 0 0.5rem 0 1rem;
-  border-radius: 999px;
-  color: var(--graphite);
-}
-.search input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  border: 0;
-  background: none;
-  outline: none;
-  font-size: 1.0625rem;
-  color: var(--ink);
-}
-.search input::-webkit-search-cancel-button {
-  display: none;
-}
-.search:focus-within {
-  box-shadow:
-    var(--glass-shade),
-    inset 0 0 0 1.5px var(--ink);
-}
-.search button {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: var(--wash);
-}
-.tag-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.results-count {
-  margin: 1.25rem 0.25rem 0.5rem;
-  font-size: 0.875rem;
-  color: var(--graphite);
-}
-.results a {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.625rem 0.5rem;
-  border-radius: 1rem;
-}
-.results a:hover {
-  background: var(--wash);
-}
-.result-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: var(--wash);
-}
-.results strong {
-  display: block;
-  font-weight: 600;
-}
-.results small {
-  font-size: 0.8125rem;
-  color: var(--graphite);
-}
-
 /* DM ---------------------------------------------------------------- */
 .dm {
   display: flex;
@@ -969,6 +852,17 @@
 }
 .dm-head p {
   font-size: 0.875rem;
+  color: var(--graphite);
+}
+/* With scripts on, opening messages wait for their turn to arrive. */
+:root[data-theme] .thread [data-wait] {
+  display: none;
+}
+.thread-time {
+  align-self: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
   color: var(--graphite);
 }
 .thread {
@@ -1284,4 +1178,18 @@
   .burst {
     animation-duration: 0.6s;
   }
+}
+
+/* A life post with no picture (like the pinned welcome) leads with its title. */
+.post-life:not(:has(.media)) .post-caption h2 {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 1.3125rem;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.post-life:not(:has(.media)) .post-caption p {
+  display: block;
+  font-size: 1rem;
 }

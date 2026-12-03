@@ -50,6 +50,27 @@ const allArticles = await Promise.all(
       ),
     ),
 );
+// Posts written straight as files: content/posts/*.json, in the feed's own shape.
+const allPosts = (
+  await Promise.all(
+    (await readdir(path.join(root, "content/posts")))
+      .filter((f) => f.endsWith(".json"))
+      .map((f) => read("content/posts/" + f)),
+  )
+).map((p) => ({
+  kind: "life",
+  title: "",
+  caption: "",
+  html: "",
+  media: [],
+  tags: [],
+  details: {},
+  pinned: false,
+  sort: 0,
+  likes: 0,
+  minutes: 1,
+  ...p,
+}));
 validateContent({ ...site, origin }, allProjects, allArticles);
 // The files in /content are the starting content and the offline fallback.
 const fromFiles = {
@@ -61,6 +82,7 @@ const fromFiles = {
       .filter((a) => a.published)
       .map(({ body, ...a }) => articleToPost(a, markdown(body, u))),
     aspectPost(defaultPlayground),
+    ...allPosts.filter((p) => p.published),
   ]),
   about: defaultAbout(site),
 };
@@ -115,7 +137,6 @@ const postRoutes = posts
   .map((p) => postPath(p));
 const routes = [
   "/",
-  "/search/",
   "/dm/",
   "/profile/",
   "/studio/aspect-ratio/",

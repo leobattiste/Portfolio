@@ -42,7 +42,7 @@ test('every internal route and asset resolves in the built site',async()=>{
 test('draft stories and sample concepts are not published',async()=>{
  await assert.rejects(()=>readFile(new URL('p/designing-pheelm/index.html',out)));
  const home=await readFile(new URL('index.html',out),'utf8');
- assert.ok(home.includes('Leo Battiste'));assert.ok(home.includes('based in Florida'));
+ assert.ok(home.includes('Leo Battiste'));assert.ok(home.includes('Welcome to my small corner of the internet.'));
  assert.ok(home.includes('Pheelm'));assert.ok(!home.includes('CONCEPT PROJECT'));assert.ok(!home.includes('Designing Pheelm'));
  const project=await readFile(new URL('p/pheelm/index.html',out),'utf8');
  assert.ok(project.includes('https://www.pheelm.com/'));assert.ok(project.includes('naming, logo, brand identity'));
@@ -51,7 +51,7 @@ test('sitemap includes real pages and excludes drafts',async()=>{
  const sitemap=await readFile(new URL('sitemap.xml',out),'utf8');
  assert.ok(sitemap.includes('/p/pheelm/'));assert.ok(!sitemap.includes('designing-pheelm'));
  assert.ok(sitemap.includes('/p/art-of-simplicity/'));assert.ok(!sitemap.includes('toolbox'));
- for(const page of ['/dm/','/profile/','/search/','/terms/','/studio/aspect-ratio/'])assert.ok(sitemap.includes(page),page);
+ for(const page of ['/dm/','/profile/','/terms/','/studio/aspect-ratio/'])assert.ok(sitemap.includes(page),page);
  assert.ok(!sitemap.includes('/p/aspect-ratio/'),'a post that opens another page has no page of its own');
  await assert.rejects(()=>readFile(new URL('feed.xml',out)));
 });
@@ -69,7 +69,7 @@ test('the shell: a tab bar, a back button on posts, hashtags that open the feed'
  const post=await readFile(new URL('p/pheelm/index.html',out),'utf8');
  for(const html of [home,post]){
   assert.ok(html.includes('aria-label="Main"'),'tab bar');
-  for(const href of ['href="/"','href="/dm/"','href="/profile/"','href="/search/"'])assert.ok(html.includes(href),href);
+  for(const href of ['href="/"','href="/dm/"','href="/profile/"'])assert.ok(html.includes(href),href);
   assert.ok(/<a class="tab" href="\/" aria-current="page">/.test(html),'Feed is the current tab');
  }
  assert.ok(post.includes('aria-label="Back"'));assert.ok(!home.includes('aria-label="Back"'));
@@ -83,7 +83,7 @@ test('old addresses redirect to the new ones',async()=>{
  assert.equal(to['/about/'],'/profile/');assert.equal(to['/contact'],'/dm/');
  assert.equal(to['/work/'],'/?tag=work');assert.equal(to['/playground/'],'/?tag=playground');
  assert.ok(!to['/studio/aspect-ratio/'],'the experiment keeps its address');
- assert.equal(to['/studio/'],'/?tag=work&tag=playground');assert.equal(to['/playground/aspect-ratio/'],'/studio/aspect-ratio/');
+ assert.equal(to['/studio/'],'/?tag=work');assert.equal(to['/search/'],'/');assert.equal(to['/playground/aspect-ratio/'],'/studio/aspect-ratio/');
  // Studio items moved to posts, but the experiment's own address must not be caught.
  const item=Object.keys(to).find(k=>k.startsWith('/studio/:slug(')&&k.endsWith('/'));
  assert.equal(to[item],'/p/:slug/');

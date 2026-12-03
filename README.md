@@ -21,7 +21,7 @@ pnpm run check
 python3 scripts/check-built.py
 ```
 
-The output is `dist/`: the feed (`/`), Explore (`/search/`), DM (`/dm/`), Profile (`/profile/`), one page per post (`/p/<slug>/`), the Aspect ratio experiment, metadata, sitemap and 404 page. Vercel installs with pnpm, serves `dist`, and redirects the old `/studio/`, `/work/`, `/journal/`, `/about/`, `/contact/` and `/playground/` addresses (see `vercel.json`).
+The output is `dist/`: the feed (`/`), DM (`/dm/`), Profile (`/profile/`), one page per post (`/p/<slug>/`), the Aspect ratio experiment, metadata, sitemap and 404 page. Vercel installs with pnpm, serves `dist`, and redirects the old `/studio/`, `/search/`, `/work/`, `/journal/`, `/about/`, `/contact/` and `/playground/` addresses (see `vercel.json`).
 
 ## Content and source
 
@@ -29,7 +29,7 @@ The output is `dist/`: the feed (`/`), Explore (`/search/`), DM (`/dm/`), Profil
 - `content/site.json`, `content/projects/*.json` and `content/journal/*.md`: the starting content, used when the database can't be reached. Projects and entries become posts at build time.
 - `src/content-model.mjs`: the post shape shared by the build, the site and the admin, plus sorting and hashtag filtering.
 - `src/components/Layout.tsx`: the shell. Top bar, the glass tab bar, the refraction filter and the toast.
-- `src/components/Feed.tsx`: post cards, the picture carousel, likes, sharing, hashtag chips and grid tiles.
+- `src/components/Feed.tsx`: post cards, the picture carousel, likes, sharing, the All / Work / Journal filter and grid tiles.
 - `src/components/PostPage.tsx`, `Explore.tsx`, `Messages.tsx` (DM), `Profile.tsx`: the other pages.
 - `src/components/Experiments.tsx`: the Aspect ratio experiment at `/studio/aspect-ratio/`. Its springs come from `src/lib/spring.ts`.
 - `src/styles.css`: tokens, type, prose and forms. `src/components/social.css`: the glass shell and the feed.
