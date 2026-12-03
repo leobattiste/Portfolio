@@ -152,7 +152,7 @@ test("Feed filters, likes, the Aspect ratio experiment and DM work together", as
     assert.equal(document.querySelector(".ratio-readout span").textContent, "Ultra Panavision");
 
     // DM: name, then email, then the message, one bubble at a time.
-    await render("/dm/");
+    await render("/contact/");
     const field = () => document.getElementById("composer-input");
     const send = async (value) => {
       await React.act(async () => {

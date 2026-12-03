@@ -32,7 +32,7 @@ function Site({ path }: { path: string }) {
   }, [path, content]);
   let page;
   if (path === "/") page = <Feed />;
-  else if (path === "/dm/") page = <Messages />;
+  else if (path === "/contact/") page = <Messages />;
   else if (path === "/profile/") page = <Profile />;
   else if (path === "/studio/aspect-ratio/") page = <AspectRatio />;
   else if (path === "/privacy/") page = <Privacy />;

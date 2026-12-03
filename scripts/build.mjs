@@ -137,7 +137,7 @@ const postRoutes = posts
   .map((p) => postPath(p));
 const routes = [
   "/",
-  "/dm/",
+  "/contact/",
   "/profile/",
   "/studio/aspect-ratio/",
   "/privacy/",

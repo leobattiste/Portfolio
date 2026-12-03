@@ -1259,7 +1259,7 @@ function Insights() {
       .then(({ data }) => {
         const map: Record<string, string> = {
           "/": "Feed",
-          "/dm/": "DM",
+          "/contact/": "DM",
           "/profile/": "Profile",
           "/privacy/": "Privacy",
           "/terms/": "Terms",

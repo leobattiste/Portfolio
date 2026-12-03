@@ -199,7 +199,7 @@ export function Messages() {
             {problem}
           </p>
         ) : null}
-        <form className="composer glass" onSubmit={submit}>
+        <form className={`composer glass${step === "message" ? " composer-message" : ""}`} onSubmit={submit}>
           <label className="sr-only" htmlFor="composer-input">
             {step === "email" ? "Your email" : "Message"}
           </label>

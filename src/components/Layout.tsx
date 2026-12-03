@@ -10,11 +10,11 @@ import "./social.css";
 
 const tabs = [
   { id: "feed", label: "Feed", path: "/", icon: Home01Icon },
-  { id: "dm", label: "DM", path: "/dm/", icon: BubbleChatIcon },
+  { id: "dm", label: "DM", path: "/contact/", icon: BubbleChatIcon },
   { id: "profile", label: "Profile", path: "/profile/", icon: null },
 ] as const;
 const sectionOf = (path: string) =>
-  path === "/dm/"
+  path === "/contact/"
       ? "dm"
       : ["/profile/", "/privacy/", "/terms/"].includes(path)
         ? "profile"

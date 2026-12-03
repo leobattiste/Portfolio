@@ -51,7 +51,7 @@ test('sitemap includes real pages and excludes drafts',async()=>{
  const sitemap=await readFile(new URL('sitemap.xml',out),'utf8');
  assert.ok(sitemap.includes('/p/pheelm/'));assert.ok(!sitemap.includes('designing-pheelm'));
  assert.ok(sitemap.includes('/p/art-of-simplicity/'));assert.ok(!sitemap.includes('toolbox'));
- for(const page of ['/dm/','/profile/','/terms/','/studio/aspect-ratio/'])assert.ok(sitemap.includes(page),page);
+ for(const page of ['/contact/','/profile/','/terms/','/studio/aspect-ratio/'])assert.ok(sitemap.includes(page),page);
  assert.ok(!sitemap.includes('/p/aspect-ratio/'),'a post that opens another page has no page of its own');
  await assert.rejects(()=>readFile(new URL('feed.xml',out)));
 });
@@ -69,7 +69,7 @@ test('the shell: a tab bar, a back button on posts, hashtags that open the feed'
  const post=await readFile(new URL('p/pheelm/index.html',out),'utf8');
  for(const html of [home,post]){
   assert.ok(html.includes('aria-label="Main"'),'tab bar');
-  for(const href of ['href="/"','href="/dm/"','href="/profile/"'])assert.ok(html.includes(href),href);
+  for(const href of ['href="/"','href="/contact/"','href="/profile/"'])assert.ok(html.includes(href),href);
   assert.ok(/<a class="tab" href="\/" aria-current="page" aria-label="Feed">/.test(html),'Feed is the current tab');
  }
  assert.ok(!post.includes('class="topbar"')&&!home.includes('class="topbar"'),'no top bar');
@@ -80,7 +80,7 @@ test('old addresses redirect to the new ones',async()=>{
  const config=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));
  const to=Object.fromEntries(config.redirects.map(r=>[r.source,r.destination]));
  assert.equal(to['/work/:slug/'],'/p/:slug/');assert.equal(to['/journal/:slug'],'/p/:slug/');
- assert.equal(to['/about/'],'/profile/');assert.equal(to['/contact'],'/dm/');
+ assert.equal(to['/about/'],'/profile/');assert.equal(to['/dm/'],'/contact/');assert.ok(!to['/contact/']);
  assert.equal(to['/work/'],'/?tag=work');assert.equal(to['/playground/'],'/?tag=playground');
  assert.ok(!to['/studio/aspect-ratio/'],'the experiment keeps its address');
  assert.equal(to['/studio/'],'/?tag=work');assert.equal(to['/search/'],'/');assert.equal(to['/playground/aspect-ratio/'],'/studio/aspect-ratio/');

@@ -200,7 +200,8 @@
 .toast-region {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--bar) + var(--bar-gap) + 0.75rem);
+  bottom: calc(var(--bar) + var(--bar-gap) + 10px);
+  padding-bottom: 0;
   z-index: 60;
   transform: translateX(-50%);
   pointer-events: none;
@@ -728,7 +729,8 @@
 .dm {
   display: flex;
   flex-direction: column;
-  min-height: calc(100dvh - 3.75rem - var(--bar) - var(--bar-gap) - 3rem);
+  min-height: calc(100dvh - 1rem - env(safe-area-inset-top) - var(--bar) - var(--bar-gap) - 10px);
+  margin-bottom: -2.5rem;
 }
 .dm-head {
   display: flex;
@@ -854,10 +856,11 @@
 }
 .dm-dock {
   position: sticky;
-  bottom: calc(var(--bar) + var(--bar-gap) + 0.75rem);
+  bottom: calc(var(--bar) + var(--bar-gap) + 10px);
   display: grid;
   gap: 0.5rem;
   padding-top: 0.5rem;
+  margin-top: auto;
 }
 .suggestions {
   display: flex;
@@ -889,6 +892,15 @@
   resize: none;
   font-size: 1rem;
   line-height: 1.4;
+}
+.composer-message {
+  border-radius: 1.5rem;
+}
+.composer-message textarea {
+  min-height: 7.5rem;
+}
+.composer-message .send {
+  align-self: flex-end;
 }
 .composer:focus-within {
   box-shadow:

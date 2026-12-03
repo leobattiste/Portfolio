@@ -116,7 +116,7 @@ export function getPage(path: string, content: Content = initial) {
       title: `${site.name}, ${site.role.toLowerCase()}`,
       description: site.intro,
     },
-    "/dm/": {
+    "/contact/": {
       title: `Message | ${site.name}`,
       description: `Send ${site.name} a message. Replies come by email.`,
     },

@@ -56,16 +56,6 @@
       "permanent": true
     },
     {
-      "source": "/contact",
-      "destination": "/dm/",
-      "permanent": true
-    },
-    {
-      "source": "/contact/",
-      "destination": "/dm/",
-      "permanent": true
-    },
-    {
       "source": "/playground/aspect-ratio",
       "destination": "/studio/aspect-ratio/",
       "permanent": true
@@ -113,6 +103,16 @@
     {
       "source": "/search/",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/dm",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/dm/",
+      "destination": "/contact/",
       "permanent": true
     }
   ]
