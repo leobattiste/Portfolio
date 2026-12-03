@@ -436,7 +436,7 @@ export function Feed() {
     <>
       <section className="feed-intro">
         <a className="feed-avatar" href={href("/profile/")} aria-label="Profile">
-          <Avatar size={56} ring />
+          <Avatar size={56} />
         </a>
         <h1 className="statement">
           I’m {site.name}, a {site.role.toLowerCase()} based in {site.location}.

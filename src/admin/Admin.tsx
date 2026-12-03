@@ -905,7 +905,6 @@ function PostEditor({ id }: { id: string }) {
 /* About: laid out like the About page -------------------------------- */
 function AboutEditor() {
   const [row, setRow] = useState<Row | null>(null);
-  const [known, setKnown] = useState<string[]>([]);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -914,9 +913,6 @@ function AboutEditor() {
       .eq("key", "about")
       .maybeSingle()
       .then(({ data }) => setRow({ ...initial.about, ...(data?.value || {}) }));
-    db.from("posts")
-      .select("tags")
-      .then(({ data }) => setKnown(tagList((data || []).flatMap((r) => r.tags || [])).sort()));
   }, []);
   if (!row) return <p className="muted">Loading</p>;
   const set = (patch: Row) => setRow((current) => ({ ...current, ...patch }));
@@ -966,17 +962,6 @@ function AboutEditor() {
           aria-label="What I do, one per line"
           placeholder="One per line"
           onChange={(e) => set({ disciplines: e.target.value.split("\n") })}
-        />
-      </section>
-      <section className="admin-section">
-        <h2 className="label">Highlights</h2>
-        <p className="muted admin-hint">
-          The hashtags shown as circles on your profile. Leave empty to show the most used ones.
-        </p>
-        <TagInput
-          value={row.highlights || []}
-          onChange={(highlights) => set({ highlights })}
-          known={known}
         />
       </section>
       <SaveBar row={row} note={note} busy={busy} onSave={save} viewPath="/profile/" />

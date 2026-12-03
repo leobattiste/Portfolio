@@ -54,7 +54,7 @@ Glass is for controls that float over content: the bars, hashtag chips, the sear
 - **Theme.** The toggle opens the new theme as a circle from the button. The choice is stored under `leo-appearance`; first visits follow the system setting.
 - **Likes.** The heart pops and fills; the count comes back from the server. Liked posts are remembered under `leo-likes`.
 - **Share.** Opens the phone's share sheet, or copies the link and says so in a toast.
-- **DM.** A conversation: name, email, then the message, with suggestions for the first line.
+- **DM.** A contact page in the shape of a chat: an invitation, then the visitor's email (picked out even from a sentence), then the message, then a thank-you.
 
 All motion answers an action. `prefers-reduced-motion` turns transitions off.
 

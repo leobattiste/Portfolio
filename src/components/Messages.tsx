@@ -4,32 +4,31 @@ import { sendMessage } from "@/lib/backend";
 import { Avatar } from "./Layout";
 import { Icon, ArrowUp02Icon, Mail01Icon, InstagramIcon, Tick02Icon } from "./Icon";
 
-type Step = "name" | "email" | "message" | "sending" | "sent" | "failed";
+type Step = "email" | "message" | "sending" | "sent" | "failed";
 type Bubble = { from: "leo" | "you"; text: string; status?: string };
 
 const opening: Bubble[] = [
-  { from: "leo", text: `Hi, I’m ${site.name.split(" ")[0]}.` },
   {
     from: "leo",
-    text: "Tell me what you’re working on, ask a question, or just say hi. I reply by email.",
+    text: "Want to work together, have a question, or just want to say hi? Send me a message.",
   },
-  { from: "leo", text: "First, what’s your name?" },
+  { from: "leo", text: "Start with your email, so I can write back." },
 ];
-const suggestions = ["I’m hiring", "Let’s work together", "Just saying hi"];
 const placeholder: Record<string, string> = {
-  name: "Your name",
   email: "you@example.com",
   message: "Message",
 };
-const validEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+// Finds the address even when it's typed in a sentence ("it's ada@example.com").
+const findEmail = (value: string) =>
+  value.match(/[^\s@<>()[\]",;:]+@[^\s@<>()[\]",;:]+\.[a-z]{2,}/i)?.[0].replace(/[.]+$/, "") || "";
 
 export function Messages() {
   const [thread, setThread] = useState<Bubble[]>(opening);
-  const [step, setStep] = useState<Step>("name");
+  const [step, setStep] = useState<Step>("email");
   const [draft, setDraft] = useState("");
   const [problem, setProblem] = useState("");
   const [trap, setTrap] = useState("");
-  const answers = useRef({ name: "", email: "", message: "" });
+  const answers = useRef({ email: "", message: "" });
   const field = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const started = useRef(false);
@@ -53,13 +52,15 @@ export function Messages() {
   async function deliver() {
     setStep("sending");
     try {
-      if (!trap) await sendMessage(answers.current);
+      const { email, message } = answers.current;
+      // The inbox lists messages by name; the part before the @ stands in for one.
+      if (!trap) await sendMessage({ name: email.split("@")[0].slice(0, 120) || email, email, message });
       setThread((t) =>
         t.map((b, i) => (i === t.length - 1 ? { ...b, status: "Delivered" } : b)),
       );
       say({
         from: "leo",
-        text: `Thanks, ${answers.current.name}. It’s in my inbox, and I’ll write back to ${answers.current.email}.`,
+        text: `Thanks! I’ll get back to you soon at ${answers.current.email}.`,
       });
       setStep("sent");
     } catch {
@@ -75,17 +76,12 @@ export function Messages() {
     const value = draft.trim();
     setProblem("");
     if (!value) return;
-    if (step === "name") {
-      answers.current.name = value.slice(0, 120);
-      say(
-        { from: "you", text: value },
-        { from: "leo", text: `Nice to meet you, ${value}. What’s your email, so I can write back?` },
-      );
-      setStep("email");
-    } else if (step === "email") {
-      if (!validEmail(value)) return setProblem("That email doesn’t look right. Check it and try again.");
-      answers.current.email = value.slice(0, 200);
-      say({ from: "you", text: value }, { from: "leo", text: "Got it. What would you like to say?" });
+    if (step === "email") {
+      const email = findEmail(value);
+      if (!email)
+        return setProblem("That doesn’t look like an email address. Try something like you@example.com.");
+      answers.current.email = email.slice(0, 200);
+      say({ from: "you", text: email }, { from: "leo", text: "Got it. Now write your message and send it." });
       setStep("message");
     } else if (step === "message") {
       answers.current.message = value.slice(0, 5000);
@@ -106,18 +102,18 @@ export function Messages() {
   }
 
   function restart() {
-    answers.current = { name: "", email: "", message: "" };
+    answers.current = { email: "", message: "" };
     setThread(opening);
-    setStep("name");
+    setStep("email");
     setDraft("");
     setProblem("");
   }
 
-  const writing = step === "name" || step === "email" || step === "message";
+  const writing = step === "email" || step === "message";
   return (
     <div className="dm">
       <header className="dm-head">
-        <Avatar size={56} ring />
+        <Avatar size={56} />
         <h1>{site.name}</h1>
         <p>{site.role}, replies by email</p>
       </header>
@@ -163,23 +159,6 @@ export function Messages() {
         <div ref={end} />
       </div>
       <div className="dm-dock">
-        {step === "message" && !draft ? (
-          <div className="suggestions" role="group" aria-label="Suggestions">
-            {suggestions.map((s) => (
-              <button
-                key={s}
-                type="button"
-                className="tag-chip glass"
-                onClick={() => {
-                  setDraft(s + ". ");
-                  field.current?.focus();
-                }}
-              >
-                {s}
-              </button>
-            ))}
-          </div>
-        ) : null}
         {problem ? (
           <p className="dm-problem" role="alert">
             {problem}
@@ -187,7 +166,7 @@ export function Messages() {
         ) : null}
         <form className="composer glass" onSubmit={submit}>
           <label className="sr-only" htmlFor="composer-input">
-            {step === "email" ? "Your email" : step === "name" ? "Your name" : "Message"}
+            {step === "email" ? "Your email" : "Message"}
           </label>
           <textarea
             id="composer-input"
@@ -196,7 +175,7 @@ export function Messages() {
             value={draft}
             disabled={!writing}
             placeholder={writing ? placeholder[step] : "Message sent"}
-            autoComplete={step === "name" ? "name" : step === "email" ? "email" : "off"}
+            autoComplete={step === "email" ? "email" : "off"}
             inputMode={step === "email" ? "email" : undefined}
             maxLength={step === "message" ? 5000 : 200}
             onChange={(e) => setDraft(e.target.value)}

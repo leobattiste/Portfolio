@@ -128,7 +128,6 @@ export const defaultAbout = (site) => ({
   html: `<p>I’m ${escape(site.name)}, a ${escape(site.role.toLowerCase())}${site.location ? ` based in ${escape(site.location)}` : ""}. I like owning a product from the first idea to the shipped code, because the decisions that matter most tend to fall between disciplines.</p>`,
   portrait: "portrait.jpg",
   disciplines: [],
-  highlights: [],
 });
 
 // Reads published content from the database. Returns null until the admin has

@@ -1,6 +1,6 @@
 # Leo Battiste, product designer
 
-A portfolio set up like a social app: a feed of work, journal entries and personal posts, a DM page to get in touch, and a profile. Built with React, TypeScript and Vite, with hand-written styles and Hugeicons. Every public page is rendered to static HTML and hydrated with React.
+A portfolio set up like a social app: a feed of work, journal entries and personal posts, a DM page that works as the contact form, and a profile. Built with React, TypeScript and Vite, with hand-written styles and Hugeicons. Every public page is rendered to static HTML and hydrated with React.
 
 ## Develop
 

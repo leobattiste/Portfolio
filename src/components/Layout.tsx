@@ -29,11 +29,11 @@ const sectionOf = (path: string) =>
 const isTabPage = (path: string) =>
   ["/", "/search/", "/dm/", "/profile/"].includes(path);
 
-export function Avatar({ size = 32, ring = false }: { size?: number; ring?: boolean }) {
+export function Avatar({ size = 32 }: { size?: number }) {
   const { about } = useContent();
   return (
     <span
-      className={`avatar${ring ? " avatar-ring" : ""}`}
+      className="avatar"
       style={{ width: size, height: size }}
     >
       {about.portrait ? (

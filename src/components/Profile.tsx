@@ -1,7 +1,6 @@
 import { useState } from "react";
 import type { Kind } from "@/types";
-import { site, href, media, useContent, isVideo } from "@/lib/site";
-import { allTags } from "../content-model.mjs";
+import { site, href, useContent } from "@/lib/site";
 import { Avatar } from "./Layout";
 import { Tile } from "./Feed";
 import { Icon, Location01Icon, Mail01Icon, InstagramIcon, GridViewIcon, Briefcase01Icon, BookOpen01Icon } from "./Icon";
@@ -17,25 +16,11 @@ export function Profile() {
   const [view, setView] = useState<"all" | Kind>("all");
   const [more, setMore] = useState(false);
   const count = (k: Kind) => posts.filter((p) => p.kind === k).length;
-  // Highlights: the hashtags chosen in the admin, or the most used ones.
-  const chosen = (about.highlights || []).filter(Boolean);
-  // Each circle gets a picture no earlier circle used; otherwise its initial.
-  const used = new Set<string>();
-  const highlights = (chosen.length ? chosen : allTags(posts).slice(0, 6).map((t) => t.tag)).map(
-    (tag) => {
-      const cover = posts
-        .filter((p) => p.tags.includes(tag))
-        .flatMap((p) => p.media)
-        .find((m) => !isVideo(m.src) && !used.has(m.src));
-      if (cover) used.add(cover.src);
-      return { tag, cover };
-    },
-  );
   const shown = view === "all" ? posts : posts.filter((p) => p.kind === view);
   return (
     <div className="profile">
       <section className="profile-head">
-        <Avatar size={92} ring />
+        <Avatar size={92} />
         <div>
           <h1>{site.name}</h1>
           <p className="profile-role">{site.role}</p>
@@ -91,24 +76,6 @@ export function Profile() {
           </a>
         ) : null}
       </div>
-      {highlights.length ? (
-        <ul className="highlights" aria-label="Highlights">
-          {highlights.map((h) => (
-            <li key={h.tag}>
-              <a href={href(`/?tag=${h.tag}`)}>
-                <span className="highlight-ring">
-                  {h.cover ? (
-                    <img src={media(h.cover.src)} width="72" height="72" alt="" loading="lazy" />
-                  ) : (
-                    <span aria-hidden="true">{h.tag.slice(0, 1).toUpperCase()}</span>
-                  )}
-                </span>
-                <span className="highlight-name">#{h.tag}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      ) : null}
       {about.disciplines?.filter(Boolean).length ? (
         <section className="skills" aria-labelledby="skills-heading">
           <h2 id="skills-heading" className="group-title">

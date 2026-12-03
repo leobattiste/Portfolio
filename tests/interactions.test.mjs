@@ -152,13 +152,13 @@ test("Feed filters, likes, theme, the Aspect ratio experiment and DM work togeth
       await click(document.querySelector(".send"));
     };
     const bubbles = () => [...document.querySelectorAll(".bubble")].map((b) => b.textContent);
-    await send("Ada");
-    assert.ok(bubbles().includes("Ada"));
-    assert.match(bubbles().at(-1), /Nice to meet you, Ada/);
-    await send("not-an-email");
-    assert.match(document.querySelector(".dm-problem").textContent, /doesn’t look right/);
-    await send("ada@example.com");
-    assert.ok(document.querySelector(".suggestions"), "suggestions appear for the message");
+    assert.match(bubbles()[0], /work together/);
+    assert.match(bubbles()[1], /email/);
+    await send("not an email");
+    assert.match(document.querySelector(".dm-problem").textContent, /doesn’t look like an email/);
+    await send("sure, it's ada@example.com.");
+    assert.ok(bubbles().includes("ada@example.com"), "the address is picked out of the sentence");
+    assert.match(bubbles().at(-1), /write your message/);
     await send("Hello there");
     await React.act(async () => new Promise((r) => setTimeout(r, 30)));
     // The test is offline, so the message can't be delivered; the page says so.
