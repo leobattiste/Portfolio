@@ -80,7 +80,9 @@ export function RichText({
       }
       setNote(`Uploading ${item.name}`);
       try {
-        const src = await upload(item);
+        const src = await upload(item, (share) =>
+          setNote(`Uploading ${item.name}: ${Math.round(share * 100)}%`),
+        );
         if (video) editor.chain().focus().insertContent({ type: "video", attrs: { src } }).run();
         else editor.chain().focus().setImage({ src, alt: "" }).run();
         setNote(video ? "" : "Image added. Select it to describe it for people who can’t see it.");

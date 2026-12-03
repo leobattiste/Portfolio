@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { Upload } from "tus-js-client";
 import { backend } from "@/lib/site";
 
 export const db = createClient(backend.url, backend.key);
@@ -28,17 +29,64 @@ export async function shrink(file: File): Promise<File> {
   }
 }
 
-/* Uploads a file to the public media bucket and returns its address. */
-export async function upload(original: File) {
+/* The media bucket accepts files up to this size. */
+export const maxUpload = 500 * 1024 * 1024;
+const mb = (n: number) => `${Math.round(n / 1024 / 1024)} MB`;
+
+/* Uploads a file to the public media bucket and returns its address.
+   Files over 6 MB (most videos) go up in resumable 6 MB pieces, so a dropped
+   connection picks up where it stopped, and progress can be shown. */
+export async function upload(original: File, onProgress?: (share: number) => void) {
   const file = await shrink(original);
+  if (file.size > maxUpload)
+    throw new Error(`${file.name} is ${mb(file.size)}. Files can be up to ${mb(maxUpload)}; export a smaller version and try again.`);
   const name = file.name
     .toLowerCase()
     .replace(/[^a-z0-9.]+/g, "-")
     .replace(/^-+|-+$/g, "");
   const path = `${new Date().toISOString().slice(0, 7)}/${crypto.randomUUID().slice(0, 8)}-${name || "file"}`;
-  const { error } = await db.storage
-    .from("media")
-    .upload(path, file, { cacheControl: "31536000", contentType: file.type });
-  if (error) throw error;
+  if (file.size <= 6 * 1024 * 1024) {
+    const { error } = await db.storage
+      .from("media")
+      .upload(path, file, { cacheControl: "31536000", contentType: file.type });
+    if (error) throw error;
+    onProgress?.(1);
+  } else {
+    const { data } = await db.auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) throw new Error("Your sign-in expired. Sign in again and retry the upload.");
+    await new Promise<void>((resolve, reject) => {
+      const job = new Upload(file, {
+        endpoint: `${backend.url}/storage/v1/upload/resumable`,
+        retryDelays: [0, 3000, 5000, 10000, 20000],
+        headers: { authorization: `Bearer ${token}`, "x-upsert": "false" },
+        uploadDataDuringCreation: true,
+        removeFingerprintOnSuccess: true,
+        chunkSize: 6 * 1024 * 1024,
+        metadata: {
+          bucketName: "media",
+          objectName: path,
+          contentType: file.type,
+          cacheControl: "31536000",
+        },
+        onProgress: (sent, total) => onProgress?.(total ? sent / total : 0),
+        onError: (error) => {
+          const text = String((error as { originalResponse?: { getBody(): string } }).originalResponse?.getBody?.() || error.message);
+          reject(
+            new Error(
+              /maximum allowed size|exceeded/i.test(text)
+                ? `${file.name} is larger than the storage limit allows. In Supabase, raise Storage → Settings → Upload file size limit to at least ${mb(file.size)}.`
+                : text,
+            ),
+          );
+        },
+        onSuccess: () => resolve(),
+      });
+      job.findPreviousUploads().then((previous) => {
+        if (previous.length) job.resumeFromPreviousUpload(previous[0]);
+        job.start();
+      });
+    });
+  }
   return db.storage.from("media").getPublicUrl(path).data.publicUrl;
 }

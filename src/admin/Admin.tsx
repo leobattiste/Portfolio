@@ -594,8 +594,12 @@ function MediaPicker({
     if (!list.length) return setState(`Only ${noun} can be added here.`);
     try {
       for (const [i, file] of list.entries()) {
-        setState(`Uploading ${i + 1} of ${list.length}`);
-        const [src, size] = await Promise.all([upload(file), measure(file)]);
+        const label = list.length > 1 ? `Uploading ${i + 1} of ${list.length}` : "Uploading";
+        setState(label);
+        const [src, size] = await Promise.all([
+          upload(file, (share) => setState(`${label}: ${Math.round(share * 100)}%`)),
+          measure(file),
+        ]);
         onChange([...latest.current, { src, alt: "", ...size }]);
       }
       setState("");
