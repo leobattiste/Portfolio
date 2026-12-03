@@ -15,7 +15,23 @@ import { PostCard } from "@/components/Feed";
 import { db, upload, problem } from "./db";
 import { RichText } from "./RichText";
 import { mergePlayground } from "../playground-content.mjs";
+import { Component } from "react";
 import "./admin.css";
+
+/* If one view breaks, the rest of the admin keeps working. */
+class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? (
+      <p role="alert">This view didn’t load. Reload the page, or open another view.</p>
+    ) : (
+      this.props.children
+    );
+  }
+}
 
 // Rows come straight from the database, so their shape is checked there.
 type Row = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -200,16 +216,12 @@ function SignIn({ recovering }: { recovering: boolean }) {
 
 /* Save bar: the same controls at the foot of every editor ------------- */
 function SaveBar({
-  row,
-  set,
   onSave,
   onDelete,
   note,
   busy,
   viewPath,
 }: {
-  row: Row;
-  set?: (patch: Row) => void;
   onSave: () => void;
   onDelete?: () => void;
   note: string;
@@ -221,16 +233,6 @@ function SaveBar({
       <button type="button" className="button" onClick={onSave} disabled={busy}>
         {busy ? "Saving" : "Save"}
       </button>
-      {set ? (
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={!!row.published}
-            onChange={(e) => set({ published: e.target.checked })}
-          />
-          Published
-        </label>
-      ) : null}
       <span className="savebar-note" role="status">
         {note}
       </span>
@@ -871,7 +873,7 @@ function PostEditor({ id }: { id: string }) {
     const payload = {
       kind,
       slug,
-      title: kind === "life" ? String(row.title || "").trim() : String(row.title || "").trim(),
+      title: String(row.title || "").trim(),
       caption: String(row.caption || "").trim(),
       body: kind === "life" ? row.body || "" : isEmptyBody(row.body) ? "" : row.body,
       media: (row.media || []).map((m: Row) => ({ ...m, alt: String(m.alt || "").trim() })),
@@ -1266,7 +1268,7 @@ function AboutEditor() {
           </button>
         </div>
       </section>
-      <SaveBar row={row} note={note} busy={busy} onSave={save} viewPath="/profile/" />
+      <SaveBar note={note} busy={busy} onSave={save} viewPath="/profile/" />
     </>
   );
 }
@@ -1383,7 +1385,7 @@ function PlaygroundEditor() {
           placeholder="What this experiment is about."
         />
       </section>
-      <SaveBar row={row} note={note} busy={busy} onSave={save} viewPath="/playground/" />
+      <SaveBar note={note} busy={busy} onSave={save} viewPath="/studio/aspect-ratio/" />
       <button type="button" className="button" onClick={reset} disabled={busy}>
         Reset to original text
       </button>
@@ -1509,7 +1511,14 @@ function Insights() {
       if (active)
         setResult({
           days,
-          data: data || { views: 0, visitors: 0, daily: [], pages: [], referrers: [] },
+          // Whatever comes back, every list is a list.
+          data: {
+            views: Number(data?.views) || 0,
+            visitors: Number(data?.visitors) || 0,
+            daily: Array.isArray(data?.daily) ? data.daily : [],
+            pages: Array.isArray(data?.pages) ? data.pages : [],
+            referrers: Array.isArray(data?.referrers) ? data.referrers : [],
+          },
         });
     });
     return () => {
@@ -1573,7 +1582,7 @@ function Insights() {
           </dl>
           <section className="admin-section">
             <h2 className="label">Views per day</h2>
-            {data.views ? (
+            {data.views && data.daily.length ? (
               <>
                 <div
                   className="bars"
@@ -1765,7 +1774,7 @@ export default function Admin() {
       }
     >
       {seeded === false ? <ImportContent onDone={() => setSeeded(true)} /> : null}
-      {page}
+      <Guard key={view + (id || "")}>{page}</Guard>
     </Shell>
   );
 }

@@ -635,24 +635,6 @@
 .actions .pill {
   margin-left: auto;
 }
-.pill-primary {
-  background: var(--ink);
-  color: var(--paper);
-}
-.pill-primary:hover {
-  background: color-mix(in srgb, var(--ink) 85%, var(--paper));
-}
-.pill-icon {
-  width: 2.375rem;
-  padding: 0;
-}
-
-.group-title {
-  margin: 1.75rem 0 0.75rem;
-  font-size: 1.0625rem;
-  font-weight: 650;
-  letter-spacing: -0.015em;
-}
 .large-title {
   padding: 0.5rem 0.125rem 1rem;
   font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.25rem);
@@ -673,12 +655,6 @@
   letter-spacing: -0.035em;
   line-height: 1.08;
   text-wrap: balance;
-}
-.post-page-sub {
-  margin-top: 0.4rem;
-  font-size: 1.125rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
 }
 .post-lead {
   margin-top: 0.75rem;
@@ -862,11 +838,6 @@
   padding-top: 0.5rem;
   margin-top: auto;
 }
-.suggestions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
 .dm-problem {
   padding-inline: 0.75rem;
   font-size: 0.875rem;
@@ -967,45 +938,8 @@
   margin-bottom: 0.5rem;
   font-weight: 500;
 }
-.profile-actions {
-  display: flex;
-  gap: 0.5rem;
-  padding-block: 1.25rem 0.5rem;
-}
-.profile-actions .pill:not(.pill-icon) {
-  flex: 1;
-}
 /* An iOS segmented control */
-.segments {
-  display: flex;
-  gap: 0.125rem;
-  margin: 1.25rem 0 1rem;
-  padding: 0.1875rem;
-  border-radius: 999px;
-  background: var(--wash);
-}
-.segments button {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  height: 2.25rem;
-  border-radius: 999px;
-  font-size: 0.875rem;
-  font-weight: 550;
-  color: var(--graphite);
-  transition:
-    background 0.2s,
-    color 0.2s,
-    box-shadow 0.2s;
-}
-.segments [aria-pressed="true"],
-.segments [aria-selected="true"] {
-  background: var(--card);
-  color: var(--ink);
-  box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.18);
-}
+
 .profile-foot {
   display: flex;
   flex-wrap: wrap;

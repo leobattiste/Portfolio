@@ -1,17 +1,13 @@
 {
   "name": "Leo Battiste",
   "role": "Product designer",
-  "headline": "Making the complex feel effortless.",
   "intro": "I’m Leo Battiste, a product designer based in Miami, Florida. I enjoy turning ideas into intuitive, thoughtful digital experiences.",
   "bio": "I work across brand and product, connecting the way something looks with the way it works. I’m interested in thoughtful digital experiences that help people discover, explore, and connect.",
   "email": "hey@leobattiste.com",
   "location": "Miami, Florida",
-  "availability": "",
-  "resume": "",
-  "origin": "https://design-notes-studio-portfolio.beaminggoat2.chatgpt.site",
-  "repository": "https://github.com/leobattiste/Portfolio-",
+  "origin": "https://www.leobattiste.com",
+  "repository": "https://github.com/leobattiste/Portfolio",
   "updated": "2026-11-11",
-  "instagram": "https://www.instagram.com/leobattiste/",
   "backend": {
     "url": "https://fitioiqmfvrzfdujvtqm.supabase.co",
     "key": "sb_publishable_SW8MorMDLeKCNsl7UhDeZA_5t3Tu_Fz"

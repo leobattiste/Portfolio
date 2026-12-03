@@ -4,7 +4,7 @@ Day to day, post from the admin (`/admin/#/posts`); see the [Admin guide](ADMIN.
 
 ## Your profile
 
-Edit `content/site.json` for your name, introduction, bio, email, Instagram URL, and optional location, availability, or résumé. Empty optional fields are hidden. Add a real résumé to `src/assets` and set `resume` to `/assets/your-resume.pdf` to show a download link. No résumé or employment history has been invented.
+Edit `content/site.json` for your name, role, introduction, bio, email and location, and `origin` (the live address, https://www.leobattiste.com).
 
 ## Projects
 

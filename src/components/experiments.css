@@ -80,51 +80,9 @@ body {
   color: var(--graphite);
   pointer-events: none;
 }
-.lab-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 20px 32px;
-  padding: 24px var(--edge) 32px;
-}
-.lab-field {
-  display: grid;
-  gap: 8px;
-  min-width: 12rem;
-  font-size: 0.8rem;
-  color: var(--graphite);
-  font-variant-numeric: tabular-nums;
-}
-.lab-field input:not([type="range"]) {
-  width: 100%;
-  padding: 0.6rem 1rem;
-  background: var(--wash);
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-size: 1rem;
-  color: var(--ink);
-}
-.lab-field input:not([type="range"]):focus {
-  outline: none;
-  background: var(--paper);
-  border-color: var(--ink);
-}
-.lab-reset {
-  font-size: 0.85rem;
-  color: var(--ink);
-  align-self: center;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: var(--wash);
-}
-.link.lab-reset {
-  text-decoration: none;
-}
 /* Springs arrive as linear() easings; older browsers keep the plain curve. */
 @supports (transition-timing-function: linear(0, 1)) {
-  .bar,
-  .morph,
-  .art-morph {
+  .bar {
     --ease-spring: var(--spring);
   }
 }
@@ -296,11 +254,11 @@ body {
   animation: grain 0.5s steps(1) infinite;
 }
 @keyframes grain {
-  0% { translate: 0 0; }
-  20% { translate: -6% 4%; }
-  40% { translate: 5% -7%; }
-  60% { translate: -3% -5%; }
-  80% { translate: 7% 3%; }
+  0%{ translate: 0 0; }
+  20%{ translate: -6% 4%; }
+  40%{ translate: 5% -7%; }
+  60%{ translate: -3% -5%; }
+  80%{ translate: 7% 3%; }
 }
 .ratio-readout {
   display: grid;
@@ -328,32 +286,17 @@ body {
   overflow: hidden;
   box-shadow: 0 24px 40px -24px #0008;
 }
-.studio-card:hover .art-frame,
-.studio-card:focus-visible .art-frame {
-  --letter: 0% !important;
-  --pillar: 12.5% !important;
-}
 @media (max-width: 767px) {
-  .lab-toolbar,
-  .lab-controls {
+  .lab-toolbar {
     padding-inline: var(--edge);
   }
   .lab-stage {
     min-height: 360px;
     padding: 32px 14px 56px;
   }
-  .morph-stage {
-    min-height: 260px;
-  }
-  .lab-field {
-    min-width: 0;
-    flex: 1 1 10rem;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .grain,
-  .morph-spinner,
-  .morph[data-state="failed"] {
+  .grain {
     animation: none !important;
   }
 }

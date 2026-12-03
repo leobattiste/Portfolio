@@ -32,7 +32,7 @@ export function validateProjectRoutes(projects) {
 }
 export function validateContent(site, projects, articles) {
   validateProjectRoutes(projects);
-  if (!site.name || !safeWebUrl(site.origin) || !site.email || (site.instagram && !safeWebUrl(site.instagram))) throw new Error('Site name, origin, and email are required.');
+  if (!site.name || !safeWebUrl(site.origin) || !site.email) throw new Error('Site name, origin, and email are required.');
   const ids = new Set();
   for (const item of [...projects,...articles]) {
     if (!item.slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug)) throw new Error('Invalid content slug.');

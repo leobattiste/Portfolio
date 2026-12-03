@@ -218,15 +218,6 @@ main .label {
 .statement + .statement a {
   color: var(--ink);
 }
-.project-description {
-  margin-top: 1rem;
-  max-width: none;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  font-weight: 400;
-  letter-spacing: normal;
-  color: var(--ink);
-}
 .back {
   font-size: 0.9375rem;
   color: var(--graphite);
@@ -269,28 +260,6 @@ a.line:hover {
   white-space: nowrap;
   font-size: 0.9375rem;
 }
-.article-line {
-  align-items: flex-start;
-}
-.article-list-heading {
-  display: grid;
-  gap: 0.15rem;
-}
-.article-list-date {
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: var(--graphite);
-}
-.article-date {
-  display: block;
-  margin-top: 0.65rem;
-  font-size: 0.9375rem;
-  color: var(--graphite);
-}
-.article-date + .statement {
-  margin-top: 0.65rem;
-  color: var(--graphite);
-}
 .more {
   display: inline-block;
   margin-top: 1.25rem;
@@ -321,36 +290,6 @@ a.line:hover {
 .project:hover .cover img {
   transform: scale(1.015);
 }
-.cover-chip {
-  display: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .cover-chip {
-    display: block;
-    position: absolute;
-    left: 0;
-    top: 0;
-    padding: 0.4rem 0.75rem;
-    border-radius: 99px;
-    background: var(--marigold);
-    color: var(--on-marigold);
-    font-size: 0.875rem;
-    font-weight: 500;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    translate: calc(var(--x, 0px) + 14px) calc(var(--y, 0px) + 14px);
-    scale: 0.8;
-    transform-origin: 0 0;
-    transition:
-      opacity 0.15s,
-      scale 0.25s var(--ease);
-  }
-  .cover:hover .cover-chip {
-    opacity: 1;
-    scale: 1;
-  }
-}
 .project .line {
   margin-top: 0.5rem;
 }
@@ -372,9 +311,6 @@ a.line:hover {
 }
 .facts dd a + a {
   margin-left: 1.25rem;
-}
-.cover-block {
-  padding-bottom: 2.5rem;
 }
 
 /* Prose ------------------------------------------------------------- */
@@ -546,13 +482,6 @@ a.line:hover {
   .rail-empty {
     display: none;
   }
-  .entry-link {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-  .entry-blurb {
-    display: none;
-  }
   .line {
     flex-wrap: wrap;
     gap: 0 1rem;
@@ -596,5 +525,4 @@ a.line:hover {
     animation-duration: 0.01ms !important;
   }
 }
-
 

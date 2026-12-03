@@ -28,7 +28,7 @@ The output is `dist/`: the feed (`/`), DM (`/contact/`), Profile (`/profile/`), 
 - Posts live in the Supabase `posts` table and are written in the admin (`/admin/#/posts`). Each has a kind (work, journal or life), pictures or video, hashtags, an optional long body, and can be pinned or scheduled.
 - `content/site.json`, `content/projects/*.json` and `content/journal/*.md`: the starting content, used when the database can't be reached. Projects and entries become posts at build time.
 - `src/content-model.mjs`: the post shape shared by the build, the site and the admin, plus sorting and hashtag filtering.
-- `src/components/Layout.tsx`: the shell. Top bar, the glass tab bar, the refraction filter and the toast.
+- `src/components/Layout.tsx`: the shell: the glass tab bar, the refraction filter and the toast.
 - `src/components/Feed.tsx`: post cards, the picture carousel, likes, sharing, the All / Work / Journal filter and grid tiles.
 - `src/components/PostPage.tsx`, `Messages.tsx` (DM), `Profile.tsx`: the other pages.
 - `src/components/Experiments.tsx`: the Aspect ratio experiment at `/studio/aspect-ratio/`. Its springs come from `src/lib/spring.ts`.
