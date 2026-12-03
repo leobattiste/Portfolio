@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { site, href, useContent } from "@/lib/site";
 import { Avatar } from "./Layout";
-import { Icon, Location01Icon, UserIcon, StarIcon, WorkflowSquare01Icon } from "./Icon";
+import { Icon, Location01Icon } from "./Icon";
 
 const tabs = [
-  { id: "bio", label: "Biography", icon: UserIcon },
-  { id: "expertise", label: "Expertise", icon: StarIcon },
-  { id: "approach", label: "Approach", icon: WorkflowSquare01Icon },
+  { id: "bio", label: "Biography" },
+  { id: "expertise", label: "Expertise" },
+  { id: "approach", label: "Approach" },
 ] as const;
 
 export function Profile() {
@@ -50,7 +50,6 @@ export function Profile() {
             aria-controls={`panel-${t.id}`}
             onClick={() => setTab(t.id)}
           >
-            <Icon icon={t.icon} size={16} stroke={1.8} />
             {t.label}
           </button>
         ))}
