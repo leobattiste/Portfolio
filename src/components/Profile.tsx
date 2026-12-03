@@ -6,15 +6,17 @@ import { Icon, Location01Icon } from "./Icon";
 const tabs = [
   { id: "bio", label: "Biography" },
   { id: "expertise", label: "Expertise" },
+  { id: "approach", label: "Approach" },
 ] as const;
 
 export function Profile() {
   const { about } = useContent();
-  const [tab, setTab] = useState<"bio" | "expertise">("bio");
+  const [tab, setTab] = useState<"bio" | "expertise" | "approach">("bio");
   // Written areas of expertise, or the older plain list of names.
   const expertise = about.expertise?.filter((e) => e.title.trim()).length
     ? about.expertise.filter((e) => e.title.trim())
     : (about.disciplines || []).filter(Boolean).map((title) => ({ title, text: "" }));
+  const approach = (about.approach || []).filter((a) => a.trim());
   return (
     <div className="profile">
       <section className="profile-head">
@@ -32,7 +34,11 @@ export function Profile() {
       </section>
       <div className="profile-tabs" role="tablist" aria-label="About">
         {tabs
-          .filter((t) => t.id === "bio" || expertise.length)
+          .filter(
+            (t) =>
+              t.id === "bio" ||
+              (t.id === "expertise" ? expertise.length : approach.length),
+          )
           .map((t) => (
           <button
             key={t.id}
@@ -73,6 +79,24 @@ export function Profile() {
             </li>
           ))}
         </ul>
+      </section>
+      <section
+        id="panel-approach"
+        role="tabpanel"
+        aria-labelledby="tab-approach"
+        className="profile-panel"
+        hidden={tab !== "approach"}
+      >
+        <ol className="approach">
+          {approach.map((text, i) => (
+            <li key={i}>
+              <span className="step-no" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
       </section>
       <footer className="profile-foot">
         <span>

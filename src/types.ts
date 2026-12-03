@@ -36,6 +36,7 @@ export interface About {
   portrait: string;
   disciplines: string[];
   expertise?: { title: string; text: string }[];
+  approach?: string[];
 }
 export interface PlaygroundRatio {
   value: number;

@@ -930,6 +930,7 @@ function AboutEditor() {
       expertise: (row.expertise || [])
         .map((e: Row) => ({ title: String(e.title || "").trim(), text: String(e.text || "").trim() }))
         .filter((e: Row) => e.title),
+      approach: (row.approach || []).map((a: string) => a.trim()).filter(Boolean),
     };
     const { error } = await db
       .from("site_content")
@@ -999,6 +1000,39 @@ function AboutEditor() {
             onClick={() => set({ expertise: [...(row.expertise || []), { title: "", text: "" }] })}
           >
             Add an area
+          </button>
+        </div>
+      </section>
+      <section className="admin-section">
+        <h2 className="label">Approach</h2>
+        <div className="expertise-editor">
+          {(row.approach || []).map((text: string, i: number) => (
+            <div key={i} className="expertise-item">
+              <textarea
+                className="plain-area"
+                rows={4}
+                value={text}
+                placeholder="What happens in this step"
+                aria-label={`Step ${i + 1}`}
+                onChange={(ev) =>
+                  set({ approach: row.approach.map((x: string, j: number) => (j === i ? ev.target.value : x)) })
+                }
+              />
+              <button
+                type="button"
+                className="text-button"
+                onClick={() => set({ approach: row.approach.filter((_: string, j: number) => j !== i) })}
+              >
+                Remove step {i + 1}
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            className="chip"
+            onClick={() => set({ approach: [...(row.approach || []), ""] })}
+          >
+            Add a step
           </button>
         </div>
       </section>

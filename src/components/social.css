@@ -1071,3 +1071,28 @@
   flex: 1;
   justify-content: center;
 }
+
+/* Approach: numbered steps, plain text divided by lines */
+.approach {
+  padding: 0;
+  list-style: none;
+}
+.approach li {
+  display: grid;
+  gap: 0.4rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--card-line);
+}
+.approach li:first-child {
+  border-top: 0;
+  padding-top: 0.25rem;
+}
+.step-no {
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+}
+.approach p {
+  line-height: 1.55;
+  text-wrap: pretty;
+}

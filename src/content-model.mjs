@@ -142,6 +142,11 @@ export const defaultAbout = (site) => ({
       text: "I build responsive websites and web applications that are functional, accessible, and easy to maintain. From front-end and back-end development to database integration, user authentication, and content management, I focus on performance, reliability, and scalability.",
     },
   ],
+  approach: [
+    "I begin every project by understanding its purpose and intended audience. Then, I define the project’s requirements and establish a clear direction through research and exploration.",
+    "I translate ideas into wireframes, visual designs, and interactive prototypes. Through experimentation, feedback, and iteration, I refine the design with a focus on usability, functionality, and visual consistency.",
+    "I bring the design to life through development, testing, and refinement. With careful attention to performance, accessibility, and responsiveness, I ensure the final product is reliable, well-crafted, and ready for launch.",
+  ],
 });
 
 // Reads published content from the database. Returns null until the admin has
