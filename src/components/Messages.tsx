@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { site } from "@/lib/site";
 import { sendMessage } from "@/lib/backend";
 import { Avatar } from "./Layout";
-import { Icon, ArrowUp02Icon, Mail01Icon, Tick02Icon } from "./Icon";
+import { Icon, ArrowUp02Icon, Tick02Icon } from "./Icon";
 
 type Step = "email" | "message" | "sending" | "sent" | "failed";
 type Bubble = { from: "leo" | "you"; text: string; status?: string };
@@ -128,10 +128,13 @@ export function Messages() {
   const writing = step === "email" || step === "message";
   return (
     <div className="dm">
+      {/* Laid out like a post's byline, with the email where the date would be. */}
       <header className="dm-head">
-        <Avatar size={56} />
-        <h1>{site.name}</h1>
-        <p>{site.role}, replies by email</p>
+        <Avatar size={44} />
+        <div>
+          <h1>{site.name}</h1>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
       </header>
       <div className="thread" role="log" aria-live="polite" aria-label="Conversation">
         <p className="thread-time" data-wait={arrived ? undefined : ""}>
@@ -231,12 +234,6 @@ export function Messages() {
             <Icon icon={ArrowUp02Icon} size={20} stroke={2} />
           </button>
         </form>
-        <p className="dm-alt">
-          <a href={`mailto:${site.email}`}>
-            <Icon icon={Mail01Icon} size={16} />
-            {site.email}
-          </a>
-        </p>
       </div>
     </div>
   );

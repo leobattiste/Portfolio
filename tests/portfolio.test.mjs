@@ -72,7 +72,7 @@ test('the shell: a tab bar, a back button on posts, hashtags that open the feed'
   for(const href of ['href="/"','href="/dm/"','href="/profile/"'])assert.ok(html.includes(href),href);
   assert.ok(/<a class="tab" href="\/" aria-current="page" aria-label="Feed">/.test(html),'Feed is the current tab');
  }
- assert.ok(post.includes('aria-label="Back"'));assert.ok(!home.includes('aria-label="Back"'));
+ assert.ok(!post.includes('class="topbar"')&&!home.includes('class="topbar"'),'no top bar');
  assert.ok(post.includes('href="/?tag=film"'),'hashtags link to the filtered feed');
  assert.ok(home.includes('id="glass-lens"'),'the refraction filter is in the page');
 });

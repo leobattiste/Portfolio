@@ -1,16 +1,12 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { site, href, media, useContent } from "@/lib/site";
 import { recordView } from "@/lib/backend";
 import {
   Icon,
   Home01Icon,
   BubbleChatIcon,
-  DarkModeIcon,
-  ArrowLeft01Icon,
 } from "./Icon";
 import "./social.css";
-
-const storageKey = "leo-appearance";
 
 const tabs = [
   { id: "feed", label: "Feed", path: "/", icon: Home01Icon },
@@ -23,8 +19,6 @@ const sectionOf = (path: string) =>
       : ["/profile/", "/privacy/", "/terms/"].includes(path)
         ? "profile"
         : "feed";
-const isTabPage = (path: string) =>
-  ["/", "/dm/", "/profile/"].includes(path);
 
 export function Avatar({ size = 32 }: { size?: number }) {
   const { about } = useContent();
@@ -39,71 +33,6 @@ export function Avatar({ size = 32 }: { size?: number }) {
         <span>{site.name.slice(0, 1)}</span>
       )}
     </span>
-  );
-}
-
-function ThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
-  }, []);
-  function apply(next: "light" | "dark") {
-    document.documentElement.dataset.theme = next;
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", next === "dark" ? "#131417" : "#fafafb");
-    try {
-      localStorage.setItem(storageKey, next);
-    } catch {}
-    setTheme(next);
-  }
-  function toggle(event: MouseEvent<HTMLButtonElement>) {
-    const next = theme === "dark" ? "light" : "dark";
-    const root = document.documentElement;
-    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (!document.startViewTransition || still) return apply(next);
-    // The new theme opens as a circle from the button that was pressed.
-    const box = event.currentTarget.getBoundingClientRect();
-    root.style.setProperty("--tx", `${box.left + box.width / 2}px`);
-    root.style.setProperty("--ty", `${box.top + box.height / 2}px`);
-    root.classList.add("theme-switch");
-    document
-      .startViewTransition(() => apply(next))
-      .finished.finally(() => root.classList.remove("theme-switch"));
-  }
-  const next = theme === "dark" ? "light" : "dark";
-  return (
-    <button
-      type="button"
-      className="theme-toggle glass glass-button"
-      onClick={toggle}
-      aria-label={`Switch to ${next} theme`}
-      title={`Switch to ${next} theme`}
-    >
-      <Icon icon={DarkModeIcon} size={20} />
-    </button>
-  );
-}
-
-/* Back goes to where you came from when that was this site, so the feed
-   keeps its filter and scroll position; otherwise it opens the feed. */
-function BackButton() {
-  function back(event: MouseEvent<HTMLAnchorElement>) {
-    try {
-      if (
-        history.length > 1 &&
-        document.referrer &&
-        new URL(document.referrer).host === location.host
-      ) {
-        event.preventDefault();
-        history.back();
-      }
-    } catch {}
-  }
-  return (
-    <a className="glass glass-button" href={href("/")} onClick={back} aria-label="Back">
-      <Icon icon={ArrowLeft01Icon} size={20} />
-    </a>
   );
 }
 
@@ -175,24 +104,12 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
     ).userAgentData?.brands;
     if (brands?.some((b) => /Chromium/.test(b.brand)))
       document.documentElement.dataset.refract = "";
-    // The top bar turns to glass once the page scrolls under it.
-    const onScroll = () =>
-      document.documentElement.toggleAttribute("data-scrolled", window.scrollY > 4);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
     <div className="app">
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <header className="topbar">
-        <div className="topbar-inner">
-          {isTabPage(path) ? null : <BackButton />}
-          <ThemeToggle />
-        </div>
-      </header>
       <main id="main" className="page">
         {children}
       </main>

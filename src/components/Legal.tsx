@@ -30,7 +30,7 @@ export function Privacy() {
       </Section>
       <Section label="Appearance">
         <div className="prose">
-          <p>Your light or dark theme preference is saved in your browser's local storage. It is not sent to the site's database. You can clear it at any time by clearing the site's local storage.</p>
+          <p>The site follows your device's light or dark setting. Nothing about it is stored.</p>
           <p>The temporary identifier used for page-view counting is kept separately in session storage.</p>
         </div>
       </Section>

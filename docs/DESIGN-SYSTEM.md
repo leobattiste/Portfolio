@@ -28,7 +28,7 @@ One family, Schibsted Grotesk Variable, served with the site.
 
 ## Layout
 
-One centred column, 40rem wide, like a phone held in the middle of the screen. There is no header: the theme toggle (and a back button on post pages) float over the top corners, and the page softens as it scrolls under them. A floating tab bar at the bottom holds Feed, DM and Profile.
+One centred column, 40rem wide, like a phone held in the middle of the screen. There is no header and no theme switch: the site follows the device's light or dark setting, live. Leaving a post is done from the tab bar or the browser's back gesture. A floating tab bar at the bottom holds Feed, DM and Profile.
 
 The experiment and the legal pages keep the older wide layout: an 11rem label rail beside the content (`<Section label="…">` and `<Intro>` in `Layout.tsx`).
 
@@ -52,7 +52,7 @@ Glass is for controls that float over content: the bars, the feed filter, the co
 ## Interaction
 
 - **Page transitions.** `@view-transition { navigation: auto }` cross-fades between pages. A post's pictures carry the same `view-transition-name` on the feed and on the post page, and the active tab's highlight slides to the new tab.
-- **Theme.** The toggle opens the new theme as a circle from the button. The choice is stored under `leo-appearance`; first visits follow the system setting.
+- **Theme.** Follows the device setting and switches with it; nothing is stored.
 - **Likes.** The heart pops and fills; the count comes back from the server. Liked posts are remembered under `leo-likes`.
 - **Share.** Opens the phone's share sheet, or copies the link and says so in a toast.
 - **DM.** A contact page in the shape of a chat: an invitation, then the visitor's email (picked out even from a sentence), then the message, then a thank-you.

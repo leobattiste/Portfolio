@@ -4,7 +4,7 @@ import { JSDOM } from "jsdom";
 import { readFile } from "node:fs/promises";
 
 // Exercise the actual React components in a DOM, without replacing the browser QA requirement.
-test("Feed filters, likes, theme, the Aspect ratio experiment and DM work together", async () => {
+test("Feed filters, likes, the Aspect ratio experiment and DM work together", async () => {
   const dom = new JSDOM(
     await readFile(new URL("../dist/index.html", import.meta.url), "utf8"),
     { url: "https://portfolio.test/", pretendToBeVisual: true },
@@ -134,9 +134,7 @@ test("Feed filters, likes, theme, the Aspect ratio experiment and DM work togeth
     await click(heart);
     assert.equal(heart.getAttribute("aria-pressed"), "false");
 
-    await click(document.querySelector(".theme-toggle"));
-    assert.equal(document.documentElement.dataset.theme, "dark");
-    assert.equal(localStorage.getItem("leo-appearance"), "dark");
+    assert.ok(!document.querySelector(".theme-toggle, .topbar"), "no top bar and no theme switch");
     const buttonNamed = (name) => [...document.querySelectorAll("button")].find(b => b.textContent.trim() === name);
     await render("/studio/aspect-ratio/");
     assert.equal(

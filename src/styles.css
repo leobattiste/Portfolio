@@ -585,23 +585,6 @@ a.line:hover {
   animation-duration: 0.45s;
   animation-timing-function: var(--ease);
 }
-.theme-switch * {
-  view-transition-name: none !important;
-}
-.theme-switch::view-transition-old(root) {
-  animation: none;
-}
-.theme-switch::view-transition-new(root) {
-  animation: reveal 0.55s var(--ease);
-}
-@keyframes reveal {
-  from {
-    clip-path: circle(0 at var(--tx, 50%) var(--ty, 0));
-  }
-  to {
-    clip-path: circle(150vmax at var(--tx, 50%) var(--ty, 0));
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   @view-transition {
     navigation: none;
