@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { site } from "@/lib/site";
 import { sendMessage } from "@/lib/backend";
 import { Avatar } from "./Layout";
-import { Icon, ArrowUp02Icon, Mail01Icon, InstagramIcon, Tick02Icon } from "./Icon";
+import { Icon, ArrowUp02Icon, Mail01Icon, Tick02Icon } from "./Icon";
 
 type Step = "email" | "message" | "sending" | "sent" | "failed";
 type Bubble = { from: "leo" | "you"; text: string; status?: string };
@@ -12,7 +12,7 @@ const opening: Bubble[] = [
     from: "leo",
     text: "Interested in working together, have a question, or just want to say hi? Feel free to send me a message.",
   },
-  { from: "leo", text: "Start with your email, so I can write back." },
+  { from: "leo", text: "Let’s start with your email." },
 ];
 const placeholder: Record<string, string> = {
   email: "you@example.com",
@@ -236,12 +236,6 @@ export function Messages() {
             <Icon icon={Mail01Icon} size={16} />
             {site.email}
           </a>
-          {site.instagram ? (
-            <a href={site.instagram} target="_blank" rel="noopener noreferrer">
-              <Icon icon={InstagramIcon} size={16} />
-              Instagram
-            </a>
-          ) : null}
         </p>
       </div>
     </div>
