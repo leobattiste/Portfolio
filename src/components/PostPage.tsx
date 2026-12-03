@@ -1,7 +1,7 @@
 import type { Post } from "@/types";
 import { useContent, host, postTitle } from "@/lib/site";
 import { useLike } from "@/lib/social";
-import { PostHead, Media, Actions, Tags, Tile } from "./Feed";
+import { PostHead, Media, Actions, Tags, PostCard } from "./Feed";
 import { Icon, Link01Icon, Github01Icon } from "./Icon";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
@@ -9,10 +9,10 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
 /* Posts that share the most hashtags come first, then the newest. */
 function related(post: Post, posts: Post[]) {
   return posts
-    .filter((p) => p.slug !== post.slug)
+    .filter((p) => p.slug !== post.slug && !p.pinned)
     .map((p) => ({ p, shared: p.tags.filter((t) => post.tags.includes(t)).length }))
     .sort((a, b) => b.shared - a.shared || b.p.date.localeCompare(a.p.date))
-    .slice(0, 6)
+    .slice(0, 3)
     .map(({ p }) => p);
 }
 
@@ -84,9 +84,9 @@ export function PostPage({ post }: { post: Post }) {
       {more.length ? (
         <section className="related" aria-labelledby="more-heading">
           <h2 id="more-heading">More posts</h2>
-          <div className="grid">
+          <div className="feed">
             {more.map((p) => (
-              <Tile key={p.slug} post={p} />
+              <PostCard key={p.slug} post={p} />
             ))}
           </div>
         </section>

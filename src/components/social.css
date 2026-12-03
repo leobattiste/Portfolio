@@ -415,8 +415,9 @@
   display: block;
   padding-inline: 0.125rem;
 }
+/* Every post title on a card is 20px, whatever the kind. */
 .post-title h2 {
-  font-size: 1.3125rem;
+  font-size: 1.25rem;
   font-weight: 650;
   letter-spacing: -0.022em;
   line-height: 1.2;
@@ -432,10 +433,6 @@
   text-underline-offset: 0.18em;
   text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
 }
-.post-journal .post-title h2 {
-  font-size: 1.5rem;
-  line-height: 1.15;
-}
 .post-caption {
   padding-inline: 0.125rem;
   font-size: 0.9375rem;
@@ -447,13 +444,15 @@
   color: var(--graphite);
 }
 .post-caption h2 {
-  display: inline;
-  font-size: inherit;
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1.25rem;
   font-weight: 650;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+  text-wrap: balance;
 }
-.post-caption p {
-  display: inline;
-}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -693,66 +692,6 @@
   padding: 0;
 }
 
-/* Grid of squares (Explore, Profile, related posts) ----------------- */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.375rem;
-}
-.tile {
-  position: relative;
-  aspect-ratio: 1;
-  border-radius: 0.875rem;
-  overflow: hidden;
-  background: var(--wash);
-  transition: transform 0.3s var(--ease);
-}
-.tile:active {
-  transform: scale(0.97);
-}
-.tile img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s var(--ease);
-}
-.tile:hover img {
-  transform: scale(1.04);
-}
-.tile-text {
-  display: flex;
-  align-items: flex-end;
-  height: 100%;
-  padding: 0.75rem;
-  font-size: clamp(0.8125rem, 0.7rem + 0.5vw, 1rem);
-  font-weight: 650;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-  overflow: hidden;
-}
-.tile-journal {
-  background: color-mix(in srgb, var(--marigold) 24%, var(--card));
-}
-.tile-art {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  background: radial-gradient(120% 90% at 50% 100%, #2b2433, #0e0d12);
-}
-.tile-art .art-frame {
-  width: 86%;
-}
-.tile-kind {
-  position: absolute;
-  top: 0.4rem;
-  right: 0.4rem;
-  display: grid;
-  place-items: center;
-  width: 1.625rem;
-  height: 1.625rem;
-  border-radius: 50%;
-  color: var(--ink);
-}
 .group-title {
   margin: 1.75rem 0 0.75rem;
   font-size: 1.0625rem;
@@ -1063,39 +1002,9 @@
   font-size: 0.9375rem;
   color: var(--graphite);
 }
-.stats {
-  display: flex;
-  gap: 1.5rem;
-  padding-bottom: 1rem;
-  color: var(--graphite);
-}
-.stats strong {
-  font-weight: 650;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
 .bio-statement {
   margin-bottom: 0.5rem;
   font-weight: 500;
-}
-.bio .prose {
-  max-height: 4.65em;
-  overflow: hidden;
-  -webkit-mask: linear-gradient(#000 55%, transparent);
-  mask: linear-gradient(#000 55%, transparent);
-}
-.bio-open .prose {
-  max-height: none;
-  -webkit-mask: none;
-  mask: none;
-}
-.text-more {
-  margin-top: 0.25rem;
-  font-weight: 600;
-}
-.text-more:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 .profile-actions {
   display: flex;
@@ -1105,22 +1014,11 @@
 .profile-actions .pill:not(.pill-icon) {
   flex: 1;
 }
-.skills ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.skills li {
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
-  border: 1px solid var(--mist);
-  font-size: 0.875rem;
-}
 /* An iOS segmented control */
 .segments {
   display: flex;
   gap: 0.125rem;
-  margin: 1.75rem 0 0.75rem;
+  margin: 1.25rem 0 1rem;
   padding: 0.1875rem;
   border-radius: 999px;
   background: var(--wash);
@@ -1141,7 +1039,8 @@
     color 0.2s,
     box-shadow 0.2s;
 }
-.segments [aria-pressed="true"] {
+.segments [aria-pressed="true"],
+.segments [aria-selected="true"] {
   background: var(--card);
   color: var(--ink);
   box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.18);
@@ -1170,9 +1069,6 @@
   .post {
     padding: 1rem 1rem 0.75rem;
   }
-  .grid {
-    gap: 0.5rem;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .burst {
@@ -1180,16 +1076,24 @@
   }
 }
 
-/* A life post with no picture (like the pinned welcome) leads with its title. */
-.post-life:not(:has(.media)) .post-caption h2 {
-  display: block;
-  margin-bottom: 0.4rem;
-  font-size: 1.3125rem;
-  letter-spacing: -0.022em;
-  line-height: 1.2;
-  text-wrap: balance;
+/* Profile tabs: Biography and Expertise */
+.profile-panel {
+  padding-top: 0.25rem;
 }
-.post-life:not(:has(.media)) .post-caption p {
-  display: block;
-  font-size: 1rem;
+.expertise {
+  display: grid;
+  gap: 0.5rem;
+}
+.expertise li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 1rem;
+  font-weight: 550;
+}
+.related .feed {
+  margin-top: 0.75rem;
 }

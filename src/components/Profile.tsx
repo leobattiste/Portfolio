@@ -1,22 +1,18 @@
 import { useState } from "react";
-import type { Kind } from "@/types";
 import { site, href, useContent } from "@/lib/site";
+import { shareLink } from "@/lib/social";
 import { Avatar } from "./Layout";
-import { Tile } from "./Feed";
-import { Icon, Location01Icon, Mail01Icon, InstagramIcon, GridViewIcon, Briefcase01Icon, BookOpen01Icon } from "./Icon";
+import { Icon, Location01Icon, Mail01Icon, Share08Icon } from "./Icon";
 
-const views = [
-  { id: "all", label: "Posts", icon: GridViewIcon },
-  { id: "work", label: "Work", icon: Briefcase01Icon },
-  { id: "journal", label: "Journal", icon: BookOpen01Icon },
+const tabs = [
+  { id: "bio", label: "Biography" },
+  { id: "expertise", label: "Expertise" },
 ] as const;
 
 export function Profile() {
-  const { posts, about } = useContent();
-  const [view, setView] = useState<"all" | Kind>("all");
-  const [more, setMore] = useState(false);
-  const count = (k: Kind) => posts.filter((p) => p.kind === k).length;
-  const shown = view === "all" ? posts : posts.filter((p) => p.kind === view);
+  const { about } = useContent();
+  const [tab, setTab] = useState<"bio" | "expertise">("bio");
+  const expertise = (about.disciplines || []).filter(Boolean);
   return (
     <div className="profile">
       <section className="profile-head">
@@ -32,30 +28,6 @@ export function Profile() {
           ) : null}
         </div>
       </section>
-      <ul className="stats">
-        <li>
-          <strong>{posts.length}</strong> posts
-        </li>
-        <li>
-          <strong>{count("work")}</strong> {count("work") === 1 ? "project" : "projects"}
-        </li>
-        <li>
-          <strong>{count("journal")}</strong> {count("journal") === 1 ? "entry" : "entries"}
-        </li>
-      </ul>
-      <div className={`bio${more ? " bio-open" : ""}`}>
-        {about.statement ? <p className="bio-statement">{about.statement}</p> : null}
-        <div className="prose" id="bio-text" dangerouslySetInnerHTML={{ __html: about.html }} />
-        <button
-          type="button"
-          className="text-more"
-          aria-expanded={more}
-          aria-controls="bio-text"
-          onClick={() => setMore(!more)}
-        >
-          {more ? "Less" : "More"}
-        </button>
-      </div>
       <div className="profile-actions">
         <a className="pill pill-primary" href={href("/dm/")}>
           Message
@@ -64,52 +36,59 @@ export function Profile() {
           <Icon icon={Mail01Icon} size={18} />
           Email
         </a>
-        {site.instagram ? (
-          <a
-            className="pill pill-icon"
-            href={site.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-          >
-            <Icon icon={InstagramIcon} size={20} />
-          </a>
-        ) : null}
+        <button
+          type="button"
+          className="pill pill-icon"
+          aria-label="Share profile"
+          onClick={() => shareLink(`${site.name}, ${site.role.toLowerCase()}`, href("/"))}
+        >
+          <Icon icon={Share08Icon} size={20} />
+        </button>
       </div>
-      {about.disciplines?.filter(Boolean).length ? (
-        <section className="skills" aria-labelledby="skills-heading">
-          <h2 id="skills-heading" className="group-title">
-            What I do
-          </h2>
-          <ul>
-            {about.disciplines.filter(Boolean).map((d) => (
-              <li key={d}>{d}</li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-      <section aria-label="Posts">
-        <div className="segments" role="group" aria-label="Show">
-          {views.map((v) => (
-            <button
-              key={v.id}
-              type="button"
-              aria-pressed={view === v.id}
-              onClick={() => setView(v.id)}
-            >
-              <Icon icon={v.icon} size={20} />
-              <span>{v.label}</span>
-            </button>
+      <div className="segments" role="tablist" aria-label="About">
+        {tabs
+          .filter((t) => t.id === "bio" || expertise.length)
+          .map((t) => (
+          <button
+            key={t.id}
+            id={`tab-${t.id}`}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.id}
+            aria-controls={`panel-${t.id}`}
+            onClick={() => setTab(t.id)}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      <section
+        id="panel-bio"
+        role="tabpanel"
+        aria-labelledby="tab-bio"
+        className="profile-panel"
+        hidden={tab !== "bio"}
+      >
+        {about.statement ? <p className="bio-statement">{about.statement}</p> : null}
+        <div className="prose" dangerouslySetInnerHTML={{ __html: about.html }} />
+      </section>
+      <section
+        id="panel-expertise"
+        role="tabpanel"
+        aria-labelledby="tab-expertise"
+        className="profile-panel"
+        hidden={tab !== "expertise"}
+      >
+        <ul className="expertise">
+          {expertise.map((d) => (
+            <li key={d}>{d}</li>
           ))}
-        </div>
-        <div className="grid">
-          {shown.map((p) => (
-            <Tile key={p.slug} post={p} />
-          ))}
-        </div>
+        </ul>
       </section>
       <footer className="profile-foot">
-        <span>© {site.updated.slice(0, 4)} {site.name}</span>
+        <span>
+          © {site.updated.slice(0, 4)} {site.name}
+        </span>
         <a href={href("/privacy/")}>Privacy</a>
         <a href={href("/terms/")}>Terms</a>
       </footer>

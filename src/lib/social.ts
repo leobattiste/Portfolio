@@ -56,12 +56,15 @@ export function useLike(post: Post) {
 export const toast = (text: string) =>
   window.dispatchEvent(new CustomEvent("leo-toast", { detail: text }));
 
-export async function share(post: Post) {
-  const url = new URL(postHref(post), location.href).href;
-  const title = postTitle(post);
+export const share = (post: Post) =>
+  shareLink(postTitle(post), postHref(post), post.caption);
+
+/* The phone's share sheet, or the link copied with a note saying so. */
+export async function shareLink(title: string, path: string, text = "") {
+  const url = new URL(path, location.href).href;
   try {
     if (navigator.share) {
-      await navigator.share({ title, text: post.caption, url });
+      await navigator.share({ title, text, url });
       return;
     }
   } catch (error) {

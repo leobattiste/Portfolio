@@ -327,32 +327,6 @@ export function PostCard({
   );
 }
 
-/* A square for the Profile grid and related posts. */
-export function Tile({ post }: { post: Post }) {
-  const picture = post.media.find((m) => !isVideo(m.src));
-  return (
-    <a className={`tile tile-${post.kind}`} href={postHref(post)}>
-      {picture ? (
-        <img src={media(picture.src)} width="400" height="400" alt="" loading="lazy" />
-      ) : post.details.art === "aspect-ratio" ? (
-        <span className="tile-art" aria-hidden="true">
-          <AspectRatioArt />
-        </span>
-      ) : (
-        <span className="tile-text" aria-hidden="true">
-          {postTitle(post)}
-        </span>
-      )}
-      <span className="sr-only">
-        {kindLabel[post.kind]}: {postTitle(post)}
-      </span>
-      <span className="tile-kind glass" aria-hidden="true">
-        <Icon icon={kindIcon[post.kind]} size={14} stroke={1.8} />
-      </span>
-    </a>
-  );
-}
-
 /* All, Work, Journal. A hashtag picked on a post shows as one more chip,
    which clears the filter when pressed. */
 const sections = [

@@ -959,12 +959,12 @@ function AboutEditor() {
         />
       </section>
       <section className="admin-section">
-        <h2 className="label">What I do</h2>
+        <h2 className="label">Expertise</h2>
         <textarea
           className="plain-area"
           rows={Math.max(3, (row.disciplines || []).length + 1)}
           value={(row.disciplines || []).join("\n")}
-          aria-label="What I do, one per line"
+          aria-label="Expertise, one per line"
           placeholder="One per line"
           onChange={(e) => set({ disciplines: e.target.value.split("\n") })}
         />
