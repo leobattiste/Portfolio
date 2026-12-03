@@ -10,7 +10,7 @@ import {
 } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { site, initial, href, host, media, prettyDate } from "@/lib/site";
-import { slugify, fromPost, toPost, tagList } from "../content-model.mjs";
+import { slugify, fromPost, toPost, tagList, isMediaKind } from "../content-model.mjs";
 import { PostCard } from "@/components/Feed";
 import { db, upload, problem } from "./db";
 import { RichText } from "./RichText";
@@ -329,7 +329,15 @@ function ImageSlot({
 }
 
 /* Posts: everything in the feed -------------------------------------- */
-const kindNames = { work: "Work", journal: "Journal", life: "Life" } as const;
+const kindNames = {
+  work: "Projects",
+  journal: "Writings",
+  photo: "Photos",
+  video: "Videos",
+  life: "Other",
+} as const;
+// The four kinds offered when posting; "Other" holds older posts like the welcome.
+const pickable = ["work", "journal", "photo", "video"] as const;
 type KindId = keyof typeof kindNames;
 const now = () => new Date().toISOString();
 const isScheduled = (r: Row) => r.published && new Date(r.published_at) > new Date();
@@ -368,7 +376,12 @@ function QuickPost({ onDone }: { onDone: () => void }) {
     setBusy(true);
     const stem = slugify(caption.split(/\s+/).slice(0, 6).join(" ")) || "post";
     const { error } = await db.from("posts").insert({
-      kind: "life",
+      // Filed by what's attached: videos under Videos, photos under Photos.
+      kind: items.length
+        ? items.every((m) => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(m.src))
+          ? "video"
+          : "photo"
+        : "life",
       slug: `${stem}-${Date.now().toString(36).slice(-4)}`,
       title: "",
       caption,
@@ -462,9 +475,10 @@ function PostList() {
         {(
           [
             ["all", "All"],
-            ["work", "Work"],
-            ["journal", "Journal"],
-            ["life", "Life"],
+            ["work", "Projects"],
+            ["journal", "Writings"],
+            ["photo", "Photos"],
+            ["video", "Videos"],
             ["draft", "Drafts and scheduled"],
           ] as const
         ).map(([id, label]) => (
@@ -559,15 +573,25 @@ async function measure(file: File): Promise<{ width?: number; height?: number }>
   }
 }
 
-function MediaPicker({ items, onChange }: { items: Row[]; onChange: (items: Row[]) => void }) {
+function MediaPicker({
+  items,
+  onChange,
+  accept = "both",
+}: {
+  items: Row[];
+  onChange: (items: Row[]) => void;
+  accept?: "image" | "video" | "both";
+}) {
+  const allowed = accept === "both" ? /^(image|video)\// : accept === "image" ? /^image\// : /^video\//;
+  const noun = accept === "both" ? "photos or video" : accept === "image" ? "photos" : "videos";
   const input = useRef<HTMLInputElement>(null);
   const [state, setState] = useState("");
   const [over, setOver] = useState(false);
   const latest = useRef(items);
   latest.current = items;
   async function add(files: FileList | File[]) {
-    const list = [...files].filter((f) => /^(image|video)\//.test(f.type));
-    if (!list.length) return;
+    const list = [...files].filter((f) => allowed.test(f.type));
+    if (!list.length) return setState(`Only ${noun} can be added here.`);
     try {
       for (const [i, file] of list.entries()) {
         setState(`Uploading ${i + 1} of ${list.length}`);
@@ -647,7 +671,7 @@ function MediaPicker({ items, onChange }: { items: Row[]; onChange: (items: Row[
       ) : null}
       <div className="media-drop">
         <button type="button" className="button" onClick={() => input.current?.click()}>
-          {items.length ? "Add more" : "Add photos or video"}
+          {items.length ? "Add more" : `Add ${noun}`}
         </button>
         <span className="muted">
           {state || "Or drop files here. They swipe in this order, like a carousel."}
@@ -656,10 +680,10 @@ function MediaPicker({ items, onChange }: { items: Row[]; onChange: (items: Row[
       <input
         ref={input}
         type="file"
-        accept="image/*,video/*"
+        accept={accept === "both" ? "image/*,video/*" : `${accept}/*`}
         multiple
         hidden
-        aria-label="Upload photos or video"
+        aria-label={`Upload ${noun}`}
         onChange={(e) => {
           if (e.target.files) add(e.target.files);
           e.target.value = "";
@@ -730,7 +754,7 @@ function TagInput({
 }
 
 const blankPost = () => ({
-  kind: "life",
+  kind: "photo",
   title: "",
   slug: "",
   caption: "",
@@ -861,10 +885,12 @@ function PostEditor({ id }: { id: string }) {
       `${kind}-${String(row.published_at).slice(0, 10)}`;
     const slug = slugify(row.slug || fallback);
     if (!slug) return setNote("The address needs at least one letter or number.");
-    if (kind !== "life" && !String(row.title || "").trim())
+    if (!isMediaKind(kind) && !String(row.title || "").trim())
       return setNote("Add a title before saving.");
-    if (kind === "life" && !String(row.caption || "").trim() && !row.media?.length)
-      return setNote("Add a photo, a video or a description before saving.");
+    if (isMediaKind(kind) && !String(row.caption || "").trim() && !row.media?.length)
+      return setNote(
+        kind === "video" ? "Add a video or a description before saving." : "Add a photo or a description before saving.",
+      );
     const details = Object.fromEntries(
       Object.entries(row.details || {}).filter(([, v]) => typeof v === "string" && v.trim()),
     );
@@ -873,7 +899,7 @@ function PostEditor({ id }: { id: string }) {
       slug,
       title: String(row.title || "").trim(),
       caption: String(row.caption || "").trim(),
-      body: kind === "life" ? row.body || "" : isEmptyBody(row.body) ? "" : row.body,
+      body: isMediaKind(kind) ? row.body || "" : isEmptyBody(row.body) ? "" : row.body,
       media: (row.media || []).map((m: Row) => ({ ...m, alt: String(m.alt || "").trim() })),
       tags: tagList(row.tags),
       details,
@@ -966,7 +992,7 @@ function PostEditor({ id }: { id: string }) {
         </div>
       ) : null}
       <div className="kind-picker cats" role="group" aria-label="Kind of post">
-        {(Object.keys(kindNames) as KindId[]).map((k) => (
+        {pickable.map((k) => (
           <button key={k} type="button" aria-pressed={kind === k} onClick={() => pickKind(k)}>
             {kindNames[k]}
           </button>
@@ -977,12 +1003,20 @@ function PostEditor({ id }: { id: string }) {
           ? "A project with a case study. Opens on its own page."
           : kind === "journal"
             ? "Writing, shown title first."
-            : "Photos and video, posted like Instagram. Several swipe as a carousel."}
+            : kind === "photo"
+              ? "Photos, posted like Instagram. Several swipe as a carousel."
+              : kind === "video"
+                ? "Video, posted like Instagram. Several swipe as a carousel."
+                : "An older post. Pick a kind above to file it under Projects, Writings, Photos or Videos."}
       </p>
-      {kind === "life" ? (
+      {isMediaKind(kind) ? (
         <section className="admin-section">
-          <h2 className="label">Photos and video</h2>
-          <MediaPicker items={row.media || []} onChange={(m) => set({ media: m })} />
+          <h2 className="label">{kind === "video" ? "Videos" : kind === "photo" ? "Photos" : "Photos and video"}</h2>
+          <MediaPicker
+            items={row.media || []}
+            onChange={(m) => set({ media: m })}
+            accept={kind === "video" ? "video" : kind === "photo" ? "image" : "both"}
+          />
         </section>
       ) : (
         <>
@@ -1009,7 +1043,7 @@ function PostEditor({ id }: { id: string }) {
         className="statement title-input lead-input"
         rows={2}
         value={row.caption}
-        placeholder={kind === "life" ? "Write a description" : "Description, shown on the card"}
+        placeholder={isMediaKind(kind) ? "Write a description" : "Description, shown on the card"}
         aria-label="Description"
         onChange={(e) => set({ caption: e.target.value })}
       />
@@ -1030,7 +1064,7 @@ function PostEditor({ id }: { id: string }) {
           </div>
         </section>
       ) : null}
-      {kind !== "life" ? (
+      {!isMediaKind(kind) ? (
         <section className="admin-section">
           <h2 className="label">{kind === "work" ? "Case study" : "Entry"}</h2>
           <RichText

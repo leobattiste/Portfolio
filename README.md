@@ -1,6 +1,6 @@
 # Leo Battiste, product designer
 
-A portfolio set up like a social app: a feed of work, journal entries and personal posts, a DM page that works as the contact form, and a profile. Built with React, TypeScript and Vite, with hand-written styles and Hugeicons. Every public page is rendered to static HTML and hydrated with React.
+A portfolio set up like a social app: a feed of projects, writings, photos and videos, a DM page that works as the contact form, and a profile. Built with React, TypeScript and Vite, with hand-written styles and Hugeicons. Every public page is rendered to static HTML and hydrated with React.
 
 ## Develop
 
@@ -25,7 +25,7 @@ The output is `dist/`: the feed (`/`), DM (`/contact/`), Profile (`/profile/`), 
 
 ## Content and source
 
-- Posts live in the Supabase `posts` table and are written in the admin (`/admin/#/posts`). Each has a kind (work, journal or life), pictures or video, hashtags, an optional long body, and can be pinned or scheduled.
+- Posts live in the Supabase `posts` table and are written in the admin (`/admin/#/posts`). Each has a kind (`work` = Projects, `journal` = Writings, `photo`, `video`, or `life` for older posts like the welcome), pictures or video, hashtags, an optional long body, and can be pinned or scheduled.
 - `content/site.json`, `content/projects/*.json` and `content/journal/*.md`: the starting content, used when the database can't be reached. Projects and entries become posts at build time.
 - `src/content-model.mjs`: the post shape shared by the build, the site and the admin, plus sorting and hashtag filtering.
 - `src/components/Layout.tsx`: the shell: the glass tab bar, the refraction filter and the toast.

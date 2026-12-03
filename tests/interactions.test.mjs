@@ -106,16 +106,16 @@ test("Feed filters, likes and the contact page work together", async () => {
     assert.match(posts()[0].textContent, /Welcome to my small corner of the internet/);
     assert.deepEqual(
       [...document.querySelectorAll(".tagbar button")].map((b) => b.textContent.trim()),
-      ["All", "Work", "Journal"],
+      ["All", "Projects", "Writings", "Photos", "Videos"],
       "the filter is plain words, not hashtags",
     );
 
     // The filter works in place and keeps its choice in the address.
-    await click(chip("Journal"));
-    assert.equal(chip("Journal").getAttribute("aria-pressed"), "true");
+    await click(chip("Writings"));
+    assert.equal(chip("Writings").getAttribute("aria-pressed"), "true");
     assert.ok(posts().length > 0 && posts().every((p) => p.classList.contains("post-journal")));
     assert.equal(new URL(location.href).searchParams.getAll("tag").join(), "journal");
-    await click(chip("Work"));
+    await click(chip("Projects"));
     assert.ok(posts().every((p) => p.classList.contains("post-work")));
     await click(chip("All"));
     assert.equal(location.search, "");

@@ -20,6 +20,7 @@ export {
   Briefcase01Icon,
   BookOpen01Icon,
   Camera01Icon,
+  Video01Icon,
   Link01Icon,
   Github01Icon,
   Clock01Icon,

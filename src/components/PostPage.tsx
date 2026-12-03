@@ -1,6 +1,7 @@
 import type { Post } from "@/types";
 import { useContent, host, postTitle } from "@/lib/site";
 import { useLike } from "@/lib/social";
+import { isMediaKind } from "../content-model.mjs";
 import { PostHead, Media, Actions, Tags, PostCard } from "./Feed";
 import { Icon, Link01Icon, Github01Icon } from "./Icon";
 
@@ -10,6 +11,8 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
 const moreHeading = {
   journal: "Read from the journal",
   work: "Explore other case studies",
+  photo: "More photos",
+  video: "More videos",
   life: "Discover others",
 } as const;
 
@@ -36,7 +39,7 @@ export function PostPage({ post }: { post: Post }) {
     ["Platform", d.platform],
     ["Status", d.status],
   ].filter(([, value]) => value);
-  const life = post.kind === "life";
+  const life = isMediaKind(post.kind);
   const more = related(post, posts);
   return (
     <>

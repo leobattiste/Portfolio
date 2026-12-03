@@ -89,7 +89,13 @@ export const host = (url: string) => {
     return url;
   }
 };
-export const kindLabel = { work: "Work", journal: "Journal", life: "Life" } as const;
+export const kindLabel = {
+  work: "Project",
+  journal: "Writing",
+  photo: "Photo",
+  video: "Video",
+  life: "Post",
+} as const;
 export const postTitle = (p: Post) =>
   p.title || p.caption.split(/(?<=[.!?])\s/)[0].slice(0, 80) || kindLabel[p.kind];
 

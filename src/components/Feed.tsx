@@ -18,7 +18,7 @@ import {
   useContent,
 } from "@/lib/site";
 import { useLike, share } from "@/lib/social";
-import { matches } from "../content-model.mjs";
+import { matches, isMediaKind } from "../content-model.mjs";
 import { Avatar } from "./Layout";
 import {
   Icon,
@@ -30,12 +30,15 @@ import {
   Briefcase01Icon,
   BookOpen01Icon,
   Camera01Icon,
+  Video01Icon,
   Cancel01Icon,
 } from "./Icon";
 
 export const kindIcon = {
   work: Briefcase01Icon,
   journal: BookOpen01Icon,
+  photo: Camera01Icon,
+  video: Video01Icon,
   life: Camera01Icon,
 };
 const openLabel = (p: Post) =>
@@ -289,7 +292,7 @@ export function PostCard({
 }) {
   const open = postHref(post);
   const { like } = useLike(post);
-  const life = post.kind === "life";
+  const life = isMediaKind(post.kind);
   return (
     <article className={`post post-${post.kind}`}>
       <PostHead post={post} onTag={onTag} />
@@ -317,12 +320,14 @@ export function PostCard({
   );
 }
 
-/* All, Work, Journal. A hashtag picked on a post shows as one more chip,
+/* All, Projects, Writings, Photos, Videos. A hashtag picked on a post shows as one more chip,
    which clears the filter when pressed. */
 const sections = [
   { id: "", label: "All" },
-  { id: "work", label: "Work" },
-  { id: "journal", label: "Journal" },
+  { id: "work", label: "Projects" },
+  { id: "journal", label: "Writings" },
+  { id: "photo", label: "Photos" },
+  { id: "video", label: "Videos" },
 ];
 function FilterBar({
   chosen,
