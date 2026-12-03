@@ -108,10 +108,16 @@
 }
 .app .page {
   max-width: calc(var(--column) + 2 * var(--gutter));
+  margin-inline: auto;
   padding-inline: var(--gutter);
+  padding-top: calc(3.75rem + env(safe-area-inset-top));
   padding-bottom: calc(var(--bar) + var(--bar-gap) + 2.5rem);
   min-height: auto;
   display: block;
+}
+/* The feed starts with its filter, level with the theme toggle. */
+.app .page:has(> .tagbar) {
+  padding-top: env(safe-area-inset-top);
 }
 /* Long-form pages (the experiment, legal pages) use the full width. */
 .app .page:has(> .row, > * > .row, > .lab) {
@@ -121,11 +127,16 @@
   max-width: none;
 }
 
+/* No header: the back button and theme toggle float over the page. */
 .topbar {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 40;
   padding-top: env(safe-area-inset-top);
+  pointer-events: none;
+}
+.topbar-inner > * {
+  pointer-events: auto;
 }
 /* The scroll edge: content softens as it passes under the bar. */
 .topbar::before {
@@ -152,12 +163,6 @@
   max-width: calc(var(--column) + 2 * var(--gutter));
   margin-inline: auto;
   padding: 0.625rem var(--gutter);
-  min-height: 3.75rem;
-}
-.wordmark {
-  font-size: 1.0625rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
 }
 .theme-toggle {
   margin-left: auto;
@@ -314,7 +319,7 @@
 /* Feed -------------------------------------------------------------- */
 .tagbar {
   position: sticky;
-  top: calc(3.75rem + env(safe-area-inset-top));
+  top: env(safe-area-inset-top);
   z-index: 30;
   margin-inline: calc(-1 * var(--gutter));
   scroll-margin-top: 4rem;
@@ -333,11 +338,11 @@
 }
 .tagbar-track {
   position: relative;
-  padding-top: 0.5rem !important;
   display: flex;
   gap: 0.5rem;
   overflow-x: auto;
-  padding: 0.25rem var(--gutter) 1rem;
+  /* Level with the floating theme toggle, and clear of it on the right. */
+  padding: 0.75rem calc(var(--gutter) + 3rem) 1rem var(--gutter);
   scrollbar-width: none;
   -webkit-mask: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - 2rem), transparent);
   mask: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - 2rem), transparent);

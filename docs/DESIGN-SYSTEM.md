@@ -28,7 +28,7 @@ One family, Schibsted Grotesk Variable, served with the site.
 
 ## Layout
 
-One centred column, 40rem wide, like a phone held in the middle of the screen. A top bar holds the name (or a back button on post pages) and the theme toggle; it softens what scrolls under it. A floating tab bar at the bottom holds Feed, DM and Profile.
+One centred column, 40rem wide, like a phone held in the middle of the screen. There is no header: the theme toggle (and a back button on post pages) float over the top corners, and the page softens as it scrolls under them. A floating tab bar at the bottom holds Feed, DM and Profile.
 
 The experiment and the legal pages keep the older wide layout: an 11rem label rail beside the content (`<Section label="…">` and `<Intro>` in `Layout.tsx`).
 

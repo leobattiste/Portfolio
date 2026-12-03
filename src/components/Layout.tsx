@@ -190,9 +190,6 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
       <header className="topbar">
         <div className="topbar-inner">
           {isTabPage(path) ? null : <BackButton />}
-          <a className="wordmark" href={href("/")}>
-            {site.name}
-          </a>
           <ThemeToggle />
         </div>
       </header>
