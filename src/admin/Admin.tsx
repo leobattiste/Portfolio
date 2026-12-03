@@ -927,6 +927,9 @@ function AboutEditor() {
     const value = {
       ...row,
       disciplines: (row.disciplines || []).map((d: string) => d.trim()).filter(Boolean),
+      expertise: (row.expertise || [])
+        .map((e: Row) => ({ title: String(e.title || "").trim(), text: String(e.text || "").trim() }))
+        .filter((e: Row) => e.title),
     };
     const { error } = await db
       .from("site_content")
@@ -960,14 +963,44 @@ function AboutEditor() {
       </section>
       <section className="admin-section">
         <h2 className="label">Expertise</h2>
-        <textarea
-          className="plain-area"
-          rows={Math.max(3, (row.disciplines || []).length + 1)}
-          value={(row.disciplines || []).join("\n")}
-          aria-label="Expertise, one per line"
-          placeholder="One per line"
-          onChange={(e) => set({ disciplines: e.target.value.split("\n") })}
-        />
+        <div className="expertise-editor">
+          {(row.expertise || []).map((e: Row, i: number) => {
+            const change = (patch: Row) =>
+              set({ expertise: row.expertise.map((x: Row, j: number) => (j === i ? { ...x, ...patch } : x)) });
+            return (
+              <div key={i} className="expertise-item">
+                <input
+                  value={e.title}
+                  placeholder="Area, like Product Design"
+                  aria-label={`Area ${i + 1}`}
+                  onChange={(ev) => change({ title: ev.target.value })}
+                />
+                <textarea
+                  className="plain-area"
+                  rows={4}
+                  value={e.text}
+                  placeholder="What you do in this area"
+                  aria-label={`Description of area ${i + 1}`}
+                  onChange={(ev) => change({ text: ev.target.value })}
+                />
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={() => set({ expertise: row.expertise.filter((_: Row, j: number) => j !== i) })}
+                >
+                  Remove
+                </button>
+              </div>
+            );
+          })}
+          <button
+            type="button"
+            className="chip"
+            onClick={() => set({ expertise: [...(row.expertise || []), { title: "", text: "" }] })}
+          >
+            Add an area
+          </button>
+        </div>
       </section>
       <SaveBar row={row} note={note} busy={busy} onSave={save} viewPath="/profile/" />
     </>

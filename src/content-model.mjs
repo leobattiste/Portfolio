@@ -127,7 +127,21 @@ export const defaultAbout = (site) => ({
     "I work across brand and product, so how something looks and how it works come from the same place.",
   html: `<p>I’m ${escape(site.name)}, a ${escape(site.role.toLowerCase())}${site.location ? ` based in ${escape(site.location)}` : ""}. I like owning a product from the first idea to the shipped code, because the decisions that matter most tend to fall between disciplines.</p>`,
   portrait: "portrait.jpg",
-  disciplines: ["Product Design", "UI/UX Design", "Web Design", "Web Development"],
+  disciplines: ["Product Design", "Web Design", "Web Development"],
+  expertise: [
+    {
+      title: "Product Design",
+      text: "I design digital products from concept to final experience, focusing on both user needs and business goals. From research and user flows to wireframes, interface design, interactive prototypes, and design systems, I create experiences that are intuitive, functional, and purposeful.",
+    },
+    {
+      title: "Web Design",
+      text: "I design websites that reflect your brand, communicate your message, and provide a seamless browsing experience. My approach brings together visual direction, page layouts, typography, navigation, and interactions to create cohesive experiences across all devices.",
+    },
+    {
+      title: "Web Development",
+      text: "I build responsive websites and web applications that are functional, accessible, and easy to maintain. From front-end and back-end development to database integration, user authentication, and content management, I focus on performance, reliability, and scalability.",
+    },
+  ],
 });
 
 // Reads published content from the database. Returns null until the admin has

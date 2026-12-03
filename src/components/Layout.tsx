@@ -207,9 +207,9 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
               className="tab"
               href={href(t.path)}
               aria-current={section === t.id ? "page" : undefined}
+              aria-label={t.label}
             >
-              {t.icon ? <Icon icon={t.icon} size={24} /> : <Avatar size={26} />}
-              <span>{t.label}</span>
+              {t.icon ? <Icon icon={t.icon} size={24} /> : <Avatar size={28} />}
             </a>
           ))}
         </div>

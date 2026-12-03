@@ -745,3 +745,24 @@ a.button {
   border-color: var(--ink);
   color: var(--paper);
 }
+
+/* Profile: areas of expertise, each a name and a paragraph */
+.expertise-editor {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+.expertise-item {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+}
+.expertise-item input {
+  font-weight: 600;
+  padding-block: 0.2rem !important;
+  border-bottom: 1px solid var(--mist) !important;
+}
+.expertise-item .plain-area {
+  max-width: none;
+  line-height: 1.55;
+}

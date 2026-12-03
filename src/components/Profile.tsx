@@ -12,7 +12,10 @@ const tabs = [
 export function Profile() {
   const { about } = useContent();
   const [tab, setTab] = useState<"bio" | "expertise">("bio");
-  const expertise = (about.disciplines || []).filter(Boolean);
+  // Written areas of expertise, or the older plain list of names.
+  const expertise = about.expertise?.filter((e) => e.title.trim()).length
+    ? about.expertise.filter((e) => e.title.trim())
+    : (about.disciplines || []).filter(Boolean).map((title) => ({ title, text: "" }));
   return (
     <div className="profile">
       <section className="profile-head">
@@ -80,8 +83,11 @@ export function Profile() {
         hidden={tab !== "expertise"}
       >
         <ul className="expertise">
-          {expertise.map((d) => (
-            <li key={d}>{d}</li>
+          {expertise.map((e) => (
+            <li key={e.title}>
+              <h2>{e.title}</h2>
+              {e.text ? <p>{e.text}</p> : null}
+            </li>
           ))}
         </ul>
       </section>

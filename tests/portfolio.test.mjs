@@ -70,7 +70,7 @@ test('the shell: a tab bar, a back button on posts, hashtags that open the feed'
  for(const html of [home,post]){
   assert.ok(html.includes('aria-label="Main"'),'tab bar');
   for(const href of ['href="/"','href="/dm/"','href="/profile/"'])assert.ok(html.includes(href),href);
-  assert.ok(/<a class="tab" href="\/" aria-current="page">/.test(html),'Feed is the current tab');
+  assert.ok(/<a class="tab" href="\/" aria-current="page" aria-label="Feed">/.test(html),'Feed is the current tab');
  }
  assert.ok(post.includes('aria-label="Back"'));assert.ok(!home.includes('aria-label="Back"'));
  assert.ok(post.includes('href="/?tag=film"'),'hashtags link to the filtered feed');
