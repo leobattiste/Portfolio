@@ -218,6 +218,8 @@ a.button {
 }
 .slot.cover {
   aspect-ratio: 1200 / 630;
+  max-width: 36rem;
+  margin-top: 0;
 }
 .slot.cover img {
   width: 100%;
@@ -765,4 +767,60 @@ a.button {
 .expertise-item .plain-area {
   max-width: none;
   line-height: 1.55;
+}
+
+/* Post editor: kept drafts, quick post, schedule, preview width */
+.stash {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  background: var(--wash);
+  border-radius: 12px;
+  font-size: 0.9375rem;
+}
+.quick {
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1rem;
+  background: var(--wash);
+  border-radius: 14px;
+}
+.quick > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.quick[open] > summary {
+  margin-bottom: 0.75rem;
+}
+.quick .plain-area {
+  width: 100%;
+  margin-top: 0.75rem;
+  background: var(--paper);
+}
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.when-note {
+  margin-top: 0.5rem;
+}
+.more-settings {
+  margin-top: 1rem;
+}
+.more-settings > summary {
+  cursor: pointer;
+  color: var(--graphite);
+}
+.preview-size {
+  margin-bottom: 0.75rem;
+}
+.composer-preview.preview-wide {
+  max-width: 44rem;
+}
+.media-missing {
+  border-color: var(--marigold) !important;
 }

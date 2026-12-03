@@ -15,7 +15,7 @@ Only confirmed accounts whose email is listed in `private.admin_emails` can read
 
 | Section | Edits | Stored in |
 | --- | --- | --- |
-| Posts | Everything in the feed. A post is Work (a case study with project details), Journal (writing) or Life (photos, video, hobbies). Each has pictures or video, a title, a caption, hashtags, an optional long body, a date, and can be pinned. The composer shows a preview of the card as it will look in the feed. | `posts` |
+| Posts | Everything in the feed. **Work** has a title, cover, description (shown on the card), hashtags, role, status, link, and a case study written in the editor (it starts with The problem / The process / The result). **Journal** has a title, cover, description, hashtags and the entry. **Life** works like Instagram: photos and video (several swipe as a carousel), a description and hashtags. Photos and video for Work and Journal go inside the editor. Big photos are shrunk before upload. Pictures should have a description; empty ones are outlined. “Quick post” at the top of the list publishes photos, a line and #hashtags in one tap. Unsaved changes are kept on the device you typed them on and offered back when you return. “When” has Now, Tomorrow 9 am and a date picker; Publish, Save draft and Unpublish are separate buttons, and a live post shows Copy link. The preview can be switched between Phone and Wide. | `posts` |
 | Aspect ratio | The experiment's opening lines, notes, and each ratio's name, movie, fun fact and essay | `site_content` (`playground`) |
 | Profile | Opening statement, portrait, bio, "What I do", and the hashtags shown as highlights | `site_content` (`about`) |
 | Inbox | Messages sent from the DM page | `messages` |

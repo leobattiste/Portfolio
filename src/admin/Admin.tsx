@@ -355,6 +355,64 @@ const whenLabel = (iso: string) =>
     minute: "2-digit",
   });
 
+/* Quick post: photos, a line and hashtags, published in one tap. */
+function QuickPost({ onDone }: { onDone: () => void }) {
+  const [text, setText] = useState("");
+  const [items, setItems] = useState<Row[]>([]);
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function publish() {
+    const tags = tagList([...text.matchAll(/#([\p{L}\p{N}_]+)/gu)].map((m) => m[1]));
+    const caption = text.replace(/#[\p{L}\p{N}_]+/gu, "").replace(/\s+/g, " ").trim();
+    if (!caption && !items.length) return setNote("Add a photo, a video or a few words.");
+    setBusy(true);
+    const stem = slugify(caption.split(/\s+/).slice(0, 6).join(" ")) || "post";
+    const { error } = await db.from("posts").insert({
+      kind: "life",
+      slug: `${stem}-${Date.now().toString(36).slice(-4)}`,
+      title: "",
+      caption,
+      body: "",
+      media: items,
+      tags,
+      details: {},
+      pinned: false,
+      sort: 0,
+      published: true,
+      published_at: now(),
+      updated_at: now(),
+    });
+    setBusy(false);
+    if (error) return setNote(problem(error));
+    setText("");
+    setItems([]);
+    setNote("Published.");
+    onDone();
+  }
+  return (
+    <details className="quick">
+      <summary>Quick post</summary>
+      <MediaPicker items={items} onChange={setItems} />
+      <textarea
+        className="plain-area"
+        rows={3}
+        value={text}
+        placeholder="Say something. Add #hashtags anywhere."
+        aria-label="Quick post text"
+        onChange={(e) => setText(e.target.value)}
+      />
+      <div className="savebar">
+        <button type="button" className="button" onClick={publish} disabled={busy}>
+          {busy ? "Publishing" : "Publish now"}
+        </button>
+        <span className="savebar-note" role="status">
+          {note}
+        </span>
+      </div>
+    </details>
+  );
+}
+
 function PostList() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState("");
@@ -399,6 +457,7 @@ function PostList() {
           New post
         </button>
       </div>
+      <QuickPost onDone={load} />
       <div className="cats" role="group" aria-label="Show">
         {(
           [
@@ -557,6 +616,7 @@ function MediaPicker({ items, onChange }: { items: Row[]; onChange: (items: Row[
               </div>
               <input
                 value={m.alt || ""}
+                className={m.alt ? "" : "media-missing"}
                 placeholder="Describe it for people who can’t see it"
                 aria-label={`Description of picture ${i + 1}`}
                 onChange={(e) => update(i, { alt: e.target.value })}
@@ -590,7 +650,7 @@ function MediaPicker({ items, onChange }: { items: Row[]; onChange: (items: Row[
           {items.length ? "Add more" : "Add photos or video"}
         </button>
         <span className="muted">
-          {state || "Or drop files here. The first one sets the frame in the feed."}
+          {state || "Or drop files here. They swipe in this order, like a carousel."}
         </span>
       </div>
       <input
@@ -684,11 +744,40 @@ const blankPost = () => ({
   published_at: now(),
 });
 
+/* A case study starts with its usual shape, so there is never a blank page. */
+const caseStudyTemplate =
+  "<h2>The problem</h2><p></p><h2>The process</h2><p></p><h2>The result</h2><p></p>";
+const isEmptyBody = (html: string) => !String(html || "").replace(/<[^>]*>/g, "").trim();
+
+/* Reads a picture's size from its address, so the feed can frame the cover before it loads. */
+async function sizeOfUrl(url: string): Promise<{ width?: number; height?: number }> {
+  try {
+    const image = new Image();
+    image.src = media(url);
+    await image.decode();
+    return { width: image.naturalWidth, height: image.naturalHeight };
+  } catch {
+    return {};
+  }
+}
+
+const tomorrowNine = () => {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  d.setHours(9, 0, 0, 0);
+  return d.toISOString();
+};
+
 function PostEditor({ id }: { id: string }) {
   const [row, setRow] = useState<Row | null>(() => (id === "new" ? blankPost() : null));
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [known, setKnown] = useState<string[]>([]);
+  const [wide, setWide] = useState(false);
+  const [saved, setSaved] = useState<Row | null>(null);
+  const [stash, setStash] = useState<{ row: Row; at: string } | null>(null);
+  const dirty = useRef(false);
+  const draftKey = `leo-draft-${id}`;
   useEffect(() => {
     db.from("posts")
       .select("tags")
@@ -702,16 +791,55 @@ function PostEditor({ id }: { id: string }) {
       .then(({ data, error }) => {
         if (!active) return;
         if (error || !data) setNote(error ? problem(error) : "This post no longer exists.");
-        else setRow(data);
+        else {
+          setRow(data);
+          setSaved(data);
+        }
       });
     return () => {
       active = false;
     };
   }, [id]);
+  // Anything typed here is kept on this device until it is saved.
+  useEffect(() => {
+    try {
+      const text = localStorage.getItem(draftKey);
+      if (text) setStash(JSON.parse(text));
+    } catch {
+      /* private window: no draft */
+    }
+  }, [draftKey]);
+  useEffect(() => {
+    if (!row || !dirty.current) return;
+    const timer = window.setTimeout(() => {
+      try {
+        localStorage.setItem(draftKey, JSON.stringify({ row, at: new Date().toISOString() }));
+      } catch {
+        /* storage full or blocked */
+      }
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [row, draftKey]);
+  const forget = () => {
+    dirty.current = false;
+    try {
+      localStorage.removeItem(draftKey);
+    } catch {
+      /* nothing to clear */
+    }
+  };
   if (!row) return <p className="muted">{note || "Loading"}</p>;
-  const set = (patch: Row) => setRow((current) => ({ ...(current || {}), ...patch }));
+  const set = (patch: Row) => {
+    dirty.current = true;
+    setRow((current) => ({ ...(current || {}), ...patch }));
+  };
   const setDetail = (patch: Row) => set({ details: { ...(row.details || {}), ...patch } });
   const kind = row.kind as KindId;
+  const pickKind = (k: KindId) =>
+    set({
+      kind: k,
+      ...(k === "work" && isEmptyBody(row.body) ? { body: caseStudyTemplate } : {}),
+    });
   const detail = (key: string, placeholder = "") => (
     <input
       value={row.details?.[key] ?? ""}
@@ -719,7 +847,14 @@ function PostEditor({ id }: { id: string }) {
       onChange={(e) => setDetail({ [key]: e.target.value })}
     />
   );
-  async function save() {
+  const cover = (row.media || [])[0]?.src || "";
+  async function setCover(url: string) {
+    const rest = (row?.media || []).slice(1);
+    if (!url) return set({ media: rest });
+    const size = await sizeOfUrl(url);
+    set({ media: [{ src: url, alt: row?.title || "", ...size }, ...rest] });
+  }
+  async function save(publish: boolean) {
     if (!row) return;
     const fallback =
       row.title || String(row.caption || "").split(/\s+/).slice(0, 6).join(" ") ||
@@ -728,23 +863,23 @@ function PostEditor({ id }: { id: string }) {
     if (!slug) return setNote("The address needs at least one letter or number.");
     if (kind !== "life" && !String(row.title || "").trim())
       return setNote("Add a title before saving.");
-    if (!String(row.title || "").trim() && !String(row.caption || "").trim() && !row.media?.length)
-      return setNote("Add a picture, a title or a caption before saving.");
+    if (kind === "life" && !String(row.caption || "").trim() && !row.media?.length)
+      return setNote("Add a photo, a video or a description before saving.");
     const details = Object.fromEntries(
       Object.entries(row.details || {}).filter(([, v]) => typeof v === "string" && v.trim()),
     );
     const payload = {
       kind,
       slug,
-      title: String(row.title || "").trim(),
+      title: kind === "life" ? String(row.title || "").trim() : String(row.title || "").trim(),
       caption: String(row.caption || "").trim(),
-      body: row.body || "",
+      body: kind === "life" ? row.body || "" : isEmptyBody(row.body) ? "" : row.body,
       media: (row.media || []).map((m: Row) => ({ ...m, alt: String(m.alt || "").trim() })),
       tags: tagList(row.tags),
       details,
       pinned: !!row.pinned,
       sort: row.sort ?? 0,
-      published: !!row.published,
+      published: publish,
       published_at: row.published_at || now(),
       updated_at: now(),
     };
@@ -760,33 +895,79 @@ function PostEditor({ id }: { id: string }) {
           ? "Another post already uses this address. Change the address and save again."
           : problem(error),
       );
+    forget();
+    setStash(null);
     setRow(data);
+    setSaved(data);
+    const missing = (data.media || []).some((m: Row) => !m.alt);
     setNote(
-      !data.published
+      (!data.published
         ? "Saved as a draft."
         : isScheduled(data)
-          ? `Saved. It goes live ${whenLabel(data.published_at)}.`
-          : "Saved and live in the feed.",
+          ? `Scheduled. It goes live ${whenLabel(data.published_at)}.`
+          : "Published. It’s live in the feed.") +
+        (missing && data.published ? " Some pictures have no description yet." : ""),
     );
     if (id === "new") go(`posts/${data.id}`);
   }
   async function remove() {
     const { error } = await db.from("posts").delete().eq("id", id);
     if (error) setNote(problem(error));
-    else go("posts");
+    else {
+      forget();
+      go("posts");
+    }
   }
-  const bodyLabel = { work: "Case study", journal: "Entry", life: "Story" }[kind];
   const preview = toPost({ ...row, published_at: row.published_at || now() });
-  const path = row.details?.link || `/p/${row.slug}/`;
+  const path = row.details?.link || `/p/${row.slug || slugify(row.title)}/`;
+  const live = !!saved?.published && !isScheduled(saved);
+  const future = new Date(row.published_at) > new Date();
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(new URL(href(path), location.origin).href);
+      setNote("Link copied.");
+    } catch {
+      setNote(`Copy this link: ${new URL(href(path), location.origin).href}`);
+    }
+  }
   return (
     <>
       <a className="back" href="#/posts">
         All posts
       </a>
       <h1 className="sr-only">{id === "new" ? "New post" : "Edit post"}</h1>
+      {stash ? (
+        <div className="stash" role="status">
+          <span>
+            Unsaved changes from {new Date(stash.at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}{" "}
+            were kept on this device.
+          </span>
+          <button
+            type="button"
+            className="chip"
+            onClick={() => {
+              dirty.current = true;
+              setRow(stash.row);
+              setStash(null);
+            }}
+          >
+            Restore
+          </button>
+          <button
+            type="button"
+            className="chip"
+            onClick={() => {
+              forget();
+              setStash(null);
+            }}
+          >
+            Discard
+          </button>
+        </div>
+      ) : null}
       <div className="kind-picker cats" role="group" aria-label="Kind of post">
         {(Object.keys(kindNames) as KindId[]).map((k) => (
-          <button key={k} type="button" aria-pressed={kind === k} onClick={() => set({ kind: k })}>
+          <button key={k} type="button" aria-pressed={kind === k} onClick={() => pickKind(k)}>
             {kindNames[k]}
           </button>
         ))}
@@ -795,24 +976,41 @@ function PostEditor({ id }: { id: string }) {
         {kind === "work"
           ? "A project with a case study. Opens on its own page."
           : kind === "journal"
-            ? "Writing. Shown title first, like a thread."
-            : "Photos, video, hobbies, anything else. Shown picture first."}
+            ? "Writing, shown title first."
+            : "Photos and video, posted like Instagram. Several swipe as a carousel."}
       </p>
-      <MediaPicker items={row.media || []} onChange={(m) => set({ media: m })} />
-      <textarea
-        className="statement title-input"
-        rows={1}
-        value={row.title}
-        placeholder={kind === "life" ? "Title (optional)" : "Title"}
-        aria-label="Title"
-        onChange={(e) => set({ title: e.target.value })}
-      />
+      {kind === "life" ? (
+        <section className="admin-section">
+          <h2 className="label">Photos and video</h2>
+          <MediaPicker items={row.media || []} onChange={(m) => set({ media: m })} />
+        </section>
+      ) : (
+        <>
+          <textarea
+            className="statement title-input"
+            rows={1}
+            value={row.title}
+            placeholder="Title"
+            aria-label="Title"
+            onChange={(e) => set({ title: e.target.value })}
+          />
+          <section className="admin-section">
+            <h2 className="label">Cover</h2>
+            <ImageSlot
+              className="cover"
+              label="cover"
+              value={cover}
+              onChange={setCover}
+            />
+          </section>
+        </>
+      )}
       <textarea
         className="statement title-input lead-input"
         rows={2}
         value={row.caption}
-        placeholder={kind === "life" ? "Write a caption" : "A sentence or two for the feed"}
-        aria-label="Caption"
+        placeholder={kind === "life" ? "Write a description" : "Description, shown on the card"}
+        aria-label="Description"
         onChange={(e) => set({ caption: e.target.value })}
       />
       <section className="admin-section">
@@ -824,82 +1022,117 @@ function PostEditor({ id }: { id: string }) {
           <h2 className="label">Project details</h2>
           <div className="facts">
             <Field label="Role">{detail("role")}</Field>
-            <Field label="Platform">{detail("platform")}</Field>
             <Field label="Status">{detail("status", "Live, In progress, Concept")}</Field>
-            <Field label="Live link">{detail("liveUrl", "https://")}</Field>
-            <Field label="Source link">{detail("sourceUrl", "https://")}</Field>
+            <Field label="Link">{detail("liveUrl", "https://")}</Field>
+            <Field label="Source code" hint="Optional">
+              {detail("sourceUrl", "https://")}
+            </Field>
           </div>
         </section>
       ) : null}
-      <section className="admin-section">
-        <h2 className="label">{bodyLabel}</h2>
-        <RichText
-          value={row.body}
-          onChange={(body) => set({ body })}
-          placeholder={
-            kind === "work"
-              ? "Tell the story: the problem, the decisions, what changed."
-              : kind === "journal"
-                ? "Write the entry. Drop in images or video anywhere."
-                : "Optional. Anything longer than a caption."
-          }
-        />
-      </section>
-      <section className="admin-section">
-        <h2 className="label">Settings</h2>
-        <div className="facts">
-          <Field
-            label="Date"
-            hint={
-              isScheduled(row)
-                ? `Scheduled: it appears in the feed ${whenLabel(row.published_at)}.`
-                : "Set a future time to schedule the post."
+      {kind !== "life" ? (
+        <section className="admin-section">
+          <h2 className="label">{kind === "work" ? "Case study" : "Entry"}</h2>
+          <RichText
+            value={row.body}
+            onChange={(body) => set({ body })}
+            placeholder={
+              kind === "work"
+                ? "Tell the story: the problem, the decisions, what changed. Drop in images or video anywhere."
+                : "Write the entry. Drop in images or video anywhere."
             }
+          />
+        </section>
+      ) : null}
+      <section className="admin-section">
+        <h2 className="label">When</h2>
+        <div className="when">
+          <button
+            type="button"
+            className="chip"
+            aria-pressed={!future}
+            onClick={() => set({ published_at: now() })}
           >
-            <input
-              type="datetime-local"
-              value={toLocal(row.published_at)}
-              onChange={(e) => set({ published_at: fromLocal(e.target.value) })}
-            />
-          </Field>
-          <Field label="Pinned" hint="Pinned posts stay at the top of the feed">
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={!!row.pinned}
-                onChange={(e) => set({ pinned: e.target.checked })}
-              />
-              Pin to the top
-            </label>
-          </Field>
-          <Field label="Address" hint={`/p/${slugify(row.slug || row.title) || "…"}/`}>
-            <input
-              value={row.slug}
-              placeholder={slugify(row.title)}
-              onChange={(e) => set({ slug: e.target.value })}
-            />
-          </Field>
-          <Field label="Opens" hint="Leave empty to open the post. Or point it at a page, like /studio/aspect-ratio/">
-            {detail("link", "/p/…/")}
-          </Field>
+            Now
+          </button>
+          <button type="button" className="chip" onClick={() => set({ published_at: tomorrowNine() })}>
+            Tomorrow 9 am
+          </button>
+          <input
+            type="datetime-local"
+            aria-label="Date and time"
+            value={toLocal(row.published_at)}
+            onChange={(e) => set({ published_at: fromLocal(e.target.value) })}
+          />
         </div>
+        <p className="muted when-note">
+          {future
+            ? `Goes live ${whenLabel(row.published_at)}.`
+            : "Goes live as soon as you publish. Pick a later time to schedule it."}
+        </p>
+        <details className="more-settings">
+          <summary>More settings</summary>
+          <div className="facts">
+            <Field label="Pinned" hint="Pinned posts stay at the top of the feed">
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={!!row.pinned}
+                  onChange={(e) => set({ pinned: e.target.checked })}
+                />
+                Pin to the top
+              </label>
+            </Field>
+            <Field label="Address" hint={`/p/${slugify(row.slug || row.title || row.caption.split(/\s+/).slice(0, 6).join(" ")) || "…"}/`}>
+              <input
+                value={row.slug}
+                placeholder={slugify(row.title)}
+                onChange={(e) => set({ slug: e.target.value })}
+              />
+            </Field>
+            <Field label="Opens" hint="Leave empty to open the post. Or point it at a page, like /studio/aspect-ratio/">
+              {detail("link", "/p/…/")}
+            </Field>
+          </div>
+        </details>
       </section>
       <section className="admin-section">
         <h2 className="label">Preview</h2>
+        <div className="cats preview-size" role="group" aria-label="Preview width">
+          <button type="button" aria-pressed={!wide} onClick={() => setWide(false)}>
+            Phone
+          </button>
+          <button type="button" aria-pressed={wide} onClick={() => setWide(true)}>
+            Wide
+          </button>
+        </div>
         {/* inert: the preview looks like the feed but can't navigate away from the editor */}
-        <div className="composer-preview" inert>
+        <div className={`composer-preview${wide ? " preview-wide" : ""}`} inert>
           <PostCard post={preview} />
         </div>
       </section>
-      <SaveBar
-        row={row}
-        set={set}
-        note={note}
-        busy={busy}
-        onSave={save}
-        onDelete={id === "new" ? undefined : remove}
-        viewPath={id !== "new" && row.published && !isScheduled(row) ? path : undefined}
-      />
+      <div className="savebar">
+        <button type="button" className="button" onClick={() => save(true)} disabled={busy}>
+          {busy ? "Saving" : saved?.published ? (future ? "Schedule" : "Update") : future ? "Schedule" : "Publish"}
+        </button>
+        <button type="button" className="text-button" onClick={() => save(false)} disabled={busy}>
+          {saved?.published ? "Unpublish" : "Save draft"}
+        </button>
+        <span className="savebar-note" role="status">
+          {note}
+        </span>
+        {live ? (
+          <>
+            <a className="text-button" href={href(path)} target="_blank" rel="noopener noreferrer">
+              View page
+            </a>
+            <button type="button" className="text-button" onClick={copyLink}>
+              Copy link
+            </button>
+          </>
+        ) : null}
+        {id === "new" ? null : <DeleteButton onConfirm={remove} />}
+      </div>
     </>
   );
 }
