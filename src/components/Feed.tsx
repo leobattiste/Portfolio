@@ -305,7 +305,6 @@ export function PostCard({
       {life ? null : (
         <a className="post-title" href={open}>
           <h2>{post.title}</h2>
-          {post.details.subtitle ? <p>{post.details.subtitle}</p> : null}
         </a>
       )}
       <Media post={post} open={open} onDoubleTap={like} eager={eager} />

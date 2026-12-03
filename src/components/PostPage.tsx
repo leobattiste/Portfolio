@@ -45,7 +45,6 @@ export function PostPage({ post }: { post: Post }) {
         {life ? null : (
           <div className="post-page-heading">
             <h1>{post.title}</h1>
-            {d.subtitle ? <p className="post-page-sub">{d.subtitle}</p> : null}
             {post.caption ? <p className="post-lead">{post.caption}</p> : null}
           </div>
         )}

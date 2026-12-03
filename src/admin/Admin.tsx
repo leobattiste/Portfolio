@@ -823,9 +823,6 @@ function PostEditor({ id }: { id: string }) {
         <section className="admin-section">
           <h2 className="label">Project details</h2>
           <div className="facts">
-            <Field label="One-liner" hint="Shown under the name">
-              {detail("subtitle")}
-            </Field>
             <Field label="Role">{detail("role")}</Field>
             <Field label="Platform">{detail("platform")}</Field>
             <Field label="Status">{detail("status", "Live, In progress, Concept")}</Field>
