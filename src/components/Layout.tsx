@@ -1,24 +1,54 @@
-import { HugeiconsIcon } from "@hugeicons/react";
-import { DarkModeIcon } from "@hugeicons/core-free-icons";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { site, href } from "@/lib/site";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { site, href, media, useContent } from "@/lib/site";
 import { recordView } from "@/lib/backend";
+import {
+  Icon,
+  Home01Icon,
+  Search01Icon,
+  BubbleChatIcon,
+  DarkModeIcon,
+  ArrowLeft01Icon,
+} from "./Icon";
+import "./social.css";
 
-const navigation = [
-  { label: "Work", path: "/work/" },
-  { label: "Playground", path: "/playground/" },
-  { label: "Journal", path: "/journal/" },
-  { label: "About", path: "/about/" },
-  { label: "Contact", path: "/contact/" },
-];
 const storageKey = "leo-appearance";
+
+const tabs = [
+  { id: "feed", label: "Feed", path: "/", icon: Home01Icon },
+  { id: "dm", label: "DM", path: "/dm/", icon: BubbleChatIcon },
+  { id: "profile", label: "Profile", path: "/profile/", icon: null },
+] as const;
+const sectionOf = (path: string) =>
+  path === "/search/"
+    ? "search"
+    : path === "/dm/"
+      ? "dm"
+      : ["/profile/", "/privacy/", "/terms/"].includes(path)
+        ? "profile"
+        : "feed";
+const isTabPage = (path: string) =>
+  ["/", "/search/", "/dm/", "/profile/"].includes(path);
+
+export function Avatar({ size = 32, ring = false }: { size?: number; ring?: boolean }) {
+  const { about } = useContent();
+  return (
+    <span
+      className={`avatar${ring ? " avatar-ring" : ""}`}
+      style={{ width: size, height: size }}
+    >
+      {about.portrait ? (
+        <img src={media(about.portrait)} width={size} height={size} alt="" />
+      ) : (
+        <span>{site.name.slice(0, 1)}</span>
+      )}
+    </span>
+  );
+}
 
 function ThemeToggle() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   useEffect(() => {
-    setTheme(
-      document.documentElement.dataset.theme === "dark" ? "dark" : "light",
-    );
+    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   }, []);
   function apply(next: "light" | "dark") {
     document.documentElement.dataset.theme = next;
@@ -30,12 +60,10 @@ function ThemeToggle() {
     } catch {}
     setTheme(next);
   }
-  function toggle(event: React.MouseEvent<HTMLButtonElement>) {
+  function toggle(event: MouseEvent<HTMLButtonElement>) {
     const next = theme === "dark" ? "light" : "dark";
     const root = document.documentElement;
-    const still = window.matchMedia?.(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (!document.startViewTransition || still) return apply(next);
     // The new theme opens as a circle from the button that was pressed.
     const box = event.currentTarget.getBoundingClientRect();
@@ -50,177 +78,178 @@ function ThemeToggle() {
   return (
     <button
       type="button"
-      className="theme-toggle"
+      className="theme-toggle glass glass-button"
       onClick={toggle}
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
     >
-      <HugeiconsIcon icon={DarkModeIcon} size={18} strokeWidth={1.6} aria-hidden="true" />
+      <Icon icon={DarkModeIcon} size={20} />
     </button>
   );
 }
 
-export function Layout({
-  path,
-  children,
-}: {
-  path: string;
-  children: ReactNode;
-}) {
-  const [open, setOpen] = useState(false);
-  const navRef = useRef<HTMLElement>(null);
-  const menuRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => recordView(path), [path]);
-  useEffect(() => {
-    if (!open) return;
-
-    const mobile = window.matchMedia("(max-width: 47.99rem)");
-    if (!mobile.matches) {
-      setOpen(false);
-      return;
-    }
-
-    const oldOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    navRef.current?.querySelector("a")?.focus();
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setOpen(false);
-        menuRef.current?.focus();
-        return;
-      }
-      if (event.key !== "Tab") return;
-      const links = Array.from(
-        document.querySelectorAll<HTMLElement>(
-          ".site-header a, .site-header button",
-        ),
-      );
-      const first = links[0],
-        last = links[links.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+/* Back goes to where you came from when that was this site, so the feed
+   keeps its filter and scroll position; otherwise it opens the feed. */
+function BackButton() {
+  function back(event: MouseEvent<HTMLAnchorElement>) {
+    try {
+      if (
+        history.length > 1 &&
+        document.referrer &&
+        new URL(document.referrer).host === location.host
+      ) {
         event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
+        history.back();
       }
-    }
-    function onScreenChange() {
-      if (!mobile.matches) setOpen(false);
-    }
-    document.addEventListener("keydown", onKeyDown);
-    mobile.addEventListener("change", onScreenChange);
-
-    return () => {
-      document.body.style.overflow = oldOverflow;
-      document.removeEventListener("keydown", onKeyDown);
-      mobile.removeEventListener("change", onScreenChange);
-    };
-  }, [open]);
+    } catch {}
+  }
   return (
-    <div className="page">
-      <a className="skip" href="#main" tabIndex={open ? -1 : undefined}>
-        Skip to content
-      </a>
-      <header className="site-header row">
-        <a className="site-name" href={href("/")}>
-          {site.name}
-        </a>
-        <div className="site-bar">
-          <nav
-            ref={navRef}
-            id="site-nav"
-            className="site-nav"
-            aria-label="Main"
-            data-open={open ? "" : undefined}
-          >
-            {navigation.map((n) => (
-              <a
-                key={n.path}
-                href={href(n.path)}
-                onClick={() => setOpen(false)}
-                aria-current={path.startsWith(n.path) ? "page" : undefined}
-              >
-                {n.label}
-              </a>
-            ))}
-          </nav>
-          <ThemeToggle />
-          <button
-            ref={menuRef}
-            type="button"
-            className="menu-button"
-            aria-expanded={open}
-            aria-controls="site-nav"
-            onClick={() => setOpen(!open)}
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-              <path
-                d="M2 5.5h12M2 10.5h12"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-            </svg>
-            {open ? "Close" : "Menu"}
-          </button>
-        </div>
-      </header>
-      <main id="main" inert={open}>
-        {children}
-      </main>
-      <footer className="site-footer row" inert={open}>
-        <span>© {site.updated.slice(0, 4)}</span>
-        <nav aria-label="Footer">
-          <a href={`mailto:${site.email}`}>Email</a>
-          {site.instagram ? (
-            <a href={site.instagram} target="_blank" rel="noopener noreferrer">
-              Instagram
-            </a>
-          ) : null}
-          <a href={href("/privacy/")}>Privacy</a>
-          <a href={href("/terms/")}>Terms</a>
-        </nav>
-      </footer>
+    <a className="glass glass-button" href={href("/")} onClick={back} aria-label="Back">
+      <Icon icon={ArrowLeft01Icon} size={20} />
+    </a>
+  );
+}
+
+/* The refraction behind the tab bar. Chromium can run an SVG filter on what's
+   behind an element; other browsers get frosted glass instead. */
+const lensMap = encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='240' height='80' viewBox='0 0 240 80' preserveAspectRatio='none'><defs><linearGradient id='x'><stop offset='0' stop-color='#f00'/><stop offset='1' stop-color='#000'/></linearGradient><linearGradient id='y' x2='0' y2='1'><stop offset='0' stop-color='#0f0'/><stop offset='1' stop-color='#000'/></linearGradient><filter id='b' x='-20%' y='-50%' width='140%' height='200%'><feGaussianBlur stdDeviation='7'/></filter></defs><rect width='240' height='80' fill='url(#x)'/><rect width='240' height='80' fill='url(#y)' style='mix-blend-mode:screen'/><rect x='16' y='14' width='208' height='52' rx='26' fill='#808080' filter='url(#b)'/></svg>`,
+);
+function GlassFilter() {
+  return (
+    <svg className="glass-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      {/* Sized to each element (objectBoundingBox), so one map fits any pill. */}
+      <filter
+        id="glass-lens"
+        primitiveUnits="objectBoundingBox"
+        x="0"
+        y="0"
+        width="1"
+        height="1"
+        colorInterpolationFilters="sRGB"
+      >
+        <feImage
+          href={`data:image/svg+xml,${lensMap}`}
+          x="0"
+          y="0"
+          width="1"
+          height="1"
+          preserveAspectRatio="none"
+          result="map"
+        />
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="map"
+          scale="0.09"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </svg>
+  );
+}
+
+function Toast() {
+  const [text, setText] = useState("");
+  useEffect(() => {
+    let timer = 0;
+    const show = (event: Event) => {
+      setText((event as CustomEvent<string>).detail);
+      clearTimeout(timer);
+      timer = window.setTimeout(() => setText(""), 2400);
+    };
+    window.addEventListener("leo-toast", show);
+    return () => window.removeEventListener("leo-toast", show);
+  }, []);
+  return (
+    <div className="toast-region" role="status" aria-live="polite">
+      {text ? <span className="toast glass">{text}</span> : null}
     </div>
   );
 }
 
-/* Every block of a page is a row: a label in the rail, content beside it. */
+export function Layout({ path, children }: { path: string; children: ReactNode }) {
+  const section = sectionOf(path);
+  useEffect(() => recordView(path), [path]);
+  useEffect(() => {
+    // Refraction only where the browser can draw it (Chromium on desktop and Android).
+    const brands = (
+      navigator as Navigator & { userAgentData?: { brands: { brand: string }[] } }
+    ).userAgentData?.brands;
+    if (brands?.some((b) => /Chromium/.test(b.brand)))
+      document.documentElement.dataset.refract = "";
+    // The top bar turns to glass once the page scrolls under it.
+    const onScroll = () =>
+      document.documentElement.toggleAttribute("data-scrolled", window.scrollY > 4);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <div className="app">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <header className="topbar">
+        <div className="topbar-inner">
+          {isTabPage(path) ? null : <BackButton />}
+          <a className="wordmark" href={href("/")}>
+            {site.name}
+          </a>
+          <ThemeToggle />
+        </div>
+      </header>
+      <main id="main" className="page">
+        {children}
+      </main>
+      <nav className="tabbar" aria-label="Main">
+        <div className="tabs glass glass-lens">
+          {tabs.map((t) => (
+            <a
+              key={t.id}
+              className="tab"
+              href={href(t.path)}
+              aria-current={section === t.id ? "page" : undefined}
+            >
+              {t.icon ? <Icon icon={t.icon} size={24} /> : <Avatar size={26} />}
+              <span>{t.label}</span>
+            </a>
+          ))}
+        </div>
+        <a
+          className="tab-search glass glass-lens"
+          href={href("/search/")}
+          aria-label="Explore"
+          aria-current={section === "search" ? "page" : undefined}
+        >
+          <Icon icon={Search01Icon} size={24} />
+        </a>
+      </nav>
+      <Toast />
+      <GlassFilter />
+    </div>
+  );
+}
+
+/* Every block of a long page is a row: a label in the rail, content beside it. */
 export function Section({
   label,
-  count,
   className = "section",
   children,
 }: {
   label?: string;
-  count?: number;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <section className={`row ${className}`}>
-      {label ? (
-        <h2 className="label">
-          {label}
-          {count === undefined ? null : <span>{count}</span>}
-        </h2>
-      ) : (
-        <div aria-hidden="true" />
-      )}
+      {label ? <h2 className="label">{label}</h2> : <div aria-hidden="true" />}
       <div>{children}</div>
     </section>
   );
 }
 
-export function Intro({
-  rail,
-  children,
-}: {
-  rail?: ReactNode;
-  children: ReactNode;
-}) {
+export function Intro({ rail, children }: { rail?: ReactNode; children: ReactNode }) {
   return (
     <div className="row intro">
       {rail ?? <div className="rail-empty" />}

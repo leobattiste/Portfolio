@@ -446,3 +446,24 @@ body {
     padding-inline: var(--edge);
   }
 }
+
+/* Experiment heading: title and lead beside the experiment number */
+.album-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+.album-heading > .label {
+  white-space: nowrap;
+  padding-top: 8px;
+}
+@media (max-width: 767px) {
+  .album-heading {
+    display: block;
+  }
+  .album-heading > .label {
+    display: block;
+    margin-top: 20px;
+  }
+}

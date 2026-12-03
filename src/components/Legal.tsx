@@ -7,7 +7,7 @@ export function Privacy() {
       <Intro><h1 className="statement">Privacy</h1></Intro>
       <Section label="Overview">
         <div className="prose">
-          <p>This is the personal portfolio of {site.name}. You can browse Work, Journal, and the Playground without creating an account. This policy explains what the website collects and how that information is used.</p>
+          <p>This is the personal portfolio of {site.name}. You can browse the feed, read posts, and send a message without creating an account. This policy explains what the website collects and how that information is used.</p>
           <p>The public website does not run ads or use third-party advertising or analytics trackers.</p>
         </div>
       </Section>
@@ -20,7 +20,12 @@ export function Privacy() {
       </Section>
       <Section label="Messages">
         <div className="prose">
-          <p>When you send a message through the contact form, the name, email address, and message you provide are stored so I can read and respond to you. Please avoid sending sensitive information through this form.</p>
+          <p>When you send a message from the DM page, the name, email address, and message you provide are stored so I can read and respond to you. Please avoid sending sensitive information through this form.</p>
+        </div>
+      </Section>
+      <Section label="Likes">
+        <div className="prose">
+          <p>When you like a post, the site adds one to that post's like count. It does not record who liked it. The list of posts you liked is kept in your browser's local storage so the heart stays filled when you come back, and it is never sent to the site's database.</p>
         </div>
       </Section>
       <Section label="Appearance">
@@ -31,7 +36,7 @@ export function Privacy() {
       </Section>
       <Section label="Services and external links">
         <div className="prose">
-          <p>Supabase stores website content, contact messages, and page-view records. Hosting services process the information required to deliver the site. They may keep technical logs under their own policies.</p>
+          <p>Supabase stores website content, like counts, messages, and page-view records. Hosting services process the information required to deliver the site. They may keep technical logs under their own policies.</p>
           <p>Some pages link to other websites and services. When you follow those links, their own privacy policies apply.</p>
         </div>
       </Section>
@@ -44,7 +49,7 @@ export function Privacy() {
       <Section label="Changes">
         <div className="prose">
           <p>This policy may change when the website or its services change. The latest version will appear on this page.</p>
-          <p>Last updated: November 11, 2026.</p>
+          <p>Last updated: December 2, 2026.</p>
         </div>
       </Section>
     </>
@@ -57,7 +62,7 @@ export function Terms() {
       <Intro><h1 className="statement">Terms</h1></Intro>
       <Section label="Using the website">
         <div className="prose">
-          <p>These terms cover your use of {site.name}'s personal portfolio, including Work, Journal, the Playground, and the contact form. Please use the website lawfully and respect the rights of others.</p>
+          <p>These terms cover your use of {site.name}'s personal portfolio, including the feed, its posts, and the DM page. Please use the website lawfully and respect the rights of others.</p>
         </div>
       </Section>
       <Section label="Content and ownership">
@@ -86,7 +91,7 @@ export function Terms() {
       <Section label="Updates and contact">
         <div className="prose">
           <p>These terms may be updated as the website changes. The current version will be available here. Questions can be sent to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-          <p>Last updated: November 11, 2026.</p>
+          <p>Last updated: December 2, 2026.</p>
         </div>
       </Section>
     </>

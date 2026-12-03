@@ -1,13 +1,6 @@
 // One shape for content, whether it comes from the database or the files in /content.
 // Used by the build script (Node), the public site, and the admin.
 
-const host = (url) => {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return "";
-  }
-};
 const text = (html) => String(html || "").replace(/<[^>]+>/g, " ");
 export const minutes = (html) =>
   Math.max(1, Math.ceil(text(html).split(/\s+/).filter(Boolean).length / 200));
@@ -18,66 +11,67 @@ export const slugify = (value) =>
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+// Hashtags are one word: "Product design" becomes #productdesign.
+export const toTag = (value) =>
+  String(value)
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "");
+export const tagList = (values) => [
+  ...new Set((values || []).map(toTag).filter(Boolean)),
+];
 const escape = (value) =>
   String(value ?? "").replace(
     /[&<>"']/g,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 
-export const toProject = (r) => ({
+export const kinds = ["work", "journal", "life"];
+
+/* Database row <-> post ------------------------------------------------ */
+export const toPost = (r) => ({
   slug: r.slug,
-  title: r.title,
-  subtitle: r.subtitle,
-  description: r.description,
-  published: r.published,
-  cover: r.cover,
-  coverAlt: r.cover_alt,
-  disciplines: r.disciplines || [],
-  role: r.role,
-  platform: r.platform,
-  status: r.status,
-  liveUrl: r.live_url,
-  sourceUrl: r.source_url,
-  html: r.content,
-  order: r.sort,
+  kind: kinds.includes(r.kind) ? r.kind : "life",
+  title: r.title || "",
+  caption: r.caption || "",
+  html: r.body || "",
+  media: Array.isArray(r.media) ? r.media.filter((m) => m && m.src) : [],
+  tags: r.tags || [],
+  details: r.details || {},
+  pinned: !!r.pinned,
+  sort: r.sort ?? 0,
+  published: !!r.published,
+  date: String(r.published_at || "").slice(0, 10),
+  likes: r.likes || 0,
+  minutes: minutes(r.body),
 });
-export const fromProject = (p) => ({
+export const fromPost = (p) => ({
   slug: p.slug,
+  kind: p.kind,
   title: p.title,
-  subtitle: p.subtitle,
-  description: p.description,
+  caption: p.caption,
+  body: p.html,
+  media: p.media,
+  tags: p.tags,
+  details: p.details,
+  pinned: p.pinned,
+  sort: p.sort ?? 0,
   published: p.published,
-  cover: p.cover,
-  cover_alt: p.coverAlt,
-  disciplines: p.disciplines,
-  role: p.role,
-  platform: p.platform,
-  status: p.status,
-  live_url: p.liveUrl,
-  source_url: p.sourceUrl,
-  content: p.html,
-  sort: p.order ?? 0,
-});
-export const toArticle = (r) => ({
-  slug: r.slug,
-  title: r.title,
-  description: r.description,
-  topic: r.topic,
-  date: r.date,
-  published: r.published,
-  html: r.content,
-  minutes: minutes(r.content),
-});
-export const fromArticle = (a) => ({
-  slug: a.slug,
-  title: a.title,
-  description: a.description,
-  topic: a.topic,
-  date: a.date,
-  published: a.published,
-  content: a.html,
+  published_at: `${p.date}T12:00:00Z`,
 });
 
+// Pinned posts first in their set order, then everything newest first.
+export const sortPosts = (posts) =>
+  [...posts].sort(
+    (a, b) =>
+      Number(b.pinned) - Number(a.pinned) ||
+      (a.pinned ? a.sort - b.sort : 0) ||
+      b.date.localeCompare(a.date) ||
+      a.slug.localeCompare(b.slug),
+  );
+
+/* The files in /content become posts too ------------------------------ */
 // A project file lists sections; the site and the editor work with one HTML body.
 export const sectionsToHtml = (project) =>
   [
@@ -87,17 +81,54 @@ export const sectionsToHtml = (project) =>
     project.closing ? `<p>${escape(project.closing)}</p>` : "",
   ].join("");
 
-export const defaultAbout = (site, projects) => ({
+export const projectToPost = (p, updated) => ({
+  slug: p.slug,
+  kind: "work",
+  title: p.title,
+  caption: p.description,
+  html: sectionsToHtml(p),
+  media: p.cover ? [{ src: p.cover, alt: p.coverAlt || "" }] : [],
+  tags: tagList(p.tags || p.disciplines),
+  details: {
+    subtitle: p.subtitle || "",
+    role: p.role || "",
+    platform: p.platform || "",
+    status: p.status || "",
+    liveUrl: p.liveUrl || "",
+    sourceUrl: p.sourceUrl || "",
+  },
+  pinned: !!p.pinned,
+  sort: p.order ?? 0,
+  published: !!p.published,
+  date: p.date || updated,
+  likes: 0,
+  minutes: minutes(sectionsToHtml(p)),
+});
+
+export const articleToPost = (a, html) => ({
+  slug: a.slug,
+  kind: "journal",
+  title: a.title,
+  caption: a.description,
+  html,
+  media: a.cover ? [{ src: a.cover, alt: a.coverAlt || "" }] : [],
+  tags: tagList(a.tags || [a.topic]),
+  details: {},
+  pinned: false,
+  sort: 0,
+  published: !!a.published,
+  date: a.date,
+  likes: 0,
+  minutes: minutes(html),
+});
+
+export const defaultAbout = (site) => ({
   statement:
     "I work across brand and product, so how something looks and how it works come from the same place.",
-  html: [
-    `<p>I’m ${escape(site.name)}, a ${escape(site.role.toLowerCase())}${site.location ? ` based in ${escape(site.location)}` : ""}. I like owning a product from the first idea to the shipped code, because the decisions that matter most tend to fall between disciplines.</p>`,
-    projects[0]
-      ? `<p>${escape(projects[0].title)} is the clearest example. It started as a name, became a logo and an identity, and then a product I designed and built myself.</p>`
-      : "",
-  ].join(""),
+  html: `<p>I’m ${escape(site.name)}, a ${escape(site.role.toLowerCase())}${site.location ? ` based in ${escape(site.location)}` : ""}. I like owning a product from the first idea to the shipped code, because the decisions that matter most tend to fall between disciplines.</p>`,
   portrait: "portrait.jpg",
-  disciplines: [...new Set(projects.flatMap((p) => p.disciplines || []))],
+  disciplines: [],
+  highlights: [],
 });
 
 // Reads published content from the database. Returns null until the admin has
@@ -115,14 +146,30 @@ export async function fetchContent({ url, key }, { signal } = {}) {
     (await get("site_content?select=key,value")).map((row) => [row.key, row.value]),
   );
   if (!stored.seeded) return null;
-  const [projects, articles] = await Promise.all([
-    get("projects?select=*&published=eq.true&order=sort.asc,created_at.asc"),
-    get("articles?select=*&published=eq.true&order=date.desc,created_at.desc"),
-  ]);
+  // Row security already hides drafts and posts scheduled for later.
+  const posts = await get(
+    "posts?select=*&published=eq.true&order=pinned.desc,sort.asc,published_at.desc",
+  );
   return {
-    projects: projects.map(toProject),
-    articles: articles.map(toArticle),
+    posts: sortPosts(posts.map(toPost)),
     about: stored.about || null,
     playground: stored.playground || null,
   };
 }
+
+/* Feed helpers shared by the site and the admin ----------------------- */
+export const postPath = (p) => p.details?.link || `/p/${p.slug}/`;
+
+// Every hashtag in use, most used first. Kinds are offered separately.
+export function allTags(posts) {
+  const counts = new Map();
+  for (const p of posts) for (const t of p.tags) counts.set(t, (counts.get(t) || 0) + 1);
+  return [...counts]
+    .filter(([t]) => !kinds.includes(t))
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([tag, count]) => ({ tag, count }));
+}
+
+// A post shows for a filter when it has any of the chosen tags, its kind included.
+export const matches = (post, chosen) =>
+  !chosen.length || chosen.some((t) => t === post.kind || post.tags.includes(t));

@@ -10,11 +10,8 @@ import {
 } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { site, initial, href, host, media, prettyDate } from "@/lib/site";
-import {
-  slugify,
-  fromProject,
-  fromArticle,
-} from "../content-model.mjs";
+import { slugify, fromPost, toPost, tagList } from "../content-model.mjs";
+import { PostCard } from "@/components/Feed";
 import { db, upload, problem } from "./db";
 import { RichText } from "./RichText";
 import { mergePlayground } from "../playground-content.mjs";
@@ -26,10 +23,9 @@ type Row = Record<string, any>; // eslint-disable-line @typescript-eslint/no-exp
 const views = [
   { id: "inbox", label: "Inbox" },
   { id: "insights", label: "Insights" },
-  { id: "work", label: "Work" },
-  { id: "journal", label: "Journal" },
+  { id: "posts", label: "Posts" },
   { id: "playground", label: "Playground" },
-  { id: "about", label: "About" },
+  { id: "about", label: "Profile" },
 ] as const;
 
 const readHash = () =>
@@ -263,121 +259,6 @@ function Field({
   );
 }
 
-/* Loads one row of a table for editing, or a blank one for "new". */
-function useRecord(table: string, view: string, id: string, blank: Row) {
-  const [row, setRow] = useState<Row | null>(id === "new" ? blank : null);
-  const [note, setNote] = useState("");
-  const [busy, setBusy] = useState(false);
-  useEffect(() => {
-    if (id === "new") return;
-    let active = true;
-    db.from(table)
-      .select("*")
-      .eq("id", id)
-      .maybeSingle()
-      .then(({ data, error }) => {
-        if (!active) return;
-        if (error || !data) setNote(error ? problem(error) : "This entry no longer exists.");
-        else setRow(data);
-      });
-    return () => {
-      active = false;
-    };
-  }, [table, id]);
-  const set = useCallback(
-    (patch: Row) => setRow((current) => ({ ...(current || {}), ...patch })),
-    [],
-  );
-  async function save() {
-    if (!row) return;
-    if (!String(row.title || "").trim()) return setNote("Add a title before saving.");
-    const fields = { ...row };
-    delete fields.id;
-    delete fields.created_at;
-    const payload = {
-      ...fields,
-      slug: slugify(row.slug || row.title),
-      updated_at: new Date().toISOString(),
-    };
-    if (!payload.slug) return setNote("The address needs at least one letter or number.");
-    setBusy(true);
-    const { data, error } =
-      id === "new"
-        ? await db.from(table).insert(payload).select().single()
-        : await db.from(table).update(payload).eq("id", id).select().single();
-    setBusy(false);
-    if (error)
-      return setNote(
-        error.code === "23505"
-          ? "Another entry already uses this address. Change the address and save again."
-          : problem(error),
-      );
-    setRow(data);
-    setNote(data.published ? "Saved and live on the site." : "Saved as a draft.");
-    if (id === "new") go(`${view}/${data.id}`);
-  }
-  async function remove() {
-    const { error } = await db.from(table).delete().eq("id", id);
-    if (error) setNote(problem(error));
-    else go(view);
-  }
-  return { row, set, save, remove, note, busy };
-}
-
-/* A list of entries with drafts marked ------------------------------- */
-function EntryList({
-  table,
-  view,
-  title,
-  lead,
-  order,
-  noun,
-  note,
-}: {
-  table: string;
-  view: string;
-  title: string;
-  lead: string;
-  order: string;
-  noun: string;
-  note: (row: Row) => string;
-}) {
-  const [rows, setRows] = useState<Row[] | null>(null);
-  const [error, setError] = useState("");
-  useEffect(() => {
-    db.from(table)
-      .select("*")
-      .order(order, { ascending: order === "sort" })
-      .then(({ data, error }) => (error ? setError(problem(error)) : setRows(data)));
-  }, [table, order]);
-  return (
-    <>
-      <div className="admin-head">
-        <h1 className="statement">{title}</h1>
-        <p className="statement">{lead}</p>
-        <button type="button" className="button" onClick={() => go(`${view}/new`)}>
-          New {noun}
-        </button>
-      </div>
-      {error ? <p role="alert">{error}</p> : null}
-      {rows && !rows.length ? (
-        <p className="muted">Nothing here yet. Start with “New {noun}”.</p>
-      ) : null}
-      <ul className="lines">
-        {(rows || []).map((row) => (
-          <li key={row.id}>
-            <a className="line" href={`#/${view}/${row.id}`}>
-              <span className="line-title">{row.title}</span>
-              <span className="line-note">{note(row)}</span>
-              <span className="line-end">{row.published ? "Published" : "Draft"}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </>
-  );
-}
-
 /* Cover or portrait: shows the image where the page shows it ---------- */
 function ImageSlot({
   value,
@@ -442,172 +323,572 @@ function ImageSlot({
   );
 }
 
-/* Work: laid out like a case study page ------------------------------ */
-const blankProject = {
-  title: "",
-  slug: "",
-  subtitle: "",
-  description: "",
-  cover: "",
-  cover_alt: "",
-  disciplines: [],
-  role: "",
-  platform: "",
-  status: "",
-  live_url: "",
-  source_url: "",
-  content: "",
-  published: false,
-  sort: 0,
+/* Posts: everything in the feed -------------------------------------- */
+const kindNames = { work: "Work", journal: "Journal", life: "Life" } as const;
+type KindId = keyof typeof kindNames;
+const now = () => new Date().toISOString();
+const isScheduled = (r: Row) => r.published && new Date(r.published_at) > new Date();
+const statusOf = (r: Row) => (!r.published ? "Draft" : isScheduled(r) ? "Scheduled" : "Published");
+const rowTitle = (r: Row) =>
+  r.title || String(r.caption || "").split(/(?<=[.!?])\s/)[0].slice(0, 80) || "Untitled post";
+const thumb = (r: Row) => (Array.isArray(r.media) ? r.media : []).find((m: Row) => m?.src);
+// <input type="datetime-local"> works in local time; the database keeps UTC.
+const toLocal = (iso: string) => {
+  const d = new Date(iso || Date.now());
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 };
-function ProjectEditor({ id }: { id: string }) {
-  const { row, set, save, remove, note, busy } = useRecord("projects", "work", id, blankProject);
-  if (!row) return <p className="muted">{note || "Loading"}</p>;
-  const text = (key: string, placeholder = "") => (
-    <input
-      value={row[key] ?? ""}
-      placeholder={placeholder}
-      onChange={(e) => set({ [key]: e.target.value })}
-    />
+const fromLocal = (value: string) => {
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? now() : d.toISOString();
+};
+const whenLabel = (iso: string) =>
+  new Date(iso).toLocaleString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+
+function PostList() {
+  const [rows, setRows] = useState<Row[] | null>(null);
+  const [error, setError] = useState("");
+  const [filter, setFilter] = useState<"all" | KindId | "draft">("all");
+  const load = useCallback(() => {
+    db.from("posts")
+      .select("id,slug,kind,title,caption,media,tags,pinned,sort,published,published_at,likes")
+      .order("pinned", { ascending: false })
+      .order("sort", { ascending: true })
+      .order("published_at", { ascending: false })
+      .then(({ data, error }) => (error ? setError(problem(error)) : setRows(data)));
+  }, []);
+  useEffect(load, [load]);
+  const pinned = (rows || []).filter((r) => r.pinned);
+  // Pinned posts keep the order set here; moving one renumbers them all.
+  async function move(row: Row, step: number) {
+    const order = [...pinned];
+    const from = order.findIndex((r) => r.id === row.id);
+    const to = from + step;
+    if (to < 0 || to >= order.length) return;
+    [order[from], order[to]] = [order[to], order[from]];
+    setRows((current) => {
+      if (!current) return current;
+      const rest = current.filter((r) => !r.pinned);
+      return [...order.map((r, i) => ({ ...r, sort: i })), ...rest];
+    });
+    const results = await Promise.all(
+      order.map((r, i) => db.from("posts").update({ sort: i }).eq("id", r.id)),
+    );
+    const failed = results.find((r) => r.error);
+    if (failed?.error) setError(problem(failed.error));
+  }
+  const shown = (rows || []).filter((r) =>
+    filter === "all" ? true : filter === "draft" ? statusOf(r) !== "Published" : r.kind === filter,
   );
   return (
     <>
-      <a className="back" href="#/work">
-        All work
-      </a>
-      <h1 className="sr-only">{id === "new" ? "New project" : "Edit project"}</h1>
-      <textarea
-        className="statement title-input"
-        rows={1}
-        value={row.title}
-        placeholder="Project name"
-        aria-label="Project name"
-        onChange={(e) => set({ title: e.target.value })}
-      />
-      <textarea
-        className="statement title-input lead-input"
-        rows={2}
-        value={row.description}
-        placeholder="What it is and who it’s for, in a sentence or two"
-        aria-label="Description"
-        onChange={(e) => set({ description: e.target.value })}
-      />
-      <ImageSlot className="cover" label="cover" value={row.cover} onChange={(cover) => set({ cover })} />
-      <section className="admin-section">
-        <h2 className="label">Details</h2>
-        <div className="facts">
-          <Field label="One-liner" hint="Shown beside the name in lists">
-            {text("subtitle")}
-          </Field>
-          <Field label="Cover text" hint="Describes the cover for people who can’t see it">
-            {text("cover_alt")}
-          </Field>
-          <Field label="Role">{text("role")}</Field>
-          <Field label="Platform">{text("platform")}</Field>
-          <Field label="Status">{text("status", "Live, In progress, Concept")}</Field>
-          <Field label="Disciplines" hint="Separate with commas">
-            <input
-              defaultValue={(row.disciplines || []).join(", ")}
-              onChange={(e) =>
-                set({
-                  disciplines: e.target.value
-                    .split(",")
-                    .map((d) => d.trim())
-                    .filter(Boolean),
-                })
-              }
-            />
-          </Field>
-          <Field label="Live link">{text("live_url", "https://")}</Field>
-          <Field label="Source link">{text("source_url", "https://")}</Field>
-          <Field label="Address" hint={`/work/${slugify(row.slug || row.title) || "…"}/`}>
-            {text("slug", slugify(row.title))}
-          </Field>
-          <Field label="Order" hint="Lower numbers come first">
-            <input
-              type="number"
-              value={row.sort ?? 0}
-              onChange={(e) => set({ sort: Number(e.target.value) })}
-            />
-          </Field>
-        </div>
-      </section>
-      <section className="admin-section">
-        <h2 className="label">Case study</h2>
-        <RichText
-          value={row.content}
-          onChange={(content) => set({ content })}
-          placeholder="Tell the story: the problem, the decisions, what changed."
-        />
-      </section>
-      <SaveBar
-        row={row}
-        set={set}
-        note={note}
-        busy={busy}
-        onSave={save}
-        onDelete={id === "new" ? undefined : remove}
-        viewPath={id !== "new" && row.published ? `/work/${row.slug}/` : undefined}
-      />
+      <div className="admin-head">
+        <h1 className="statement">Posts</h1>
+        <p className="statement">Everything in the feed. Pinned posts stay on top.</p>
+        <button type="button" className="button" onClick={() => go("posts/new")}>
+          New post
+        </button>
+      </div>
+      <div className="cats" role="group" aria-label="Show">
+        {(
+          [
+            ["all", "All"],
+            ["work", "Work"],
+            ["journal", "Journal"],
+            ["life", "Life"],
+            ["draft", "Drafts and scheduled"],
+          ] as const
+        ).map(([id, label]) => (
+          <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {error ? <p role="alert">{error}</p> : null}
+      {rows && !shown.length ? (
+        <p className="muted post-rows-empty">Nothing here yet. Start with “New post”.</p>
+      ) : null}
+      <ul className="post-rows">
+        {shown.map((row) => {
+          const picture = thumb(row);
+          const index = pinned.findIndex((r) => r.id === row.id);
+          return (
+            <li key={row.id}>
+              <a className="post-row" href={`#/posts/${row.id}`}>
+                <span className="post-row-thumb">
+                  {picture && !/\.(mp4|webm|mov|m4v)/i.test(picture.src) ? (
+                    <img src={media(picture.src)} alt="" />
+                  ) : (
+                    <span>{kindNames[row.kind as KindId]?.[0]}</span>
+                  )}
+                </span>
+                <span className="post-row-text">
+                  <strong>{rowTitle(row)}</strong>
+                  <small>
+                    {kindNames[row.kind as KindId]}, {prettyDate(String(row.published_at).slice(0, 10))}
+                    {row.tags?.length ? `, ${row.tags.map((t: string) => "#" + t).join(" ")}` : ""}
+                  </small>
+                </span>
+                <span className="post-row-end">
+                  {row.pinned ? <span className="tag">Pinned</span> : null}
+                  <span className={`tag status-${statusOf(row).toLowerCase()}`}>{statusOf(row)}</span>
+                  <span className="post-row-likes" title="Likes">
+                    ♥ {row.likes || 0}
+                  </span>
+                </span>
+              </a>
+              {row.pinned && filter === "all" ? (
+                <span className="post-row-order">
+                  <button
+                    type="button"
+                    aria-label={`Move ${rowTitle(row)} up`}
+                    disabled={index <= 0}
+                    onClick={() => move(row, -1)}
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`Move ${rowTitle(row)} down`}
+                    disabled={index >= pinned.length - 1}
+                    onClick={() => move(row, 1)}
+                  >
+                    ↓
+                  </button>
+                </span>
+              ) : null}
+            </li>
+          );
+        })}
+      </ul>
     </>
   );
 }
 
-/* Journal: laid out like an entry ------------------------------------ */
-const blankArticle = () => ({
+/* Reads an upload's size so the feed can frame it before it loads. */
+async function measure(file: File): Promise<{ width?: number; height?: number }> {
+  const url = URL.createObjectURL(file);
+  try {
+    if (file.type.startsWith("video/")) {
+      const video = document.createElement("video");
+      video.preload = "metadata";
+      video.src = url;
+      await new Promise((resolve, reject) => {
+        video.onloadedmetadata = resolve;
+        video.onerror = reject;
+      });
+      return { width: video.videoWidth, height: video.videoHeight };
+    }
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    return { width: image.naturalWidth, height: image.naturalHeight };
+  } catch {
+    return {};
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function MediaPicker({ items, onChange }: { items: Row[]; onChange: (items: Row[]) => void }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [state, setState] = useState("");
+  const [over, setOver] = useState(false);
+  const latest = useRef(items);
+  latest.current = items;
+  async function add(files: FileList | File[]) {
+    const list = [...files].filter((f) => /^(image|video)\//.test(f.type));
+    if (!list.length) return;
+    try {
+      for (const [i, file] of list.entries()) {
+        setState(`Uploading ${i + 1} of ${list.length}`);
+        const [src, size] = await Promise.all([upload(file), measure(file)]);
+        onChange([...latest.current, { src, alt: "", ...size }]);
+      }
+      setState("");
+    } catch (error) {
+      setState(problem(error));
+    }
+  }
+  const update = (i: number, patch: Row) =>
+    onChange(items.map((m, j) => (j === i ? { ...m, ...patch } : m)));
+  function shift(i: number, step: number) {
+    const next = [...items];
+    const to = i + step;
+    if (to < 0 || to >= next.length) return;
+    [next[i], next[to]] = [next[to], next[i]];
+    onChange(next);
+  }
+  return (
+    <div
+      className={`media-picker${over ? " media-over" : ""}`}
+      onDragOver={(e) => {
+        e.preventDefault();
+        setOver(true);
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setOver(false);
+        add(e.dataTransfer.files);
+      }}
+    >
+      {items.length ? (
+        <ol className="media-list">
+          {items.map((m, i) => (
+            <li key={m.src + i}>
+              <div className="media-thumb">
+                {/\.(mp4|webm|mov|m4v)(\?|$)/i.test(m.src) ? (
+                  <video src={media(m.src)} muted playsInline />
+                ) : (
+                  <img src={media(m.src)} alt="" />
+                )}
+                <span className="media-index">{i + 1}</span>
+              </div>
+              <input
+                value={m.alt || ""}
+                placeholder="Describe it for people who can’t see it"
+                aria-label={`Description of picture ${i + 1}`}
+                onChange={(e) => update(i, { alt: e.target.value })}
+              />
+              <div className="media-tools">
+                <button type="button" className="chip" onClick={() => shift(i, -1)} disabled={i === 0}>
+                  Earlier
+                </button>
+                <button
+                  type="button"
+                  className="chip"
+                  onClick={() => shift(i, 1)}
+                  disabled={i === items.length - 1}
+                >
+                  Later
+                </button>
+                <button
+                  type="button"
+                  className="chip"
+                  onClick={() => onChange(items.filter((_, j) => j !== i))}
+                >
+                  Remove
+                </button>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      <div className="media-drop">
+        <button type="button" className="button" onClick={() => input.current?.click()}>
+          {items.length ? "Add more" : "Add photos or video"}
+        </button>
+        <span className="muted">
+          {state || "Or drop files here. The first one sets the frame in the feed."}
+        </span>
+      </div>
+      <input
+        ref={input}
+        type="file"
+        accept="image/*,video/*"
+        multiple
+        hidden
+        aria-label="Upload photos or video"
+        onChange={(e) => {
+          if (e.target.files) add(e.target.files);
+          e.target.value = "";
+        }}
+      />
+    </div>
+  );
+}
+
+function TagInput({
+  value,
+  onChange,
+  known,
+}: {
+  value: string[];
+  onChange: (tags: string[]) => void;
+  known: string[];
+}) {
+  const [draft, setDraft] = useState("");
+  function commit(text = draft) {
+    const tags = tagList([...value, ...text.split(/[\s,]+/)]);
+    onChange(tags);
+    setDraft("");
+  }
+  return (
+    <div className="tag-input">
+      {value.map((t) => (
+        <span key={t} className="chip">
+          #{t}
+          <button
+            type="button"
+            aria-label={`Remove #${t}`}
+            onClick={() => onChange(value.filter((x) => x !== t))}
+          >
+            ×
+          </button>
+        </span>
+      ))}
+      <input
+        value={draft}
+        list="known-tags"
+        placeholder={value.length ? "Add another" : "design, film, ios"}
+        aria-label="Add hashtags"
+        onChange={(e) => {
+          const text = e.target.value;
+          if (/[\s,]$/.test(text)) commit(text);
+          else setDraft(text);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            commit();
+          } else if (e.key === "Backspace" && !draft && value.length) {
+            onChange(value.slice(0, -1));
+          }
+        }}
+        onBlur={() => draft && commit()}
+      />
+      <datalist id="known-tags">
+        {known
+          .filter((t) => !value.includes(t))
+          .map((t) => (
+            <option key={t} value={t} />
+          ))}
+      </datalist>
+    </div>
+  );
+}
+
+const blankPost = () => ({
+  kind: "life",
   title: "",
   slug: "",
-  description: "",
-  topic: "",
-  date: new Date().toISOString().slice(0, 10),
-  content: "",
+  caption: "",
+  body: "",
+  media: [],
+  tags: [],
+  details: {},
+  pinned: false,
+  sort: 0,
   published: false,
+  published_at: now(),
 });
-function ArticleEditor({ id }: { id: string }) {
-  const blank = useMemo(blankArticle, []);
-  const { row, set, save, remove, note, busy } = useRecord("articles", "journal", id, blank);
+
+function PostEditor({ id }: { id: string }) {
+  const [row, setRow] = useState<Row | null>(() => (id === "new" ? blankPost() : null));
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [known, setKnown] = useState<string[]>([]);
+  useEffect(() => {
+    db.from("posts")
+      .select("tags")
+      .then(({ data }) => setKnown(tagList((data || []).flatMap((r) => r.tags || [])).sort()));
+    if (id === "new") return;
+    let active = true;
+    db.from("posts")
+      .select("*")
+      .eq("id", id)
+      .maybeSingle()
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error || !data) setNote(error ? problem(error) : "This post no longer exists.");
+        else setRow(data);
+      });
+    return () => {
+      active = false;
+    };
+  }, [id]);
   if (!row) return <p className="muted">{note || "Loading"}</p>;
+  const set = (patch: Row) => setRow((current) => ({ ...(current || {}), ...patch }));
+  const setDetail = (patch: Row) => set({ details: { ...(row.details || {}), ...patch } });
+  const kind = row.kind as KindId;
+  const detail = (key: string, placeholder = "") => (
+    <input
+      value={row.details?.[key] ?? ""}
+      placeholder={placeholder}
+      onChange={(e) => setDetail({ [key]: e.target.value })}
+    />
+  );
+  async function save() {
+    if (!row) return;
+    const fallback =
+      row.title || String(row.caption || "").split(/\s+/).slice(0, 6).join(" ") ||
+      `${kind}-${String(row.published_at).slice(0, 10)}`;
+    const slug = slugify(row.slug || fallback);
+    if (!slug) return setNote("The address needs at least one letter or number.");
+    if (kind !== "life" && !String(row.title || "").trim())
+      return setNote("Add a title before saving.");
+    if (!String(row.title || "").trim() && !String(row.caption || "").trim() && !row.media?.length)
+      return setNote("Add a picture, a title or a caption before saving.");
+    const details = Object.fromEntries(
+      Object.entries(row.details || {}).filter(([, v]) => typeof v === "string" && v.trim()),
+    );
+    const payload = {
+      kind,
+      slug,
+      title: String(row.title || "").trim(),
+      caption: String(row.caption || "").trim(),
+      body: row.body || "",
+      media: (row.media || []).map((m: Row) => ({ ...m, alt: String(m.alt || "").trim() })),
+      tags: tagList(row.tags),
+      details,
+      pinned: !!row.pinned,
+      sort: row.sort ?? 0,
+      published: !!row.published,
+      published_at: row.published_at || now(),
+      updated_at: now(),
+    };
+    setBusy(true);
+    const { data, error } =
+      id === "new"
+        ? await db.from("posts").insert(payload).select().single()
+        : await db.from("posts").update(payload).eq("id", id).select().single();
+    setBusy(false);
+    if (error)
+      return setNote(
+        error.code === "23505"
+          ? "Another post already uses this address. Change the address and save again."
+          : problem(error),
+      );
+    setRow(data);
+    setNote(
+      !data.published
+        ? "Saved as a draft."
+        : isScheduled(data)
+          ? `Saved. It goes live ${whenLabel(data.published_at)}.`
+          : "Saved and live in the feed.",
+    );
+    if (id === "new") go(`posts/${data.id}`);
+  }
+  async function remove() {
+    const { error } = await db.from("posts").delete().eq("id", id);
+    if (error) setNote(problem(error));
+    else go("posts");
+  }
+  const bodyLabel = { work: "Case study", journal: "Entry", life: "Story" }[kind];
+  const preview = toPost({ ...row, published_at: row.published_at || now() });
+  const path = row.details?.link || `/p/${row.slug}/`;
   return (
     <>
-      <a className="back" href="#/journal">
-        All entries
+      <a className="back" href="#/posts">
+        All posts
       </a>
-      <h1 className="sr-only">{id === "new" ? "New journal entry" : "Edit journal entry"}</h1>
+      <h1 className="sr-only">{id === "new" ? "New post" : "Edit post"}</h1>
+      <div className="kind-picker cats" role="group" aria-label="Kind of post">
+        {(Object.keys(kindNames) as KindId[]).map((k) => (
+          <button key={k} type="button" aria-pressed={kind === k} onClick={() => set({ kind: k })}>
+            {kindNames[k]}
+          </button>
+        ))}
+      </div>
+      <p className="kind-hint muted">
+        {kind === "work"
+          ? "A project with a case study. Opens on its own page."
+          : kind === "journal"
+            ? "Writing. Shown title first, like a thread."
+            : "Photos, video, hobbies, anything else. Shown picture first."}
+      </p>
+      <MediaPicker items={row.media || []} onChange={(m) => set({ media: m })} />
       <textarea
         className="statement title-input"
         rows={1}
         value={row.title}
-        placeholder="Title"
+        placeholder={kind === "life" ? "Title (optional)" : "Title"}
         aria-label="Title"
         onChange={(e) => set({ title: e.target.value })}
       />
       <textarea
         className="statement title-input lead-input"
         rows={2}
-        value={row.description}
-        placeholder="A one-sentence summary"
-        aria-label="Summary"
-        onChange={(e) => set({ description: e.target.value })}
+        value={row.caption}
+        placeholder={kind === "life" ? "Write a caption" : "A sentence or two for the feed"}
+        aria-label="Caption"
+        onChange={(e) => set({ caption: e.target.value })}
       />
-      <div className="entry-meta">
-        <label>
-          <span>Date</span>
-          <input type="date" value={row.date} onChange={(e) => set({ date: e.target.value })} />
-        </label>
-        <label>
-          <span>Topic</span>
-          <input value={row.topic} placeholder="Process" onChange={(e) => set({ topic: e.target.value })} />
-        </label>
-        <label>
-          <span>Address</span>
-          <input value={row.slug} placeholder={slugify(row.title)} onChange={(e) => set({ slug: e.target.value })} />
-        </label>
-      </div>
-      <RichText
-        value={row.content}
-        onChange={(content) => set({ content })}
-        placeholder="Write the entry. Drop in images or video anywhere."
-      />
+      <section className="admin-section">
+        <h2 className="label">Hashtags</h2>
+        <TagInput value={row.tags || []} onChange={(tags) => set({ tags })} known={known} />
+      </section>
+      {kind === "work" ? (
+        <section className="admin-section">
+          <h2 className="label">Project details</h2>
+          <div className="facts">
+            <Field label="One-liner" hint="Shown under the name">
+              {detail("subtitle")}
+            </Field>
+            <Field label="Role">{detail("role")}</Field>
+            <Field label="Platform">{detail("platform")}</Field>
+            <Field label="Status">{detail("status", "Live, In progress, Concept")}</Field>
+            <Field label="Live link">{detail("liveUrl", "https://")}</Field>
+            <Field label="Source link">{detail("sourceUrl", "https://")}</Field>
+          </div>
+        </section>
+      ) : null}
+      <section className="admin-section">
+        <h2 className="label">{bodyLabel}</h2>
+        <RichText
+          value={row.body}
+          onChange={(body) => set({ body })}
+          placeholder={
+            kind === "work"
+              ? "Tell the story: the problem, the decisions, what changed."
+              : kind === "journal"
+                ? "Write the entry. Drop in images or video anywhere."
+                : "Optional. Anything longer than a caption."
+          }
+        />
+      </section>
+      <section className="admin-section">
+        <h2 className="label">Settings</h2>
+        <div className="facts">
+          <Field
+            label="Date"
+            hint={
+              isScheduled(row)
+                ? `Scheduled: it appears in the feed ${whenLabel(row.published_at)}.`
+                : "Set a future time to schedule the post."
+            }
+          >
+            <input
+              type="datetime-local"
+              value={toLocal(row.published_at)}
+              onChange={(e) => set({ published_at: fromLocal(e.target.value) })}
+            />
+          </Field>
+          <Field label="Pinned" hint="Pinned posts stay at the top of the feed">
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={!!row.pinned}
+                onChange={(e) => set({ pinned: e.target.checked })}
+              />
+              Pin to the top
+            </label>
+          </Field>
+          <Field label="Address" hint={`/p/${slugify(row.slug || row.title) || "…"}/`}>
+            <input
+              value={row.slug}
+              placeholder={slugify(row.title)}
+              onChange={(e) => set({ slug: e.target.value })}
+            />
+          </Field>
+          <Field label="Opens" hint="Leave empty to open the post. Or point it at a page, like /playground/aspect-ratio/">
+            {detail("link", "/p/…/")}
+          </Field>
+        </div>
+      </section>
+      <section className="admin-section">
+        <h2 className="label">Preview</h2>
+        {/* inert: the preview looks like the feed but can't navigate away from the editor */}
+        <div className="composer-preview" inert>
+          <PostCard post={preview} />
+        </div>
+      </section>
       <SaveBar
         row={row}
         set={set}
@@ -615,7 +896,7 @@ function ArticleEditor({ id }: { id: string }) {
         busy={busy}
         onSave={save}
         onDelete={id === "new" ? undefined : remove}
-        viewPath={id !== "new" && row.published ? `/journal/${row.slug}/` : undefined}
+        viewPath={id !== "new" && row.published && !isScheduled(row) ? path : undefined}
       />
     </>
   );
@@ -624,6 +905,7 @@ function ArticleEditor({ id }: { id: string }) {
 /* About: laid out like the About page -------------------------------- */
 function AboutEditor() {
   const [row, setRow] = useState<Row | null>(null);
+  const [known, setKnown] = useState<string[]>([]);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -632,6 +914,9 @@ function AboutEditor() {
       .eq("key", "about")
       .maybeSingle()
       .then(({ data }) => setRow({ ...initial.about, ...(data?.value || {}) }));
+    db.from("posts")
+      .select("tags")
+      .then(({ data }) => setKnown(tagList((data || []).flatMap((r) => r.tags || [])).sort()));
   }, []);
   if (!row) return <p className="muted">Loading</p>;
   const set = (patch: Row) => setRow((current) => ({ ...current, ...patch }));
@@ -650,7 +935,7 @@ function AboutEditor() {
   }
   return (
     <>
-      <h1 className="sr-only">Edit the About page</h1>
+      <h1 className="sr-only">Edit the profile</h1>
       <textarea
         className="statement title-input"
         rows={3}
@@ -683,7 +968,18 @@ function AboutEditor() {
           onChange={(e) => set({ disciplines: e.target.value.split("\n") })}
         />
       </section>
-      <SaveBar row={row} note={note} busy={busy} onSave={save} viewPath="/about/" />
+      <section className="admin-section">
+        <h2 className="label">Highlights</h2>
+        <p className="muted admin-hint">
+          The hashtags shown as circles on your profile. Leave empty to show the most used ones.
+        </p>
+        <TagInput
+          value={row.highlights || []}
+          onChange={(highlights) => set({ highlights })}
+          known={known}
+        />
+      </section>
+      <SaveBar row={row} note={note} busy={busy} onSave={save} viewPath="/profile/" />
     </>
   );
 }
@@ -957,29 +1253,34 @@ function Insights() {
       active = false;
     };
   }, [days]);
+  const [liked, setLiked] = useState<Row[]>([]);
   useEffect(() => {
-    Promise.all([
-      db.from("projects").select("slug,title"),
-      db.from("articles").select("slug,title"),
-    ]).then(([projects, articles]) => {
-      const map: Record<string, string> = {
-        "/": "Home",
-        "/work/": "Work",
-        "/journal/": "Journal",
-        "/about/": "About",
-        "/contact/": "Contact",
-        "/privacy/": "Privacy",
-        "/playground/": "Playground",
-        "/playground/aspect-ratio/": "Aspect ratio",
-      };
-      for (const p of projects.data || []) map[`/work/${p.slug}/`] = p.title;
-      for (const a of articles.data || []) map[`/journal/${a.slug}/`] = a.title;
-      setTitles(map);
-    });
+    db.from("posts")
+      .select("slug,title,caption,likes,details")
+      .then(({ data }) => {
+        const map: Record<string, string> = {
+          "/": "Feed",
+          "/search/": "Explore",
+          "/dm/": "DM",
+          "/profile/": "Profile",
+          "/privacy/": "Privacy",
+          "/terms/": "Terms",
+          "/playground/aspect-ratio/": "Aspect ratio",
+        };
+        for (const p of data || []) map[p.details?.link || `/p/${p.slug}/`] = rowTitle(p);
+        setTitles(map);
+        setLiked(
+          (data || [])
+            .filter((p) => p.likes > 0)
+            .sort((a, b) => b.likes - a.likes)
+            .slice(0, 10)
+            .map((p) => ({ path: p.details?.link || `/p/${p.slug}/`, views: p.likes })),
+        );
+      });
   }, []);
   const data = result?.days === days ? result.data : null;
   const peak = Math.max(1, ...(data?.daily || []).map((d: Row) => d.views));
-  const reads = (data?.pages || []).filter((p: Row) => /^\/journal\/.+/.test(p.path));
+  const reads = (data?.pages || []).filter((p: Row) => /^\/p\/.+/.test(p.path));
   const name = (r: Row) => titles[r.path] || r.path;
   return (
     <>
@@ -1045,8 +1346,14 @@ function Insights() {
           ) : null}
           {reads.length ? (
             <section className="admin-section">
-              <h2 className="label">Journal reads</h2>
+              <h2 className="label">Most viewed posts</h2>
               <Ranked rows={reads} name={name} />
+            </section>
+          ) : null}
+          {liked.length ? (
+            <section className="admin-section">
+              <h2 className="label">Most liked</h2>
+              <Ranked rows={liked} name={name} />
             </section>
           ) : null}
           {data.referrers.length ? (
@@ -1068,10 +1375,7 @@ function ImportContent({ onDone }: { onDone: () => void }) {
   async function run() {
     setBusy(true);
     try {
-      const steps: [string, Row[], string][] = [
-        ["projects", initial.projects.map(fromProject), "slug"],
-        ["articles", initial.articles.map(fromArticle), "slug"],
-      ];
+      const steps: [string, Row[], string][] = [["posts", initial.posts.map(fromPost), "slug"]];
       for (const [table, rows, key] of steps)
         for (let i = 0; i < rows.length; i += 200) {
           setNote(`Importing ${table}`);
@@ -1094,10 +1398,9 @@ function ImportContent({ onDone }: { onDone: () => void }) {
   return (
     <div className="banner">
       <p>
-        Your current content isn’t in the database yet. Import{" "}
-        {initial.projects.length} project and {initial.articles.length} journal
-        entries so you can edit them here. Until you
-        do, the site keeps showing the content it was built with.
+        Your current content isn’t in the database yet. Import the{" "}
+        {initial.posts.length} posts the site was built with so you can edit them
+        here. Until you do, the site keeps showing the content it was built with.
       </p>
       <button type="button" className="button" onClick={run} disabled={busy}>
         {busy ? note || "Importing" : "Import content"}
@@ -1174,34 +1477,7 @@ export default function Admin() {
 
   let page: ReactNode;
   if (view === "insights") page = <Insights />;
-  else if (view === "work")
-    page = id ? (
-      <ProjectEditor key={id} id={id} />
-    ) : (
-      <EntryList
-        table="projects"
-        view="work"
-        title="Work"
-        noun="project"
-        order="sort"
-        lead="Case studies, in the order they appear on the site."
-        note={(r) => r.subtitle}
-      />
-    );
-  else if (view === "journal")
-    page = id ? (
-      <ArticleEditor key={id} id={id} />
-    ) : (
-      <EntryList
-        table="articles"
-        view="journal"
-        title="Journal"
-        noun="entry"
-        order="date"
-        lead="Entries, newest first."
-        note={(r) => prettyDate(r.date)}
-      />
-    );
+  else if (view === "posts") page = id ? <PostEditor key={id} id={id} /> : <PostList />;
   else if (view === "playground") page = <PlaygroundEditor />;
   else if (view === "about") page = <AboutEditor />;
   else page = <Inbox onCount={setUnread} />;

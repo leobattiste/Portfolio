@@ -1,17 +1,17 @@
 import { backend } from "./site";
 
 // Small write-only calls from the public site. Reading happens in content-model.
-function send(table: string, row: Record<string, unknown>) {
-  return fetch(`${backend.url}/rest/v1/${table}`, {
+function send(path: string, body: Record<string, unknown>, prefer = "return=minimal") {
+  return fetch(`${backend.url}/rest/v1/${path}`, {
     method: "POST",
     keepalive: true,
     headers: {
       apikey: backend.key,
       Authorization: `Bearer ${backend.key}`,
       "Content-Type": "application/json",
-      Prefer: "return=minimal",
+      ...(prefer ? { Prefer: prefer } : {}),
     },
-    body: JSON.stringify(row),
+    body: JSON.stringify(body),
   });
 }
 
@@ -22,6 +22,15 @@ export async function sendMessage(message: {
 }) {
   const response = await send("messages", message);
   if (!response.ok) throw new Error(String(response.status));
+}
+
+/* Adds or takes back one like. Returns the new count. */
+export async function like(slug: string, liked: boolean) {
+  const response = await send("rpc/like_post", { post_slug: slug, liked }, "");
+  if (!response.ok) throw new Error(String(response.status));
+  const count = await response.json();
+  if (typeof count !== "number") throw new Error("Post not found");
+  return count;
 }
 
 /* Counts one page view. No cookie and nothing kept after the tab closes:

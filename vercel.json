@@ -3,5 +3,77 @@
   "framework": null,
   "buildCommand": "pnpm run build",
   "outputDirectory": "dist",
-  "installCommand": "pnpm install --frozen-lockfile"
+  "installCommand": "pnpm install --frozen-lockfile",
+  "redirects": [
+    {
+      "source": "/work",
+      "destination": "/?tag=work",
+      "permanent": true
+    },
+    {
+      "source": "/work/",
+      "destination": "/?tag=work",
+      "permanent": true
+    },
+    {
+      "source": "/journal",
+      "destination": "/?tag=journal",
+      "permanent": true
+    },
+    {
+      "source": "/journal/",
+      "destination": "/?tag=journal",
+      "permanent": true
+    },
+    {
+      "source": "/playground",
+      "destination": "/?tag=playground",
+      "permanent": true
+    },
+    {
+      "source": "/playground/",
+      "destination": "/?tag=playground",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/profile/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/profile/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/dm/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/dm/",
+      "permanent": true
+    },
+    {
+      "source": "/work/:slug",
+      "destination": "/p/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/work/:slug/",
+      "destination": "/p/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/journal/:slug",
+      "destination": "/p/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/journal/:slug/",
+      "destination": "/p/:slug/",
+      "permanent": true
+    }
+  ]
 }

@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { Intro, Section } from "./Layout";
-import { href, useContent } from "@/lib/site";
+import { useContent } from "@/lib/site";
 import { spring } from "@/lib/spring";
 import "./experiments.css";
 
@@ -45,13 +45,7 @@ export function ExperimentPage({
 }) {
   return (
     <>
-      <Intro
-        rail={
-          <a className="label" href={href("/playground/")}>
-            ← Playground
-          </a>
-        }
-      >
+      <Intro>
         <div className="album-heading">
           <div>
             <h1 className="statement">{title}</h1>

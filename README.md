@@ -1,6 +1,6 @@
 # Leo Battiste, product designer
 
-A portfolio built with React, TypeScript, Vite, and one hand-written stylesheet. Every public page is rendered to static HTML and hydrated with React. Pheelm is the first featured project.
+A portfolio set up like a social app: a feed of work, journal entries and personal posts, a DM page to get in touch, and a profile. Built with React, TypeScript and Vite, with hand-written styles and Hugeicons. Every public page is rendered to static HTML and hydrated with React.
 
 ## Develop
 
@@ -21,23 +21,22 @@ pnpm run check
 python3 scripts/check-built.py
 ```
 
-The output is `dist/`, including all project and article URLs, metadata, sitemap, and 404 page. Vercel is configured to install with pnpm and serve `dist`.
+The output is `dist/`: the feed (`/`), Explore (`/search/`), DM (`/dm/`), Profile (`/profile/`), one page per post (`/p/<slug>/`), the Aspect ratio experiment, metadata, sitemap and 404 page. Vercel installs with pnpm, serves `dist`, and redirects the old `/work/`, `/journal/`, `/about/`, `/contact/` and `/playground/` addresses (see `vercel.json`).
 
 ## Content and source
 
-- `content/site.json`: profile and optional contact details.
-- `content/projects/*.json`: projects, with unpublished template support.
-- `content/journal/*.md`: stories with draft control.
-- `src/components/Playground.tsx`: the Playground index.
+- Posts live in the Supabase `posts` table and are written in the admin (`/admin/#/posts`). Each has a kind (work, journal or life), pictures or video, hashtags, an optional long body, and can be pinned or scheduled.
+- `content/site.json`, `content/projects/*.json` and `content/journal/*.md`: the starting content, used when the database can't be reached. Projects and entries become posts at build time.
+- `src/content-model.mjs`: the post shape shared by the build, the site and the admin, plus sorting and hashtag filtering.
+- `src/components/Layout.tsx`: the shell. Top bar, the glass tab bar, the refraction filter and the toast.
+- `src/components/Feed.tsx`: post cards, the picture carousel, likes, sharing, hashtag chips and grid tiles.
+- `src/components/PostPage.tsx`, `Explore.tsx`, `Messages.tsx` (DM), `Profile.tsx`: the other pages.
 - `src/components/Experiments.tsx`: the Aspect ratio experiment at `/playground/aspect-ratio/`. Its springs come from `src/lib/spring.ts`.
-- `src/styles.css`: design tokens and every style on the site.
-- `src/components`: layout and pages.
-- `src/lib`: content helpers and saved-links state.
+- `src/styles.css`: tokens, type, prose and forms. `src/components/social.css`: the glass shell and the feed.
+- `src/lib`: content loading, likes and sharing, and the small write calls to Supabase.
+- `src/admin`: the admin at `/admin/` (posts, inbox, insights, profile, playground text).
 - `scripts/build.mjs`: validation, React prerendering, sitemap, and static output.
-
-- `src/admin`: the admin at `/admin/` (editors, inbox, insights).
-- `src/content-model.mjs`: one content shape shared by the build, the site and the admin.
 
 See [Admin guide](docs/ADMIN.md), [Design system](docs/DESIGN-SYSTEM.md), [Content guide](docs/CONTENT.md), and [Hosting guide](docs/LAUNCH.md).
 
-Saved links and appearance stay in the visitor's browser. Content, contact messages and cookieless page-view counts are stored in Supabase. There are no advertising scripts or third-party trackers.
+Appearance and the posts a visitor liked stay in their browser. Content, like counts, messages and cookieless page-view counts are stored in Supabase. There are no advertising scripts or third-party trackers.

@@ -1,28 +1,33 @@
-export interface Project {
-  slug: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  published: boolean;
-  cover: string;
-  coverAlt: string;
-  disciplines: string[];
-  role: string;
-  platform: string;
-  status: string;
-  liveUrl: string;
-  sourceUrl: string;
-  html: string;
-  order: number;
+export type Kind = "work" | "journal" | "life";
+export interface Media {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
 }
-export interface Article {
+export interface Post {
   slug: string;
+  kind: Kind;
   title: string;
-  description: string;
-  topic: string;
-  date: string;
-  published: boolean;
+  caption: string;
   html: string;
+  media: Media[];
+  tags: string[];
+  details: {
+    subtitle?: string;
+    role?: string;
+    platform?: string;
+    status?: string;
+    liveUrl?: string;
+    sourceUrl?: string;
+    link?: string;
+    art?: string;
+  };
+  pinned: boolean;
+  sort: number;
+  published: boolean;
+  date: string;
+  likes: number;
   minutes: number;
 }
 export interface About {
@@ -30,6 +35,7 @@ export interface About {
   html: string;
   portrait: string;
   disciplines: string[];
+  highlights?: string[];
 }
 export interface PlaygroundRatio {
   value: number;
@@ -53,8 +59,7 @@ export interface Playground {
   };
 }
 export interface Content {
-  projects: Project[];
-  articles: Article[];
+  posts: Post[];
   about: About;
   playground: Playground;
 }

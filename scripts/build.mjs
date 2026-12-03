@@ -12,10 +12,17 @@ import {
 } from "./lib.mjs";
 import {
   fetchContent,
-  sectionsToHtml,
   defaultAbout,
+  projectToPost,
+  articleToPost,
+  sortPosts,
+  postPath,
 } from "../src/content-model.mjs";
-import { defaultPlayground, mergePlayground } from "../src/playground-content.mjs";
+import {
+  defaultPlayground,
+  mergePlayground,
+  aspectPost,
+} from "../src/playground-content.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = async (p) =>
   JSON.parse(await readFile(path.join(root, p), "utf8"));
@@ -46,24 +53,17 @@ const allArticles = await Promise.all(
 validateContent({ ...site, origin }, allProjects, allArticles);
 // The files in /content are the starting content and the offline fallback.
 const fromFiles = {
-  projects: allProjects
-    .filter((p) => p.published)
-    .sort((a, b) => a.order - b.order)
-    .map(({ sections, closing, sources, ...p }) => ({
-      ...p,
-      html: sectionsToHtml({ sections, closing }),
-    })),
-  articles: allArticles
-    .filter((a) => a.published)
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .map(({ body, ...a }) => ({
-      ...a,
-      html: markdown(body, u),
-      minutes: readingTime(body),
-    })),
+  posts: sortPosts([
+    ...allProjects
+      .filter((p) => p.published)
+      .map((p) => projectToPost(p, site.updated)),
+    ...allArticles
+      .filter((a) => a.published)
+      .map(({ body, ...a }) => articleToPost(a, markdown(body, u))),
+    aspectPost(defaultPlayground),
+  ]),
+  about: defaultAbout(site),
 };
-fromFiles.about = defaultAbout(site, fromFiles.projects);
-fromFiles.playground = defaultPlayground;
 // Once content has been imported in the admin, the database is the source.
 let live = null;
 if (site.backend?.url && !process.env.CONTENT_FROM_FILES) {
@@ -73,14 +73,14 @@ if (site.backend?.url && !process.env.CONTENT_FROM_FILES) {
     console.warn(`Database not reachable (${error.message}); building from /content.`);
   }
 }
-const { projects, articles } = live || fromFiles;
+const { posts } = live || fromFiles;
 const about = { ...fromFiles.about, ...(live?.about || {}) };
 const playground = mergePlayground(defaultPlayground, live?.playground);
 console.log(`Content source: ${live ? "database" : "files in /content"}.`);
 await mkdir(path.join(root, ".build"), { recursive: true });
 await writeFile(
   path.join(root, ".build/content.json"),
-  JSON.stringify({ site, projects, articles, about, playground }),
+  JSON.stringify({ site, posts, about, playground }),
 );
 execFileSync(path.join(root, "node_modules/.bin/tsc"), ["--noEmit"], {
   cwd: root,
@@ -109,18 +109,19 @@ await cp(path.join(root, "src/assets"), path.join(out, "assets"), {
   recursive: true,
 });
 await writeFile(path.join(out, ".nojekyll"), "");
+// Posts that point at their own page (an experiment) don't get a post page.
+const postRoutes = posts
+  .filter((p) => !p.details?.link)
+  .map((p) => postPath(p));
 const routes = [
   "/",
-  "/about/",
-  "/work/",
-  "/journal/",
-  "/playground/",
+  "/search/",
+  "/dm/",
+  "/profile/",
   "/playground/aspect-ratio/",
-  "/contact/",
   "/privacy/",
   "/terms/",
-  ...projects.map((p) => "/work/" + p.slug + "/"),
-  ...articles.map((a) => "/journal/" + a.slug + "/"),
+  ...postRoutes,
 ];
 for (const route of [...routes, "/admin/", "/404.html"]) {
   const { html, meta } = render(route),
@@ -156,13 +157,12 @@ await writeFile(
   path.join(out, "build-info.json"),
   JSON.stringify({
     name: site.name,
-    projects: projects.length,
-    articles: articles.length,
+    posts: posts.length,
     pages: routes.length,
     origin,
     basePath: prefix,
   }),
 );
 console.log(
-  `Built ${routes.length} pages: ${projects.length} project, ${articles.length} article.`,
+  `Built ${routes.length} pages from ${posts.length} posts.`,
 );

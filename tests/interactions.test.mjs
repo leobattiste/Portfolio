@@ -4,7 +4,7 @@ import { JSDOM } from "jsdom";
 import { readFile } from "node:fs/promises";
 
 // Exercise the actual React components in a DOM, without replacing the browser QA requirement.
-test("Home, menu, theme and the Aspect ratio experiment work together", async () => {
+test("Feed filters, likes, theme, the Aspect ratio experiment and DM work together", async () => {
   const dom = new JSDOM(
     await readFile(new URL("../dist/index.html", import.meta.url), "utf8"),
     { url: "https://portfolio.test/", pretendToBeVisual: true },
@@ -96,21 +96,35 @@ test("Home, menu, theme and the Aspect ratio experiment work together", async ()
     });
   try {
     await render("/");
-    assert.ok(document.querySelector(".home-hero"), "the intro fills the first screen");
-    assert.ok(!document.querySelector('a[href="/toolbox/"]'), "no Toolbox");
     assert.deepEqual(hydrationErrors, [], "static HTML hydrates without mismatches");
+    const posts = () => [...document.querySelectorAll(".feed > article.post")];
+    const chip = (name) =>
+      [...document.querySelectorAll(".tagbar button")].find((b) => b.textContent.trim() === name);
+    assert.ok(posts().length >= 3, "the feed shows every kind of post");
+    assert.ok(posts()[0].querySelector(".post-pin"), "the pinned post comes first");
 
-    // The mobile menu overlays the page, locks scrolling, and closes with Escape.
-    const menu = document.querySelector(".menu-button");
-    await click(menu);
-    assert.equal(menu.getAttribute("aria-expanded"), "true");
-    assert.ok(document.querySelector(".site-nav").hasAttribute("data-open"));
-    assert.equal(document.body.style.overflow, "hidden");
-    assert.ok(document.getElementById("main").hasAttribute("inert"));
-    await key(document, { key: "Escape" });
-    assert.equal(menu.getAttribute("aria-expanded"), "false");
-    assert.equal(document.body.style.overflow, "");
-    assert.ok(!document.getElementById("main").hasAttribute("inert"));
+    // Hashtag chips filter in place and keep the filter in the address.
+    await click(chip("#journal"));
+    assert.equal(chip("#journal").getAttribute("aria-pressed"), "true");
+    assert.ok(posts().length > 0 && posts().every((p) => p.classList.contains("post-journal")));
+    assert.equal(new URL(location.href).searchParams.getAll("tag").join(), "journal");
+    await click(chip("#film"));
+    assert.ok(posts().some((p) => p.classList.contains("post-work")), "chips combine: journal or film");
+    await click(chip("All"));
+    assert.equal(location.search, "");
+    // A hashtag on a card narrows the feed to that tag alone.
+    await click(document.querySelector('.feed .tags a[href="/?tag=playground"]'));
+    assert.equal(posts().length, 1);
+    await click(chip("All"));
+
+    // Likes: the heart fills and the post is remembered in this browser only.
+    const heart = posts()[0].querySelector(".like");
+    await click(heart);
+    assert.equal(heart.getAttribute("aria-pressed"), "true");
+    assert.ok(JSON.parse(localStorage.getItem("leo-likes")).includes("pheelm"));
+    assert.match(heart.getAttribute("aria-label"), /1 like$/);
+    await click(heart);
+    assert.equal(heart.getAttribute("aria-pressed"), "false");
 
     await click(document.querySelector(".theme-toggle"));
     assert.equal(document.documentElement.dataset.theme, "dark");
@@ -125,6 +139,31 @@ test("Home, menu, theme and the Aspect ratio experiment work together", async ()
     await key(frame(), { key: "End" });
     assert.equal(document.querySelector("[data-ratio]").textContent, "2.76 : 1");
     assert.equal(document.querySelector(".ratio-readout span").textContent, "Ultra Panavision");
+
+    // DM: name, then email, then the message, one bubble at a time.
+    await render("/dm/");
+    const field = () => document.getElementById("composer-input");
+    const send = async (value) => {
+      await React.act(async () => {
+        Object.getOwnPropertyDescriptor(win.HTMLTextAreaElement.prototype, "value").set.call(field(), value);
+        field().dispatchEvent(new win.Event("input", { bubbles: true }));
+        await new Promise((r) => setTimeout(r, 20));
+      });
+      await click(document.querySelector(".send"));
+    };
+    const bubbles = () => [...document.querySelectorAll(".bubble")].map((b) => b.textContent);
+    await send("Ada");
+    assert.ok(bubbles().includes("Ada"));
+    assert.match(bubbles().at(-1), /Nice to meet you, Ada/);
+    await send("not-an-email");
+    assert.match(document.querySelector(".dm-problem").textContent, /doesn’t look right/);
+    await send("ada@example.com");
+    assert.ok(document.querySelector(".suggestions"), "suggestions appear for the message");
+    await send("Hello there");
+    await React.act(async () => new Promise((r) => setTimeout(r, 30)));
+    // The test is offline, so the message can't be delivered; the page says so.
+    assert.ok(document.querySelector(".bubble-status").textContent.includes("Not delivered"));
+    assert.ok([...document.querySelectorAll("button")].some((b) => b.textContent === "Try again"));
   } finally {
     await React.act(async () => root.unmount());
     win.close();

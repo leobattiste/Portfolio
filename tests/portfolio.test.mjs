@@ -4,7 +4,7 @@ import { readFile,readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { defaultPlayground,mergePlayground } from '../src/playground-content.mjs';
 import { markdown,parseArticle,safeWebUrl,validateContent } from '../scripts/lib.mjs';
-import { toProject,fromProject,sectionsToHtml,slugify,minutes } from '../src/content-model.mjs';
+import { toPost,fromPost,sectionsToHtml,slugify,minutes,toTag,tagList,sortPosts,matches,postPath } from '../src/content-model.mjs';
 test('Markdown escapes markup and prevents script URLs',()=>{
  const rendered=markdown('<script>alert(1)</script>\n\n[bad](javascript:alert)\n\n[good](/about/)',p=>'/Portfolio-'+p);
  assert.ok(!rendered.includes('<script>'));assert.ok(!rendered.includes('href="javascript:'));
@@ -40,44 +40,65 @@ test('every internal route and asset resolves in the built site',async()=>{
  }
 });
 test('draft stories and sample concepts are not published',async()=>{
- await assert.rejects(()=>readFile(new URL('journal/designing-pheelm/index.html',out)));
+ await assert.rejects(()=>readFile(new URL('p/designing-pheelm/index.html',out)));
  const home=await readFile(new URL('index.html',out),'utf8');
  assert.ok(home.includes('Leo Battiste'));assert.ok(home.includes('based in Florida'));
- assert.ok((await readFile(new URL('work/index.html',out),'utf8')).includes('Pheelm'));assert.ok(!home.includes('CONCEPT PROJECT'));
- const project=await readFile(new URL('work/pheelm/index.html',out),'utf8');
+ assert.ok(home.includes('Pheelm'));assert.ok(!home.includes('CONCEPT PROJECT'));assert.ok(!home.includes('Designing Pheelm'));
+ const project=await readFile(new URL('p/pheelm/index.html',out),'utf8');
  assert.ok(project.includes('https://www.pheelm.com/'));assert.ok(project.includes('naming, logo, brand identity'));
 });
 test('sitemap includes real pages and excludes drafts',async()=>{
  const sitemap=await readFile(new URL('sitemap.xml',out),'utf8');
- assert.ok(sitemap.includes('/work/pheelm/'));assert.ok(!sitemap.includes('designing-pheelm'));
- assert.ok(sitemap.includes('art-of-simplicity'));assert.ok(!sitemap.includes('toolbox'));assert.ok(sitemap.includes('/contact/'));assert.ok(sitemap.includes('/terms/'));
+ assert.ok(sitemap.includes('/p/pheelm/'));assert.ok(!sitemap.includes('designing-pheelm'));
+ assert.ok(sitemap.includes('/p/art-of-simplicity/'));assert.ok(!sitemap.includes('toolbox'));
+ for(const page of ['/dm/','/profile/','/search/','/terms/','/playground/aspect-ratio/'])assert.ok(sitemap.includes(page),page);
+ assert.ok(!sitemap.includes('/p/aspect-ratio/'),'a post that opens another page has no page of its own');
  await assert.rejects(()=>readFile(new URL('feed.xml',out)));
 });
-test('legal pages and article dates are visible',async()=>{
+test('legal pages and post dates are visible',async()=>{
  const privacy=await readFile(new URL('privacy/index.html',out),'utf8');
  const terms=await readFile(new URL('terms/index.html',out),'utf8');
- assert.ok(privacy.includes('Contact messages') || privacy.includes('Appearance'));
- assert.ok(terms.includes('External services'));
- const journal=await readFile(new URL('journal/index.html',out),'utf8');
- assert.ok(journal.includes('class="article-list-date"'));
- const article=await readFile(new URL('journal/art-of-simplicity/index.html',out),'utf8');
- assert.ok(article.includes('class="article-date"'));
+ assert.ok(privacy.includes('like count'));assert.ok(terms.includes('External services'));
+ const home=await readFile(new URL('index.html',out),'utf8');
+ assert.ok(home.includes('dateTime="2025-09-01"')||home.includes('datetime="2025-09-01"'),'feed cards show their date');
+ const article=await readFile(new URL('p/art-of-simplicity/index.html',out),'utf8');
+ assert.ok(/datetime="2025-09-01"/i.test(article));assert.ok(article.includes('min read'));
 });
-test('work and journal detail pages have accessible breadcrumbs',async()=>{
- const project=await readFile(new URL('work/pheelm/index.html',out),'utf8');
- const article=await readFile(new URL('journal/art-of-simplicity/index.html',out),'utf8');
- for (const [html,section] of [[project,'work'],[article,'journal']]) {
-  assert.ok(html.includes('aria-label="Breadcrumb"'), section+' has labeled breadcrumbs');
-  assert.ok(html.includes('href="/"'), section+' links home');
-  assert.ok(html.includes('href="/'+section+'/"'), section+' links to its index');
-  assert.ok(html.includes('aria-current="page"'), section+' identifies the current page');
+test('the shell: a tab bar, a back button on posts, hashtags that open the feed',async()=>{
+ const home=await readFile(new URL('index.html',out),'utf8');
+ const post=await readFile(new URL('p/pheelm/index.html',out),'utf8');
+ for(const html of [home,post]){
+  assert.ok(html.includes('aria-label="Main"'),'tab bar');
+  for(const href of ['href="/"','href="/dm/"','href="/profile/"','href="/search/"'])assert.ok(html.includes(href),href);
+  assert.ok(/<a class="tab" href="\/" aria-current="page">/.test(html),'Feed is the current tab');
  }
+ assert.ok(post.includes('aria-label="Back"'));assert.ok(!home.includes('aria-label="Back"'));
+ assert.ok(post.includes('href="/?tag=film"'),'hashtags link to the filtered feed');
+ assert.ok(home.includes('id="glass-lens"'),'the refraction filter is in the page');
+});
+test('old addresses redirect to the new ones',async()=>{
+ const config=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));
+ const to=Object.fromEntries(config.redirects.map(r=>[r.source,r.destination]));
+ assert.equal(to['/work/:slug/'],'/p/:slug/');assert.equal(to['/journal/:slug'],'/p/:slug/');
+ assert.equal(to['/about/'],'/profile/');assert.equal(to['/contact'],'/dm/');
+ assert.equal(to['/work/'],'/?tag=work');assert.equal(to['/playground/'],'/?tag=playground');
+ assert.ok(!to['/playground/aspect-ratio/'],'the experiment keeps its address');
 });
 test('content keeps its shape between the database and the site',()=>{
- const row={slug:'x',title:'X',subtitle:'s',description:'d',published:true,cover:'c.png',cover_alt:'alt',disciplines:['A'],role:'r',platform:'p',status:'Live',live_url:'https://x.test/',source_url:'',content:'<p>Hi</p>',sort:3};
- assert.deepEqual(fromProject(toProject(row)),row);
+ const row={slug:'x',kind:'work',title:'X',caption:'c',body:'<p>Hi</p>',media:[{src:'a.png',alt:'A',width:1200,height:630}],tags:['film'],details:{role:'r'},pinned:true,sort:2,published:true,published_at:'2026-03-04T12:00:00Z'};
+ assert.deepEqual(fromPost(toPost(row)),row);
+ assert.equal(toPost({...row,kind:'nope'}).kind,'life');
  assert.equal(sectionsToHtml({sections:[{title:'<b>T</b>',body:'B & C'}],closing:''}),'<h2>&lt;b&gt;T&lt;/b&gt;</h2><p>B &amp; C</p>');
  assert.equal(slugify('Écriture & Type!'),'ecriture-type');assert.equal(minutes('<p>'+'word '.repeat(450)+'</p>'),3);
+ assert.equal(toTag('Product Design'),'productdesign');assert.deepEqual(tagList(['#Film','film','UI/UX']),['film','uiux']);
+});
+test('the feed puts pinned posts first and filters by kind or hashtag',()=>{
+ const p=(slug,date,extra={})=>({slug,date,kind:'life',tags:[],pinned:false,sort:0,details:{},...extra});
+ const order=sortPosts([p('old','2025-01-01'),p('new','2026-01-01'),p('pin-b','2024-01-01',{pinned:true,sort:2}),p('pin-a','2023-01-01',{pinned:true,sort:1})]).map(x=>x.slug);
+ assert.deepEqual(order,['pin-a','pin-b','new','old']);
+ const work=p('w','2026-01-01',{kind:'work',tags:['ios']});
+ assert.ok(matches(work,[]));assert.ok(matches(work,['work']));assert.ok(matches(work,['film','ios']));assert.ok(!matches(work,['journal']));
+ assert.equal(postPath(work),'/p/w/');assert.equal(postPath(p('a','2026-01-01',{details:{link:'/playground/aspect-ratio/'}})),'/playground/aspect-ratio/');
 });
 test('the admin is built but kept out of search and the sitemap',async()=>{
  const admin=await readFile(new URL('admin/index.html',out),'utf8');assert.ok(admin.includes('noindex'));

@@ -100,3 +100,22 @@ export function mergePlayground(base, saved) {
     },
   };
 }
+
+/* The experiment as it appears in the feed when the site is built from files.
+   Once content lives in the database, this post is edited like any other. */
+export const aspectPost = (playground) => ({
+  slug: "aspect-ratio",
+  kind: "life",
+  title: playground.aspect.cardTitle,
+  caption: playground.aspect.cardBlurb,
+  html: "",
+  media: [],
+  tags: ["film", "playground"],
+  details: { link: "/playground/aspect-ratio/", art: "aspect-ratio" },
+  pinned: false,
+  sort: 0,
+  published: true,
+  date: "2026-11-10",
+  likes: 0,
+  minutes: 1,
+});

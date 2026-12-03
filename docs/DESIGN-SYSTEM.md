@@ -1,6 +1,6 @@
 # Design system
 
-The whole design lives in `src/styles.css`. There is no CSS framework and no component library. Every page is rendered to static HTML at build time and hydrated with React for the interactions.
+The design lives in `src/styles.css` (tokens, type, prose, forms) and `src/components/social.css` (the glass shell and the feed). There is no CSS framework and no component library; icons are Hugeicons, always decorative, with the name on the control around them. Every page is rendered to static HTML at build time and hydrated with React for the interactions.
 
 ## Tokens
 
@@ -13,30 +13,51 @@ The whole design lives in `src/styles.css`. There is no CSS framework and no com
 | `--wash` | `#f0f1f4` | `#1d1e23` | Hover fills, inputs |
 | `--marigold` | `#ffc233` | `#ffc233` | The highlighter: keyboard position, saved state, selection |
 
-Marigold is the only accent. It marks where the reader is or what they kept, and is never decoration.
+Marigold is the only accent: the ring around the profile picture, the underline on the feed's links, the send button in DM, and selected text. A liked heart is red, because that's what a like means everywhere.
+
+Posts sit on `--card` (`#ffffff` / `#1a1b1f`) with a `--card-line` hairline.
 
 ## Type
 
 One family, Schibsted Grotesk Variable, served with the site.
 
-- Statement: `clamp(1.5rem, 1.05rem + 1.9vw, 2.125rem)`, weight 500, tracking -0.022em. Each page opens with one; the first paragraph is the `h1` in ink, the second continues in graphite.
+- Large titles (Explore, post pages, profile name): weight 650–700, tracking -0.035em, like iOS.
+- The feed opens with a statement: weight 600, tracking -0.03em, the `h1`.
 - Body: 1rem / 1.55. Long-form prose: 1.0625rem / 1.6, 38rem measure.
 - Labels and metadata: 0.9375rem in graphite, sentence case. No capitals, no letter-spacing.
 
 ## Layout
 
-Every block is a `.row`: an 11rem rail on the left for the label, and a content column beside it. The header, each section and the footer all sit on the same two columns. Below 48rem the rail stacks above the content. Use `<Section label="…">` and `<Intro>` from `src/components/Layout.tsx` rather than new wrappers.
+One centred column, 40rem wide, like a phone held in the middle of the screen. A top bar holds the name (or a back button on post pages) and the theme toggle; it softens what scrolls under it. A floating tab bar at the bottom holds Feed, DM and Profile, with Explore as a separate circle beside it.
+
+The experiment and the legal pages keep the older wide layout: an 11rem label rail beside the content (`<Section label="…">` and `<Intro>` in `Layout.tsx`).
+
+## Liquid glass
+
+`.glass` is frosted: a translucent fill, `backdrop-filter: blur() saturate()`, a hairline, and a rim of light brighter at the top left (`::after`). `.glass-lens` adds refraction in Chromium browsers: an SVG displacement filter (`#glass-lens`, sized to each element) bends what's behind the tab bar at its edges. Safari and Firefox get the frosted version. With "reduce transparency" on, glass becomes a solid card; with "increase contrast", it gets an ink outline.
+
+Don't give the tab bar, or anything that contains it, a `view-transition-name`, `filter` or `opacity`: each one cuts the glass off from what's behind it.
+
+Glass is for controls that float over content: the bars, hashtag chips, the search field, the composer, small badges. Content itself sits on cards, not glass.
+
+## Posts
+
+- **Work:** title first, then the cover, caption, hashtags and "Read case study".
+- **Journal:** title first, read time in the byline, no picture needed.
+- **Life:** picture first, the title in bold at the start of the caption.
+- Pictures are framed between 4:5 and 1.91:1, set by the first one. Swipe or use the arrows; double-tap to like.
+- Hashtag chips combine with "or": `#journal` and `#film` shows both. The choice is kept in the address (`/?tag=journal&tag=film`).
 
 ## Interaction
 
-- **Page transitions.** `@view-transition { navigation: auto }` cross-fades between pages. A project cover carries the same `view-transition-name` on the home page, Work and its case study, so it moves into place.
+- **Page transitions.** `@view-transition { navigation: auto }` cross-fades between pages. A post's pictures carry the same `view-transition-name` on the feed and on the post page, and the active tab's highlight slides to the new tab.
 - **Theme.** The toggle opens the new theme as a circle from the button. The choice is stored under `leo-appearance`; first visits follow the system setting.
-- **Peeks.** Links inside the home statement show a small preview on hover or keyboard focus.
-- **Cover chip.** A label follows the pointer over a project cover.
-- **Home.** The intro fills the first screen.
+- **Likes.** The heart pops and fills; the count comes back from the server. Liked posts are remembered under `leo-likes`.
+- **Share.** Opens the phone's share sheet, or copies the link and says so in a toast.
+- **DM.** A conversation: name, email, then the message, with suggestions for the first line.
 
 All motion answers an action. `prefers-reduced-motion` turns transitions off.
 
 ## Checks
 
-`pnpm run check` builds the site and runs content, route and DOM interaction tests. The DOM suite hydrates the prerendered home page and exercises the menu, the theme and the Aspect ratio experiment. It does not replace looking at the pages in a browser.
+`pnpm run check` builds the site and runs content, route and DOM interaction tests. The DOM suite hydrates the prerendered feed and exercises hashtag filters, likes, the theme, the Aspect ratio experiment and the DM conversation. It does not replace looking at the pages in a browser.

@@ -490,3 +490,248 @@ a.button {
     gap: 2rem;
   }
 }
+
+/* Posts list */
+.post-rows {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.25rem;
+}
+.post-rows > li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.post-rows-empty {
+  margin-top: 1.5rem;
+}
+.post-row {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-inline: -0.6rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 12px;
+}
+.post-row:hover {
+  background: var(--wash);
+}
+.post-row-thumb {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--wash);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  color: var(--graphite);
+}
+.post-row-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.post-row-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.post-row-text strong {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.post-row-text small {
+  font-size: 0.8125rem;
+  color: var(--graphite);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.post-row-end {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.post-row-end .tag {
+  padding: 0.1rem 0.5rem;
+  border-radius: 99px;
+  background: var(--wash);
+  color: var(--graphite);
+}
+.post-row-end .status-published {
+  background: color-mix(in srgb, #34c759 18%, transparent);
+  color: color-mix(in srgb, #1d7a35 100%, var(--ink));
+}
+.post-row-end .status-scheduled {
+  background: color-mix(in srgb, var(--marigold) 35%, transparent);
+  color: var(--ink);
+}
+[data-theme="dark"] .post-row-end .status-published {
+  color: #6fdc8c;
+}
+.post-row-likes {
+  min-width: 2.5rem;
+  text-align: right;
+  color: var(--graphite);
+  font-variant-numeric: tabular-nums;
+}
+.post-row-order {
+  display: flex;
+  gap: 0.15rem;
+}
+.post-row-order button {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 6px;
+  color: var(--graphite);
+}
+.post-row-order button:hover:not(:disabled) {
+  background: var(--wash);
+  color: var(--ink);
+}
+.post-row-order button:disabled {
+  opacity: 0.3;
+}
+
+/* Composer */
+.kind-picker {
+  margin-bottom: 0.5rem;
+}
+.kind-hint {
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+.media-picker {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 1px dashed color-mix(in srgb, var(--graphite) 45%, transparent);
+  border-radius: 16px;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.media-over {
+  background: var(--wash);
+  border-color: var(--ink);
+}
+.media-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.media-list li {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+.media-thumb {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--wash);
+}
+.media-thumb img,
+.media-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.media-index {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  min-width: 1.5rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 0.75rem;
+  text-align: center;
+}
+.media-list input {
+  font-size: 0.8125rem;
+  padding-block: 0.2rem !important;
+  border-bottom: 1px solid var(--mist) !important;
+}
+.media-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.media-tools .chip {
+  padding: 0.1rem 0.55rem;
+  font-size: 0.75rem;
+}
+.media-tools .chip:disabled {
+  opacity: 0.4;
+}
+.media-drop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+.tag-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.tag-input .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.tag-input .chip button {
+  color: var(--graphite);
+  font-size: 1rem;
+  line-height: 1;
+}
+.tag-input input {
+  flex: 1;
+  min-width: 10rem;
+}
+.admin-hint {
+  font-size: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+.composer-preview {
+  max-width: 30rem;
+}
+/* Choice pills: periods in Insights, filters on Posts, the kind of a post */
+.cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.cats button {
+  padding: 0.35rem 0.85rem;
+  border-radius: 99px;
+  border: 1px solid var(--mist);
+  font-size: 0.875rem;
+  color: var(--graphite);
+}
+.cats button:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--ink) 30%, var(--mist));
+}
+.cats button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}

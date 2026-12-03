@@ -1,0 +1,96 @@
+import type { Post } from "@/types";
+import { useContent, host, postTitle } from "@/lib/site";
+import { useLike } from "@/lib/social";
+import { PostHead, Media, Actions, Tags, Tile } from "./Feed";
+import { Icon, Link01Icon, Github01Icon } from "./Icon";
+
+const external = { target: "_blank", rel: "noopener noreferrer" };
+
+/* Posts that share the most hashtags come first, then the newest. */
+function related(post: Post, posts: Post[]) {
+  return posts
+    .filter((p) => p.slug !== post.slug)
+    .map((p) => ({ p, shared: p.tags.filter((t) => post.tags.includes(t)).length }))
+    .sort((a, b) => b.shared - a.shared || b.p.date.localeCompare(a.p.date))
+    .slice(0, 6)
+    .map(({ p }) => p);
+}
+
+export function PostPage({ post }: { post: Post }) {
+  const { posts } = useContent();
+  const { like } = useLike(post);
+  const d = post.details;
+  const facts = [
+    ["Role", d.role],
+    ["Platform", d.platform],
+    ["Status", d.status],
+  ].filter(([, value]) => value);
+  const life = post.kind === "life";
+  const more = related(post, posts);
+  return (
+    <>
+      <article className={`post-page post-${post.kind}`}>
+        <PostHead post={post} />
+        {life ? null : (
+          <div className="post-page-heading">
+            <h1>{post.title}</h1>
+            {d.subtitle ? <p className="post-page-sub">{d.subtitle}</p> : null}
+            {post.caption ? <p className="post-lead">{post.caption}</p> : null}
+          </div>
+        )}
+        <Media post={post} onDoubleTap={like} eager />
+        <Actions post={post} />
+        {life ? (
+          <div className="post-page-heading">
+            <h1>{postTitle(post)}</h1>
+            {post.caption && post.title ? <p className="post-lead">{post.caption}</p> : null}
+          </div>
+        ) : null}
+        <Tags post={post} />
+        {facts.length || d.liveUrl || d.sourceUrl ? (
+          <section className="facts-card" aria-label="Project information">
+            {facts.length ? (
+              <dl>
+                {facts.map(([name, value]) => (
+                  <div key={name}>
+                    <dt>{name}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            {d.liveUrl || d.sourceUrl ? (
+              <div className="facts-links">
+                {d.liveUrl ? (
+                  <a className="pill" href={d.liveUrl} {...external}>
+                    <Icon icon={Link01Icon} size={18} />
+                    {host(d.liveUrl)}
+                  </a>
+                ) : null}
+                {d.sourceUrl ? (
+                  <a className="pill" href={d.sourceUrl} {...external}>
+                    <Icon icon={Github01Icon} size={18} />
+                    Source code
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
+          </section>
+        ) : null}
+        {post.html ? (
+          <div className="prose post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
+        ) : null}
+      </article>
+      {more.length ? (
+        <section className="related" aria-labelledby="more-heading">
+          <h2 id="more-heading">More posts</h2>
+          <div className="grid">
+            {more.map((p) => (
+              <Tile key={p.slug} post={p} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </>
+  );
+}
