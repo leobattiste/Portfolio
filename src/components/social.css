@@ -297,17 +297,58 @@
 }
 
 /* The toolbar's menus: an icon button that opens a small glass list. */
+/* Three equal buttons, each an icon and what it's set to. */
 .menu {
   position: relative;
+  flex: 1 1 0;
+  min-width: 0;
 }
 .menu-button {
-  width: 2.25rem;
-  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: transform 0.25s var(--ease);
 }
-.menu-button[aria-expanded="true"],
+.menu-button:active {
+  transform: scale(0.97);
+}
+.menu-button > svg {
+  flex: none;
+}
+.menu-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.menu-caret {
+  opacity: 0.55;
+  transition: transform 0.2s var(--ease);
+}
+.menu-button[aria-expanded="true"] .menu-caret {
+  transform: rotate(180deg);
+}
 .menu-button[data-active] {
   background: var(--ink);
   color: var(--paper);
+}
+@media (max-width: 24.5rem) {
+  .menu-button {
+    gap: 0.3rem;
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
+  }
+  .menu-caret {
+    display: none;
+  }
 }
 .menu-pop {
   position: absolute;
@@ -328,6 +369,17 @@
   box-shadow: 0 12px 40px rgb(0 0 0 / 0.16);
   transform-origin: top left;
   animation: menu-in 0.18s var(--ease);
+}
+/* The middle list opens centred, the last one right-aligned, so both stay on screen. */
+.menu:nth-child(2) .menu-pop {
+  left: 50%;
+  translate: -50% 0;
+  transform-origin: top center;
+}
+.menu:last-child .menu-pop {
+  left: auto;
+  right: 0;
+  transform-origin: top right;
 }
 @keyframes menu-in {
   from {

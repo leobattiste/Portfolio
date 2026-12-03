@@ -101,22 +101,20 @@ test("Feed filters, likes and the contact page work together", async () => {
     const menu = (label) => document.querySelector(`.menu-button[aria-label^="${label}:"]`);
     const option = (name) =>
       [...document.querySelectorAll(".menu-pop [role=option]")].find((b) => b.querySelector("span").textContent.trim() === name);
-    const clear = (name) =>
-      [...document.querySelectorAll(".tagbar .tag-chip")].find((b) => b.textContent.trim() === name);
     assert.ok(posts().length >= 3, "the feed shows every kind of post");
     assert.ok(posts()[0].querySelector(".post-pin"), "the pinned post comes first");
     assert.match(posts()[0].textContent, /Welcome to my small corner of the internet/);
     assert.deepEqual(
       [...document.querySelectorAll(".menu-button")].map((b) => b.getAttribute("aria-label")),
-      ["Show: Everything", "Hashtag: All hashtags", "Sort by: Newest"],
-      "three icon menus: type, hashtag, sort",
+      ["Show: All", "Hashtag: All", "Sort by: Newest"],
+      "three menus, each an icon and its value",
     );
 
-    // Type: pick a kind from the menu; it shows as a chip that clears it.
+    // Type: pick a kind from the menu; the button then says it.
     await click(menu("Show"));
     assert.deepEqual(
       [...document.querySelectorAll(".menu-pop [role=option]")].map((b) => b.textContent.trim()),
-      ["Everything", "Projects", "Writings", "Images", "Videos"],
+      ["All", "Projects", "Writings", "Images", "Videos"],
     );
     await click(option("Writings"));
     assert.ok(!document.querySelector(".menu-pop"), "the menu closes after a choice");
@@ -125,13 +123,15 @@ test("Feed filters, likes and the contact page work together", async () => {
     await click(menu("Show"));
     await click(option("Projects"));
     assert.ok(posts().every((p) => p.classList.contains("post-work")));
-    await click(clear("Projects"));
+    assert.equal(menu("Show").textContent.trim(), "Projects");
+    await click(menu("Show"));
+    await click(option("All"));
     assert.equal(location.search, "");
 
     // Hashtags: alphabetical, searchable, and combined with the type.
     await click(menu("Hashtag"));
     const names = [...document.querySelectorAll(".menu-pop [role=option]")].map((b) => b.querySelector("span").textContent.trim());
-    assert.equal(names[0], "All hashtags");
+    assert.equal(names[0], "All");
     const tagNames = names.slice(1);
     assert.deepEqual(tagNames, [...tagNames].sort(), "hashtags are alphabetical");
     await type(document.querySelector(".menu-search input"), "fil");
@@ -142,11 +142,16 @@ test("Feed filters, likes and the contact page work together", async () => {
     await click(option("#film"));
     assert.equal(posts().length, 1);
     assert.equal(new URL(location.href).searchParams.get("tag"), "film");
-    await click(clear("#film"));
+    assert.equal(menu("Hashtag").textContent.trim(), "#film");
+    const allTagsAgain = async () => {
+      await click(menu("Hashtag"));
+      await click(option("All"));
+    };
+    await allTagsAgain();
     // A hashtag on a post does the same.
     await click(document.querySelector('.feed .tags a[href="/?tag=film"]'));
     assert.equal(posts().length, 1);
-    await click(clear("#film"));
+    await allTagsAgain();
     assert.equal(location.search, "");
 
     // Sort: oldest first keeps the pinned post on top; featured puts Pheelm next.
@@ -158,7 +163,8 @@ test("Feed filters, likes and the contact page work together", async () => {
     await click(menu("Sort by"));
     await click(option("Featured"));
     assert.equal(titles()[1], "Pheelm");
-    await click(clear("Featured"));
+    await click(menu("Sort by"));
+    await click(option("Newest"));
     assert.equal(location.search, "");
 
     // Likes: the heart fills and the post is remembered in this browser only.

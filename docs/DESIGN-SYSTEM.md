@@ -47,7 +47,7 @@ Glass is for controls that float over content: the bars, the feed filter, the co
 - **Images, Videos** (and older posts): the title (optional) above, the pictures, then the description.
 - Tapping a picture or video stays in the feed (double-tap a photo to like it; videos have their own controls, with sound). Tapping anywhere else on the card opens the post.
 - Pictures are framed between 4:5 and 1.91:1, set by the first one. Swipe or use the arrows.
-- The feed has three icon menus above the posts: Show (Everything, Projects, Writings, Images, Videos), Hashtag (every hashtag, alphabetical, with a search box) and Sort by (Newest, Oldest, Featured). Each choice also appears as a chip that clears it, and tapping a hashtag on a post does the same. Pinned posts stay on top in every order. The choices are kept in the address (`/?type=journal&tag=film&sort=oldest`).
+- The feed has three equal-width menus above the posts, each an icon and its current value: filter (All, Projects, Writings, Images, Videos), tag (All, then every hashtag alphabetically, with a search box) and sort (Newest, Oldest, Featured). A menu that is set to something other than All or Newest turns dark. Tapping a hashtag on a post sets the tag menu. Pinned posts stay on top in every order. The choices are kept in the address (`/?type=journal&tag=film&sort=oldest`).
 - The pinned post (the welcome) leads with its title when it has no picture.
 
 ## Interaction

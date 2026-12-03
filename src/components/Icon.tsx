@@ -27,6 +27,8 @@ export {
   Tick02Icon,
   FilterHorizontalIcon,
   HashtagIcon,
+  Tag01Icon,
+  ArrowDown01Icon,
   Sorting05Icon,
   Image01Icon,
   WorkflowSquare01Icon,

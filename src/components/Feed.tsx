@@ -34,9 +34,9 @@ import {
   BookOpen01Icon,
   Camera01Icon,
   Video01Icon,
-  Cancel01Icon,
+  ArrowDown01Icon,
   FilterHorizontalIcon,
-  HashtagIcon,
+  Tag01Icon,
   Sorting05Icon,
   Search01Icon,
   Tick02Icon,
@@ -329,7 +329,7 @@ export function PostCard({
 /* The feed's toolbar: three icon menus. What to show, which hashtag, and in what order.
    Choices live in the address (?type=work&tag=film&sort=oldest), so a filtered feed can be shared. */
 const types = [
-  { id: "", label: "Everything" },
+  { id: "", label: "All" },
   { id: "work", label: "Projects" },
   { id: "journal", label: "Writings" },
   { id: "photo", label: "Images" },
@@ -410,7 +410,7 @@ function Menu({
       <button
         ref={trigger}
         type="button"
-        className="menu-button glass glass-button"
+        className="menu-button glass"
         aria-label={`${label}: ${value}`}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -418,7 +418,9 @@ function Menu({
         data-active={active ? "" : undefined}
         onClick={() => onOpen(!open)}
       >
-        <Icon icon={icon} size={20} />
+        <Icon icon={icon} size={18} />
+        <span className="menu-value">{value}</span>
+        <Icon icon={ArrowDown01Icon} size={14} stroke={2} className="menu-caret" />
       </button>
       {open ? (
         <div className="menu-pop glass" id={`menu-${id}`}>
@@ -492,7 +494,7 @@ function Toolbar({
     setOpen("");
     setQuery("");
   };
-  const typeName = types.find((x) => x.id === view.kind)?.label || "Everything";
+  const typeName = types.find((x) => x.id === view.kind)?.label || "All";
   return (
     <div className="tagbar" role="group" aria-label="Show">
       <div className="tagbar-track">
@@ -509,9 +511,9 @@ function Toolbar({
         </Menu>
         <Menu
           id="tag"
-          icon={HashtagIcon}
+          icon={Tag01Icon}
           label="Hashtag"
-          value={view.tag ? `#${view.tag}` : "All hashtags"}
+          value={view.tag ? `#${view.tag}` : "All"}
           active={!!view.tag}
           open={open === "tag"}
           onOpen={toggle("tag")}
@@ -536,7 +538,7 @@ function Toolbar({
           {found.length ? (
             <Choices
               label="Hashtags"
-              items={query ? found : [{ id: "", label: "All hashtags" }, ...found]}
+              items={query ? found : [{ id: "", label: "All" }, ...found]}
               value={view.tag}
               onPick={(tag) => set({ tag })}
             />
@@ -560,40 +562,6 @@ function Toolbar({
             onPick={(order) => set({ order })}
           />
         </Menu>
-        {/* What's applied, each with a way to clear it. */}
-        {view.kind ? (
-          <button
-            type="button"
-            className="tag-chip glass"
-            aria-label={`${typeName}, show everything instead`}
-            onClick={() => onChange({ ...view, kind: "" })}
-          >
-            {typeName}
-            <Icon icon={Cancel01Icon} size={14} stroke={2} />
-          </button>
-        ) : null}
-        {view.tag ? (
-          <button
-            type="button"
-            className="tag-chip glass"
-            aria-label={`#${view.tag}, show every hashtag instead`}
-            onClick={() => onChange({ ...view, tag: "" })}
-          >
-            #{view.tag}
-            <Icon icon={Cancel01Icon} size={14} stroke={2} />
-          </button>
-        ) : null}
-        {view.order !== "newest" ? (
-          <button
-            type="button"
-            className="tag-chip glass"
-            aria-label={`${orders[view.order]} first, show newest first instead`}
-            onClick={() => onChange({ ...view, order: "newest" })}
-          >
-            {orders[view.order]}
-            <Icon icon={Cancel01Icon} size={14} stroke={2} />
-          </button>
-        ) : null}
       </div>
     </div>
   );
