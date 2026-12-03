@@ -1021,6 +1021,14 @@ function PostEditor({ id }: { id: string }) {
             onChange={(m) => set({ media: m })}
             accept={kind === "video" ? "video" : kind === "photo" ? "image" : "both"}
           />
+          <textarea
+            className="statement title-input"
+            rows={1}
+            value={row.title}
+            placeholder="Title (optional)"
+            aria-label="Title"
+            onChange={(e) => set({ title: e.target.value })}
+          />
         </section>
       ) : (
         <>

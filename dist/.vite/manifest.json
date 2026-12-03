@@ -1,6 +1,6 @@
 {
   "index.html": {
-    "file": "assets/index-Dt5SR4l_.js",
+    "file": "assets/index-CpfORKBi.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -24,7 +24,7 @@
     "src": "node_modules/.pnpm/@fontsource-variable+schibsted-grotesk@5.3.0/node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2"
   },
   "src/admin/Admin.tsx": {
-    "file": "assets/Admin-Cbtuw8WH.js",
+    "file": "assets/Admin-B-xWg0Uz.js",
     "name": "Admin",
     "src": "src/admin/Admin.tsx",
     "isDynamicEntry": true,
