@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { site, href, useContent } from "@/lib/site";
-import { shareLink } from "@/lib/social";
 import { Avatar } from "./Layout";
-import { Icon, Location01Icon, Mail01Icon, Share08Icon } from "./Icon";
+import { Icon, Location01Icon } from "./Icon";
 
 const tabs = [
-  { id: "bio", label: "Biography" },
+  { id: "bio", label: "Bio" },
   { id: "expertise", label: "Expertise" },
 ] as const;
 
@@ -31,24 +30,7 @@ export function Profile() {
           ) : null}
         </div>
       </section>
-      <div className="profile-actions">
-        <a className="pill pill-primary" href={href("/dm/")}>
-          Message
-        </a>
-        <a className="pill" href={`mailto:${site.email}`}>
-          <Icon icon={Mail01Icon} size={18} />
-          Email
-        </a>
-        <button
-          type="button"
-          className="pill pill-icon"
-          aria-label="Share profile"
-          onClick={() => shareLink(`${site.name}, ${site.role.toLowerCase()}`, href("/"))}
-        >
-          <Icon icon={Share08Icon} size={20} />
-        </button>
-      </div>
-      <div className="segments" role="tablist" aria-label="About">
+      <div className="profile-tabs" role="tablist" aria-label="About">
         {tabs
           .filter((t) => t.id === "bio" || expertise.length)
           .map((t) => (
@@ -56,6 +38,7 @@ export function Profile() {
             key={t.id}
             id={`tab-${t.id}`}
             type="button"
+            className="tag-chip glass"
             role="tab"
             aria-selected={tab === t.id}
             aria-controls={`panel-${t.id}`}
