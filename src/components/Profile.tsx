@@ -4,7 +4,7 @@ import { Avatar } from "./Layout";
 import { Icon, Location01Icon } from "./Icon";
 
 const tabs = [
-  { id: "bio", label: "Bio" },
+  { id: "bio", label: "Biography" },
   { id: "expertise", label: "Expertise" },
 ] as const;
 

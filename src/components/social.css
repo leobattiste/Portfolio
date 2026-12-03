@@ -1026,17 +1026,15 @@
 .profile-panel {
   padding-top: 0.25rem;
 }
-.expertise {
-  display: grid;
-  gap: 0.5rem;
-}
 .expertise li {
   display: grid;
   gap: 0.4rem;
-  padding: 1rem 1.125rem 1.1rem;
-  background: var(--card);
-  border: 1px solid var(--card-line);
-  border-radius: 1.125rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--card-line);
+}
+.expertise li:first-child {
+  border-top: 0;
+  padding-top: 0.25rem;
 }
 .expertise h2 {
   font-size: 1.25rem;
@@ -1044,7 +1042,6 @@
   letter-spacing: -0.022em;
 }
 .expertise p {
-  color: var(--graphite);
   line-height: 1.55;
   text-wrap: pretty;
 }
@@ -1057,4 +1054,8 @@
   display: flex;
   gap: 0.5rem;
   margin: 0.5rem 0 1.25rem;
+}
+.profile-tabs .tag-chip {
+  flex: 1;
+  justify-content: center;
 }
