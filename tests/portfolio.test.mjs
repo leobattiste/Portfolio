@@ -54,6 +54,16 @@ test('sitemap includes real pages and excludes drafts',async()=>{
  assert.ok(!sitemap.includes('aspect-ratio'),'the Aspect ratio experiment is gone');
  await assert.rejects(()=>readFile(new URL('feed.xml',out)));
 });
+test('settings page is built, unlisted, and holds the legal links',async()=>{
+ const settings=await readFile(new URL('settings/index.html',out),'utf8');
+ for(const text of ['Theme','Glass effect','Autoplay videos','Start videos with sound','Data saver','Double-tap to like','Legal','/privacy/','/terms/'])assert.ok(settings.includes(text),text);
+ assert.ok(settings.includes('noindex'));assert.ok(settings.includes('aria-label="Back"'));
+ const sitemap=await readFile(new URL('sitemap.xml',out),'utf8');assert.ok(!sitemap.includes('/settings/'));
+ const profile=await readFile(new URL('profile/index.html',out),'utf8');
+ assert.ok(profile.includes('href="/settings/"'));assert.ok(!profile.includes('href="/privacy/"')&&!profile.includes('href="/terms/"'),'legal links moved to Settings');
+ const {clean,defaults}=await import('../src/lib/settings.ts').catch(()=>({}));
+ if(clean){assert.deepEqual(clean(null),defaults);assert.equal(clean({theme:'blue',glass:'yes',textSize:'large'}).theme,'system');assert.equal(clean({textSize:'large'}).textSize,'large');}
+});
 test('legal pages and post dates are visible',async()=>{
  const privacy=await readFile(new URL('privacy/index.html',out),'utf8');
  const terms=await readFile(new URL('terms/index.html',out),'utf8');

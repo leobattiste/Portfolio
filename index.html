@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <meta name="theme-color" content="#fafafb" />
-    <script>try{var m=matchMedia("(prefers-color-scheme: dark)"),f=function(){document.documentElement.dataset.theme=m.matches?"dark":"light"};f();m.addEventListener("change",f)}catch(e){}</script>
+    <script>try{var s=JSON.parse(localStorage.getItem("leo-settings")||"{}"),d=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),t=s.theme==="light"||s.theme==="dark"?s.theme:m.matches?"dark":"light",c=document.querySelector('meta[name="theme-color"]');d.dataset.theme=t;if(s.glass===false)d.dataset.glass="off";if(s.textSize==="large")d.dataset.text="large";if(s.motion==="reduce")d.dataset.motion="reduce";if(c)c.content=t==="dark"?"#131417":"#fafafb"}catch(e){}</script>
     <title>Leo Battiste — Product designer</title>
   </head>
   <body>

@@ -28,7 +28,7 @@ One family, Schibsted Grotesk Variable, served with the site.
 
 ## Layout
 
-One centred column, 40rem wide, like a phone held in the middle of the screen. There is no header and no theme switch: the site follows the device's light or dark setting, live. Leaving a post is done from the tab bar or the browser's back gesture. A floating tab bar at the bottom holds Feed, DM and Profile.
+One centred column, 40rem wide, like a phone held in the middle of the screen. There is no header. The site follows the device's light or dark setting, live, unless the visitor picks Light or Dark on the Settings page. Leaving a post is done from the tab bar or the browser's back gesture. A floating tab bar at the bottom holds Feed, DM and Profile.
 
 The legal pages keep the older wide layout: an 11rem label rail beside the content (`<Section label="…">` and `<Intro>` in `Layout.tsx`).
 
@@ -63,3 +63,20 @@ All motion answers an action. `prefers-reduced-motion` turns transitions off.
 ## Checks
 
 `pnpm run check` builds the site and runs content, route and DOM interaction tests. The DOM suite hydrates the prerendered feed and exercises hashtag filters, likes and the contact conversation. It does not replace looking at the pages in a browser.
+
+## Settings
+
+The gear on the Profile page opens `/settings/`, a page with a top back button (it returns to the page you came from, or to Profile). Choices live in this browser only (`localStorage["leo-settings"]`, code in `src/lib/settings.ts`) and are never sent to the database.
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| Theme | System | `data-theme` on `<html>`: System, Light or Dark |
+| Glass effect | On | Off sets `data-glass="off"`: bars and buttons turn solid |
+| Text size | Default | Large sets `data-text="large"` (root font size 112.5%) |
+| Autoplay videos | Off | Videos play muted while 60% on screen and pause when they leave; one at a time. A video the visitor paused stays paused |
+| Start videos with sound | On | Off starts every video muted. Browsers only allow sound after the first tap |
+| Data saver | Off | Videos use `preload="none"` and never autoplay |
+| Motion | Match device | Reduce sets `data-motion="reduce"` (near-instant transitions, no page-transition animation) |
+| Double-tap to like | On | Off stops the double-tap heart on pictures; the heart button still works |
+
+A small script in the page head (`index.html` and `scripts/build.mjs`) reads the saved choices before first paint so there is no flash. Privacy and Terms are linked from the Legal group at the bottom of Settings and have their own back buttons.

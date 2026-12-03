@@ -5,6 +5,7 @@ import {
   Icon,
   Home01Icon,
   BubbleChatIcon,
+  ArrowLeft01Icon,
 } from "./Icon";
 import "./social.css";
 
@@ -16,7 +17,7 @@ const tabs = [
 const sectionOf = (path: string) =>
   path === "/contact/"
       ? "dm"
-      : ["/profile/", "/privacy/", "/terms/"].includes(path)
+      : ["/profile/", "/settings/", "/privacy/", "/terms/"].includes(path)
         ? "profile"
         : "feed";
 
@@ -33,6 +34,34 @@ export function Avatar({ size = 32 }: { size?: number }) {
         <span>{site.name.slice(0, 1)}</span>
       )}
     </span>
+  );
+}
+
+/* The top back button on pages that sit under another page. It returns to
+   wherever you came from on this site, or to the page named in `fallback`. */
+export function BackButton({ fallback, label = "Back" }: { fallback: string; label?: string }) {
+  return (
+    <a
+      className="back glass glass-button"
+      href={href(fallback)}
+      aria-label={label}
+      onClick={(event) => {
+        try {
+          if (
+            history.length > 1 &&
+            document.referrer &&
+            new URL(document.referrer).origin === location.origin
+          ) {
+            event.preventDefault();
+            history.back();
+          }
+        } catch {
+          /* The link goes to the fallback page. */
+        }
+      }}
+    >
+      <Icon icon={ArrowLeft01Icon} size={20} />
+    </a>
   );
 }
 

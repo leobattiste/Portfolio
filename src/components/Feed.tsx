@@ -21,6 +21,7 @@ import {
   useContent,
 } from "@/lib/site";
 import { useLike, share } from "@/lib/social";
+import { useSettings } from "@/lib/settings";
 import { arrange, allTags, feedOrders, isMediaKind } from "../content-model.mjs";
 import { Avatar } from "./Layout";
 import {
@@ -131,6 +132,75 @@ export function PostHead({ post, onTag }: { post: Post; onTag?: (tag: string) =>
   );
 }
 
+/* Pause every other video, marking it so autoplay knows it wasn't the visitor. */
+function pauseOthers(keep: HTMLVideoElement) {
+  for (const v of document.querySelectorAll("video"))
+    if (v !== keep && !v.paused) {
+      v.dataset.auto = "1";
+      v.pause();
+    }
+}
+
+/* A video with its own controls. One plays at a time. When the visitor has
+   turned on autoplay it plays muted while mostly on screen and pauses when it
+   leaves; a video they paused themselves stays paused. */
+function VideoSlide({ src, alt }: { src: string; alt?: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const { autoplay, sound, dataSaver } = useSettings();
+  const auto = autoplay && !dataSaver;
+  useEffect(() => {
+    const v = ref.current;
+    if (v && !auto) v.muted = !sound;
+  }, [auto, sound]);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !auto || typeof IntersectionObserver === "undefined") return;
+    let stopped = false;
+    const onPause = () => {
+      if (v.dataset.auto) delete v.dataset.auto;
+      else stopped = true;
+    };
+    const onPlay = () => (stopped = false);
+    v.addEventListener("pause", onPause);
+    v.addEventListener("play", onPlay);
+    const watch = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (stopped || !v.paused || v.ended) return;
+          // Browsers allow sound only once the visitor has touched the page.
+          v.muted = !(sound && navigator.userActivation?.hasBeenActive);
+          v.play().catch(() => {
+            v.muted = true;
+            v.play().catch(() => {});
+          });
+        } else if (!v.paused) {
+          v.dataset.auto = "1";
+          v.pause();
+        }
+      },
+      { threshold: 0.6 },
+    );
+    watch.observe(v);
+    return () => {
+      watch.disconnect();
+      v.removeEventListener("pause", onPause);
+      v.removeEventListener("play", onPlay);
+    };
+  }, [auto, sound]);
+  return (
+    <video
+      ref={ref}
+      // #t=0.1 shows the first frame before it plays (iOS shows black otherwise).
+      src={`${media(src)}#t=0.1`}
+      controls
+      playsInline
+      preload={dataSaver ? "none" : "metadata"}
+      aria-label={alt || undefined}
+      onPlay={(e) => pauseOthers(e.currentTarget)}
+    />
+  );
+}
+
 /* Pictures and video: swipe or use the arrows; double-tap to like. */
 export function Media({
   post,
@@ -146,6 +216,7 @@ export function Media({
   const [burst, setBurst] = useState(0);
   const track = useRef<HTMLDivElement>(null);
   const tap = useRef({ at: 0, x: 0, y: 0, timer: 0 });
+  const { doubleTap } = useSettings();
   if (!items.length) return null;
   const ratio = frameRatio(post);
   const height = Math.round(1200 / ratio);
@@ -163,7 +234,7 @@ export function Media({
   function up(e: PointerEvent) {
     const t = tap.current;
     if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10) return;
-    if ((e.target as HTMLElement).closest("button, video")) return;
+    if (!doubleTap || (e.target as HTMLElement).closest("button, video")) return;
     const now = Date.now();
     if (now - t.at < 320) {
       t.at = 0;
@@ -191,19 +262,7 @@ export function Media({
         {items.map((m, i) => (
           <figure className="slide" key={m.src + i}>
             {isVideo(m.src) ? (
-              <video
-                // #t=0.1 shows the first frame before it plays (iOS shows black otherwise).
-                src={`${media(m.src)}#t=0.1`}
-                controls
-                playsInline
-                preload="metadata"
-                aria-label={m.alt || undefined}
-                onPlay={(e) => {
-                  // One video plays at a time.
-                  for (const v of document.querySelectorAll("video"))
-                    if (v !== e.currentTarget) v.pause();
-                }}
-              />
+              <VideoSlide src={m.src} alt={m.alt} />
             ) : (
               <img
                 src={media(m.src)}

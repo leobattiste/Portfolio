@@ -123,6 +123,12 @@ export function getPage(path: string, content: Content = initial) {
       description: `Send ${site.name} a message. Replies come by email.`,
     },
     "/profile/": { title: `Profile | ${site.name}`, description: site.bio },
+    "/settings/": {
+      title: `Settings | ${site.name}`,
+      description:
+        "Theme, video and motion preferences for this portfolio, saved in your browser.",
+      noindex: true,
+    },
     "/privacy/": {
       title: `Privacy | ${site.name}`,
       description:

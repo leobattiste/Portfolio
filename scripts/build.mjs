@@ -132,14 +132,17 @@ const routes = [
   "/",
   "/contact/",
   "/profile/",
+  "/settings/",
   "/privacy/",
   "/terms/",
   ...postRoutes,
 ];
+const unlisted = new Set();
 for (const route of [...routes, "/admin/", "/404.html"]) {
   const { html, meta } = render(route),
     canonical = absolute(route),
     image = absolute(meta.image || "/assets/og.png");
+  if (meta.noindex) unlisted.add(route);
   const structured = {
     "@context": "https://schema.org",
     "@type": meta.type === "article" ? "Article" : "WebPage",
@@ -148,7 +151,7 @@ for (const route of [...routes, "/admin/", "/404.html"]) {
     description: meta.description,
     author: { "@type": "Person", name: site.name, url: absolute("/") },
   };
-  const document = `<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><noscript><style>.pending{visibility:visible!important}</style></noscript><meta name="theme-color" content="#fafafb"/><script>try{var m=matchMedia("(prefers-color-scheme: dark)"),f=function(){var t=m.matches?"dark":"light",c=document.querySelector(\'meta[name="theme-color"]\');document.documentElement.dataset.theme=t;if(c)c.content=t==="dark"?"#131417":"#fafafb"};f();m.addEventListener("change",f)}catch(e){}</script><title>${e(meta.title)}</title><meta name="description" content="${e(meta.description)}"/><meta name="robots" content="${meta.noindex ? "noindex,follow" : "index,follow"}"/><link rel="canonical" href="${e(canonical)}"/><meta property="og:title" content="${e(meta.title)}"/><meta property="og:description" content="${e(meta.description)}"/><meta property="og:type" content="${meta.type || "website"}"/><meta property="og:url" content="${e(canonical)}"/><meta property="og:image" content="${e(image)}"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/><link rel="icon" type="image/svg+xml" href="${u("/assets/favicon.svg")}"/><link rel="apple-touch-icon" href="${u("/assets/apple-touch-icon.png")}"/>${(entry.css || []).map((file) => `<link rel="stylesheet" href="${u("/" + file)}"/>`).join("")}<script type="application/ld+json">${JSON.stringify(structured).replace(/</g, "\\u003c")}</script><script type="module" crossorigin src="${u("/" + entry.file)}"></script></head><body><div id="root">${html}</div></body></html>`;
+  const document = `<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><noscript><style>.pending{visibility:visible!important}</style></noscript><meta name="theme-color" content="#fafafb"/><script>try{var s=JSON.parse(localStorage.getItem("leo-settings")||"{}"),d=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),t=s.theme==="light"||s.theme==="dark"?s.theme:m.matches?"dark":"light",c=document.querySelector(\'meta[name="theme-color"]\');d.dataset.theme=t;if(s.glass===false)d.dataset.glass="off";if(s.textSize==="large")d.dataset.text="large";if(s.motion==="reduce")d.dataset.motion="reduce";if(c)c.content=t==="dark"?"#131417":"#fafafb"}catch(e){}</script><title>${e(meta.title)}</title><meta name="description" content="${e(meta.description)}"/><meta name="robots" content="${meta.noindex ? "noindex,follow" : "index,follow"}"/><link rel="canonical" href="${e(canonical)}"/><meta property="og:title" content="${e(meta.title)}"/><meta property="og:description" content="${e(meta.description)}"/><meta property="og:type" content="${meta.type || "website"}"/><meta property="og:url" content="${e(canonical)}"/><meta property="og:image" content="${e(image)}"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/><link rel="icon" type="image/svg+xml" href="${u("/assets/favicon.svg")}"/><link rel="apple-touch-icon" href="${u("/assets/apple-touch-icon.png")}"/>${(entry.css || []).map((file) => `<link rel="stylesheet" href="${u("/" + file)}"/>`).join("")}<script type="application/ld+json">${JSON.stringify(structured).replace(/</g, "\\u003c")}</script><script type="module" crossorigin src="${u("/" + entry.file)}"></script></head><body><div id="root">${html}</div></body></html>`;
   const file =
     route === "/"
       ? "index.html"
@@ -160,7 +163,7 @@ for (const route of [...routes, "/admin/", "/404.html"]) {
 }
 await writeFile(
   path.join(out, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map((p) => `<url><loc>${e(absolute(p))}</loc><lastmod>${site.updated}</lastmod></url>`).join("")}</urlset>`,
+  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.filter((p) => !unlisted.has(p)).map((p) => `<url><loc>${e(absolute(p))}</loc><lastmod>${site.updated}</lastmod></url>`).join("")}</urlset>`,
 );
 await writeFile(
   path.join(out, "robots.txt"),

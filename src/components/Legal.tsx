@@ -1,9 +1,10 @@
 import { site, href } from "@/lib/site";
-import { Intro, Section } from "./Layout";
+import { BackButton, Intro, Section } from "./Layout";
 
 export function Privacy() {
   return (
     <>
+      <BackButton fallback="/settings/" />
       <Intro><h1 className="statement">Privacy</h1></Intro>
       <Section label="Overview">
         <div className="prose">
@@ -30,7 +31,7 @@ export function Privacy() {
       </Section>
       <Section label="Appearance">
         <div className="prose">
-          <p>The site follows your device's light or dark setting. Nothing about it is stored.</p>
+          <p>By default the site follows your device's light or dark setting. If you change anything on the Settings page (theme, text size, video, motion, and similar), your choices are kept in your browser's local storage so they apply next time. They are never sent to the site's database.</p>
           <p>The temporary identifier used for page-view counting is kept separately in session storage.</p>
         </div>
       </Section>
@@ -49,7 +50,7 @@ export function Privacy() {
       <Section label="Changes">
         <div className="prose">
           <p>This policy may change when the website or its services change. The latest version will appear on this page.</p>
-          <p>Last updated: December 2, 2026.</p>
+          <p>Last updated: December 3, 2026.</p>
         </div>
       </Section>
     </>
@@ -59,6 +60,7 @@ export function Privacy() {
 export function Terms() {
   return (
     <>
+      <BackButton fallback="/settings/" />
       <Intro><h1 className="statement">Terms</h1></Intro>
       <Section label="Using the website">
         <div className="prose">
@@ -91,7 +93,7 @@ export function Terms() {
       <Section label="Updates and contact">
         <div className="prose">
           <p>These terms may be updated as the website changes. The current version will be available here. Questions can be sent to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-          <p>Last updated: December 2, 2026.</p>
+          <p>Last updated: December 3, 2026.</p>
         </div>
       </Section>
     </>

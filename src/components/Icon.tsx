@@ -32,6 +32,7 @@ export {
   Image01Icon,
   WorkflowSquare01Icon,
   StarIcon,
+  Settings01Icon,
 } from "@hugeicons/core-free-icons";
 
 /* Every icon is decorative: the control around it carries the name. */

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { site } from "@/lib/site";
 import { sendMessage } from "@/lib/backend";
+import { motionReduced } from "@/lib/settings";
 import { Avatar } from "./Layout";
 import { Icon, ArrowUp02Icon, Tick02Icon } from "./Icon";
 
@@ -37,7 +38,7 @@ export function Messages() {
   const [arrived, setArrived] = useState(0);
   const [typing, setTyping] = useState(false);
   useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    if (motionReduced()) {
       setArrived(opening.length);
       return;
     }

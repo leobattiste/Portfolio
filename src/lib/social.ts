@@ -78,6 +78,4 @@ export async function shareLink(title: string, path: string, text = "") {
   }
 }
 
-export const reducedMotion = () =>
-  typeof window !== "undefined" &&
-  !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+export { motionReduced as reducedMotion } from "./settings";

@@ -6,6 +6,7 @@ import { PostPage } from "@/components/PostPage";
 import { Messages } from "@/components/Messages";
 import { Profile } from "@/components/Profile";
 import { Privacy, Terms } from "@/components/Legal";
+import { Settings } from "@/components/Settings";
 
 function NotFound() {
   return (
@@ -33,6 +34,7 @@ function Site({ path }: { path: string }) {
   if (path === "/") page = <Feed />;
   else if (path === "/contact/") page = <Messages />;
   else if (path === "/profile/") page = <Profile />;
+  else if (path === "/settings/") page = <Settings />;
   else if (path === "/privacy/") page = <Privacy />;
   else if (path === "/terms/") page = <Terms />;
   else if (post) page = <PostPage post={post} />;

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { site, href, useContent } from "@/lib/site";
 import { Avatar } from "./Layout";
-import { Icon, Location01Icon } from "./Icon";
+import { Icon, Location01Icon, Settings01Icon } from "./Icon";
 
 const tabs = [
   { id: "bio", label: "Biography" },
@@ -31,6 +31,13 @@ export function Profile() {
             </p>
           ) : null}
         </div>
+        <a
+          className="profile-gear glass glass-button"
+          href={href("/settings/")}
+          aria-label="Settings"
+        >
+          <Icon icon={Settings01Icon} size={20} />
+        </a>
       </section>
       <div className="profile-tabs" role="tablist" aria-label="About">
         {tabs
@@ -102,8 +109,6 @@ export function Profile() {
         <span>
           © {site.updated.slice(0, 4)} {site.name}
         </span>
-        <a href={href("/privacy/")}>Privacy</a>
-        <a href={href("/terms/")}>Terms</a>
       </footer>
     </div>
   );
