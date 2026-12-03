@@ -368,7 +368,7 @@
 }
 .post-title {
   display: block;
-  padding-inline: 0.125rem;
+  padding-inline: 0;
 }
 /* Every post title on a card is 20px, whatever the kind. */
 .post-title h2 {
@@ -376,7 +376,7 @@
   font-weight: 650;
   letter-spacing: -0.022em;
   line-height: 1.2;
-  text-wrap: balance;
+  text-wrap: wrap;
 }
 .post-title p {
   margin-top: 0.2rem;
@@ -389,10 +389,10 @@
   text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
 }
 .post-caption {
-  padding-inline: 0.125rem;
+  padding-inline: 0;
   font-size: 0.9375rem;
   line-height: 1.5;
-  text-wrap: pretty;
+  text-wrap: wrap;
 }
 .post-journal .post-caption,
 .post-work .post-caption {
@@ -405,14 +405,14 @@
   font-weight: 650;
   letter-spacing: -0.022em;
   line-height: 1.2;
-  text-wrap: balance;
+  text-wrap: wrap;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.125rem 0.75rem;
-  padding-inline: 0.125rem;
+  padding-inline: 0;
   font-size: 0.875rem;
   font-weight: 500;
 }
