@@ -59,9 +59,14 @@ export function Messages() {
   useEffect(() => {
     const el = field.current;
     if (!el) return;
+    // The email is one line, sized by the stylesheet; only the message grows.
+    if (step !== "message") {
+      el.style.height = "";
+      return;
+    }
     el.style.height = "auto";
     el.style.height = `${Math.min(el.scrollHeight, 180)}px`;
-  }, [draft]);
+  }, [draft, step]);
 
   const say = (...bubbles: Bubble[]) => setThread((t) => [...t, ...bubbles]);
 

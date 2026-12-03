@@ -885,7 +885,9 @@
 .composer textarea {
   flex: 1;
   min-width: 0;
+  height: 2.5rem;
   padding: 0.55rem 0;
+  overflow: hidden;
   border: 0;
   background: none;
   outline: none;
@@ -898,6 +900,7 @@
 }
 .composer-message textarea {
   min-height: 7.5rem;
+  overflow: auto;
 }
 .composer-message .send {
   align-self: flex-end;
