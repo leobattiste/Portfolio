@@ -12,13 +12,10 @@ function NotFound() {
   return (
     <div className="not-found">
       <h1 className="large-title">This page doesn’t exist.</h1>
-      <p>
-        It may have moved when the site became a feed. Start again from the{" "}
-        <a className="link" href={href("/")}>
-          feed
-        </a>
-        .
-      </p>
+      <p>It may have moved when the site became a feed.</p>
+      <a className="pill" href={href("/")}>
+        Go to the feed
+      </a>
     </div>
   );
 }

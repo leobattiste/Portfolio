@@ -163,19 +163,21 @@ export function Messages() {
         ))}
         {typing && arrived < opening.length ? (
           <div className="bubble-row from-leo">
-            <p className="bubble typing" aria-label="Typing">
-              <i />
-              <i />
-              <i />
+            <p className="bubble typing">
+              <span className="sr-only">Typing</span>
+              <i aria-hidden="true" />
+              <i aria-hidden="true" />
+              <i aria-hidden="true" />
             </p>
           </div>
         ) : null}
         {step === "sending" ? (
           <div className="bubble-row from-leo">
-            <p className="bubble typing" aria-label="Sending">
-              <i />
-              <i />
-              <i />
+            <p className="bubble typing">
+              <span className="sr-only">Sending</span>
+              <i aria-hidden="true" />
+              <i aria-hidden="true" />
+              <i aria-hidden="true" />
             </p>
           </div>
         ) : null}

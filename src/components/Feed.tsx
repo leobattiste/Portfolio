@@ -22,7 +22,7 @@ import {
 } from "@/lib/site";
 import { useLike, share } from "@/lib/social";
 import { useSettings } from "@/lib/settings";
-import { arrange, allTags, feedOrders, isMediaKind } from "../content-model.mjs";
+import { arrange, allTags, feedOrders, isMediaKind, kinds } from "../content-model.mjs";
 import { Avatar } from "./Layout";
 import {
   Icon,
@@ -109,7 +109,7 @@ export function PostHead({ post, onTag }: { post: Post; onTag?: (tag: string) =>
         <a href={href("/profile/")}>{site.name}</a>
         <span>
           <a
-            href={href(`/?tag=${post.kind}`)}
+            href={href(post.kind === "life" ? "/" : `/?type=${post.kind}`)}
             onClick={(e) => {
               if (!onTag) return;
               e.preventDefault();
@@ -637,13 +637,27 @@ export function Feed() {
     setView(next);
     writeView(next);
   }
+  // A kind label (Project, Writing…) sets the Show menu; a hashtag sets the # menu.
   function pick(tag: string) {
-    update({ ...view, tag });
+    if (kinds.includes(tag)) {
+      const kind = types.some((x) => x.id === tag) ? tag : "";
+      update({ ...view, kind, tag: "" });
+    } else update({ ...view, tag });
     const top = list.current?.getBoundingClientRect().top;
     if (top !== undefined && top < 0)
       window.scrollBy({ top: top - 120, behavior: "smooth" });
   }
   const shown = arrange(posts, view);
+  // Say what is missing, so an empty filter doesn't read as a broken feed.
+  const kindName = types.find((x) => x.id === view.kind)?.label.toLowerCase();
+  const emptyText =
+    view.kind && view.tag
+      ? `No ${kindName} tagged #${view.tag} yet.`
+      : view.kind
+        ? `No ${kindName} yet.`
+        : view.tag
+          ? `No posts tagged #${view.tag} yet.`
+          : "Nothing here yet.";
   return (
     <>
       <h1 className="sr-only">
@@ -657,7 +671,7 @@ export function Feed() {
         ))}
         {!shown.length ? (
           <div className="empty">
-            <p>Nothing here yet.</p>
+            <p>{emptyText}</p>
             <button type="button" className="pill" onClick={() => update(everything)}>
               Show everything
             </button>

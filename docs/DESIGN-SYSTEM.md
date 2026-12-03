@@ -28,7 +28,7 @@ One family, Schibsted Grotesk Variable, served with the site.
 
 ## Layout
 
-One centred column, 40rem wide, like a phone held in the middle of the screen. There is no header. The site follows the device's light or dark setting, live, unless the visitor picks Light or Dark on the Settings page. Leaving a post is done from the tab bar or the browser's back gesture. A floating tab bar at the bottom holds Feed, DM and Profile.
+One centred column, 40rem wide, like a phone held in the middle of the screen. There is no header. The site follows the device's light or dark setting, live, unless the visitor picks Light or Dark on the Settings page. Post pages, Settings, Privacy and Terms have a back button at the top: it returns to the page you came from on this site, or to a sensible parent (the feed for posts, Profile for Settings, Settings for the legal pages). On case studies and writing the hashtags sit above the like and share buttons, as on feed cards; images and videos keep the Instagram order (actions, then description). Tapping a post's kind label (Project, Writing…) sets the Show menu, not the hashtag menu. An empty filter names what's missing ("No images yet."). A floating tab bar at the bottom holds Feed, DM and Profile.
 
 The legal pages keep the older wide layout: an 11rem label rail beside the content (`<Section label="…">` and `<Intro>` in `Layout.tsx`).
 

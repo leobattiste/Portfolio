@@ -4,6 +4,7 @@ import { useLike } from "@/lib/social";
 import { isMediaKind } from "../content-model.mjs";
 import { PostHead, Media, Actions, Tags, PostCard } from "./Feed";
 import { Icon, Link01Icon, Github01Icon } from "./Icon";
+import { BackButton } from "./Layout";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
@@ -44,6 +45,7 @@ export function PostPage({ post }: { post: Post }) {
   return (
     <>
       <article className={`post-page post-${post.kind}`}>
+        <BackButton fallback="/" />
         <PostHead post={post} />
         {/* The title always sits above the pictures. Images and videos keep
             their description below them, like the feed. */}
@@ -82,9 +84,12 @@ export function PostPage({ post }: { post: Post }) {
             ) : null}
           </section>
         ) : null}
+        {/* Like the feed card: hashtags, then the actions. Images and videos
+            keep Instagram's order: actions, then the description. */}
+        {life ? null : <Tags post={post} />}
         <Actions post={post} />
         {life && post.caption ? <p className="post-lead post-caption-below">{post.caption}</p> : null}
-        <Tags post={post} />
+        {life ? <Tags post={post} /> : null}
         {post.html ? (
           <div className="prose post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
         ) : null}
