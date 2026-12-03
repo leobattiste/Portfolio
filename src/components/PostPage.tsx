@@ -50,14 +50,6 @@ export function PostPage({ post }: { post: Post }) {
           </div>
         )}
         <Media post={post} onDoubleTap={like} eager />
-        <Actions post={post} />
-        {life ? (
-          <div className="post-page-heading">
-            <h1>{postTitle(post)}</h1>
-            {post.caption && post.title ? <p className="post-lead">{post.caption}</p> : null}
-          </div>
-        ) : null}
-        <Tags post={post} />
         {facts.length || d.liveUrl || d.sourceUrl ? (
           <section className="facts-card" aria-label="Project information">
             {facts.length ? (
@@ -88,6 +80,14 @@ export function PostPage({ post }: { post: Post }) {
             ) : null}
           </section>
         ) : null}
+        <Actions post={post} />
+        {life ? (
+          <div className="post-page-heading">
+            <h1>{postTitle(post)}</h1>
+            {post.caption && post.title ? <p className="post-lead">{post.caption}</p> : null}
+          </div>
+        ) : null}
+        <Tags post={post} />
         {post.html ? (
           <div className="prose post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
         ) : null}
