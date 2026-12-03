@@ -11,7 +11,7 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
 const moreHeading = {
   journal: "Read from the journal",
   work: "Explore other case studies",
-  photo: "More photos",
+  photo: "More images",
   video: "More videos",
   life: "Discover others",
 } as const;
@@ -45,7 +45,7 @@ export function PostPage({ post }: { post: Post }) {
     <>
       <article className={`post-page post-${post.kind}`}>
         <PostHead post={post} />
-        {/* The title always sits above the pictures. Photos and videos keep
+        {/* The title always sits above the pictures. Images and videos keep
             their description below them, like the feed. */}
         <div className="post-page-heading">
           {post.title ? <h1>{post.title}</h1> : <h1 className="sr-only">{postTitle(post)}</h1>}

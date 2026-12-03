@@ -42,6 +42,7 @@ export const toPost = (r) => ({
   tags: r.tags || [],
   details: r.details || {},
   pinned: !!r.pinned,
+  featured: !!r.featured,
   sort: r.sort ?? 0,
   published: !!r.published,
   date: String(r.published_at || "").slice(0, 10),
@@ -58,6 +59,7 @@ export const fromPost = (p) => ({
   tags: p.tags,
   details: p.details,
   pinned: p.pinned,
+  featured: !!p.featured,
   sort: p.sort ?? 0,
   published: p.published,
   published_at: `${p.date}T12:00:00Z`,
@@ -100,6 +102,7 @@ export const projectToPost = (p, updated) => ({
     sourceUrl: p.sourceUrl || "",
   },
   pinned: !!p.pinned,
+  featured: !!p.featured,
   sort: p.order ?? 0,
   published: !!p.published,
   date: p.date || updated,
@@ -192,3 +195,22 @@ export function allTags(posts) {
 // A post shows for a filter when it has any of the chosen tags, its kind included.
 export const matches = (post, chosen) =>
   !chosen.length || chosen.some((t) => t === post.kind || post.tags.includes(t));
+
+/* The feed's three menus: a kind, a hashtag, and an order. Pinned posts stay on top. */
+export const feedOrders = ["newest", "oldest", "featured"];
+export function arrange(posts, { kind = "", tag = "", order = "newest" } = {}) {
+  const shown = posts.filter(
+    (p) => (!kind || p.kind === kind) && (!tag || p.tags.includes(tag)),
+  );
+  const pinned = shown.filter((p) => p.pinned).sort((a, b) => a.sort - b.sort);
+  const rest = shown.filter((p) => !p.pinned);
+  const newest = (a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug);
+  rest.sort(
+    order === "oldest"
+      ? (a, b) => -newest(a, b)
+      : order === "featured"
+        ? (a, b) => Number(b.featured) - Number(a.featured) || newest(a, b)
+        : newest,
+  );
+  return [...pinned, ...rest];
+}

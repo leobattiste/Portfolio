@@ -98,31 +98,67 @@ test("Feed filters, likes and the contact page work together", async () => {
     await render("/");
     assert.deepEqual(hydrationErrors, [], "static HTML hydrates without mismatches");
     const posts = () => [...document.querySelectorAll(".feed > article.post")];
-    const chip = (name) =>
-      [...document.querySelectorAll(".tagbar button")].find((b) => b.textContent.trim() === name);
+    const menu = (label) => document.querySelector(`.menu-button[aria-label^="${label}:"]`);
+    const option = (name) =>
+      [...document.querySelectorAll(".menu-pop [role=option]")].find((b) => b.querySelector("span").textContent.trim() === name);
+    const clear = (name) =>
+      [...document.querySelectorAll(".tagbar .tag-chip")].find((b) => b.textContent.trim() === name);
     assert.ok(posts().length >= 3, "the feed shows every kind of post");
     assert.ok(posts()[0].querySelector(".post-pin"), "the pinned post comes first");
-
     assert.match(posts()[0].textContent, /Welcome to my small corner of the internet/);
     assert.deepEqual(
-      [...document.querySelectorAll(".tagbar button")].map((b) => b.textContent.trim()),
-      ["All", "Projects", "Writings", "Photos", "Videos"],
-      "the filter is plain words, not hashtags",
+      [...document.querySelectorAll(".menu-button")].map((b) => b.getAttribute("aria-label")),
+      ["Show: Everything", "Hashtag: All hashtags", "Sort by: Newest"],
+      "three icon menus: type, hashtag, sort",
     );
 
-    // The filter works in place and keeps its choice in the address.
-    await click(chip("Writings"));
-    assert.equal(chip("Writings").getAttribute("aria-pressed"), "true");
+    // Type: pick a kind from the menu; it shows as a chip that clears it.
+    await click(menu("Show"));
+    assert.deepEqual(
+      [...document.querySelectorAll(".menu-pop [role=option]")].map((b) => b.textContent.trim()),
+      ["Everything", "Projects", "Writings", "Images", "Videos"],
+    );
+    await click(option("Writings"));
+    assert.ok(!document.querySelector(".menu-pop"), "the menu closes after a choice");
     assert.ok(posts().length > 0 && posts().every((p) => p.classList.contains("post-journal")));
-    assert.equal(new URL(location.href).searchParams.getAll("tag").join(), "journal");
-    await click(chip("Projects"));
+    assert.equal(new URL(location.href).searchParams.get("type"), "journal");
+    await click(menu("Show"));
+    await click(option("Projects"));
     assert.ok(posts().every((p) => p.classList.contains("post-work")));
-    await click(chip("All"));
+    await click(clear("Projects"));
     assert.equal(location.search, "");
-    // A hashtag on a post narrows the feed to it and appears as a chip that clears it.
+
+    // Hashtags: alphabetical, searchable, and combined with the type.
+    await click(menu("Hashtag"));
+    const names = [...document.querySelectorAll(".menu-pop [role=option]")].map((b) => b.querySelector("span").textContent.trim());
+    assert.equal(names[0], "All hashtags");
+    const tagNames = names.slice(1);
+    assert.deepEqual(tagNames, [...tagNames].sort(), "hashtags are alphabetical");
+    await type(document.querySelector(".menu-search input"), "fil");
+    assert.deepEqual(
+      [...document.querySelectorAll(".menu-pop [role=option]")].map((b) => b.querySelector("span").textContent.trim()),
+      ["#film"],
+    );
+    await click(option("#film"));
+    assert.equal(posts().length, 1);
+    assert.equal(new URL(location.href).searchParams.get("tag"), "film");
+    await click(clear("#film"));
+    // A hashtag on a post does the same.
     await click(document.querySelector('.feed .tags a[href="/?tag=film"]'));
     assert.equal(posts().length, 1);
-    await click(chip("#film"));
+    await click(clear("#film"));
+    assert.equal(location.search, "");
+
+    // Sort: oldest first keeps the pinned post on top; featured puts Pheelm next.
+    const titles = () => posts().map((p) => p.querySelector("h2")?.textContent);
+    await click(menu("Sort by"));
+    await click(option("Oldest"));
+    assert.match(posts()[0].textContent, /Welcome/);
+    assert.equal(new URL(location.href).searchParams.get("sort"), "oldest");
+    await click(menu("Sort by"));
+    await click(option("Featured"));
+    assert.equal(titles()[1], "Pheelm");
+    await click(clear("Featured"));
     assert.equal(location.search, "");
 
     // Likes: the heart fills and the post is remembered in this browser only.

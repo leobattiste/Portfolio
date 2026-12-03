@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile,readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { markdown,parseArticle,safeWebUrl,validateContent } from '../scripts/lib.mjs';
-import { toPost,fromPost,sectionsToHtml,slugify,minutes,toTag,tagList,sortPosts,matches,postPath } from '../src/content-model.mjs';
+import { toPost,fromPost,sectionsToHtml,slugify,minutes,toTag,tagList,sortPosts,matches,postPath,arrange } from '../src/content-model.mjs';
 test('Markdown escapes markup and prevents script URLs',()=>{
  const rendered=markdown('<script>alert(1)</script>\n\n[bad](javascript:alert)\n\n[good](/about/)',p=>'/Portfolio-'+p);
  assert.ok(!rendered.includes('<script>'));assert.ok(!rendered.includes('href="javascript:'));
@@ -90,7 +90,7 @@ test('old addresses redirect to the new ones',async()=>{
  assert.ok(pattern.test('/studio/pheelm/'));assert.ok(!pattern.test('/studio/aspect-ratio/'));
 });
 test('content keeps its shape between the database and the site',()=>{
- const row={slug:'x',kind:'work',title:'X',caption:'c',body:'<p>Hi</p>',media:[{src:'a.png',alt:'A',width:1200,height:630}],tags:['film'],details:{role:'r'},pinned:true,sort:2,published:true,published_at:'2026-03-04T12:00:00Z'};
+ const row={slug:'x',kind:'work',title:'X',caption:'c',body:'<p>Hi</p>',media:[{src:'a.png',alt:'A',width:1200,height:630}],tags:['film'],details:{role:'r'},pinned:true,featured:true,sort:2,published:true,published_at:'2026-03-04T12:00:00Z'};
  assert.deepEqual(fromPost(toPost(row)),row);
  assert.equal(toPost({...row,kind:'nope'}).kind,'life');
  assert.equal(sectionsToHtml({sections:[{title:'<b>T</b>',body:'B & C'}],closing:''}),'<h2>&lt;b&gt;T&lt;/b&gt;</h2><p>B &amp; C</p>');
@@ -108,4 +108,12 @@ test('the feed puts pinned posts first and filters by kind or hashtag',()=>{
 test('the admin is built but kept out of search and the sitemap',async()=>{
  const admin=await readFile(new URL('admin/index.html',out),'utf8');assert.ok(admin.includes('noindex'));
  assert.ok(!(await readFile(new URL('sitemap.xml',out),'utf8')).includes('/admin/'));
+});
+test('the feed menus filter by kind and hashtag together and sort three ways',()=>{
+ const p=(slug,date,extra={})=>({slug,date,kind:'photo',tags:[],pinned:false,featured:false,sort:0,details:{},...extra});
+ const all=[p('pin','2020-01-01',{pinned:true,kind:'life'}),p('a','2024-01-01',{tags:['film']}),p('b','2025-01-01',{kind:'work',tags:['film'],featured:true}),p('c','2026-01-01',{kind:'work'})];
+ assert.deepEqual(arrange(all).map(x=>x.slug),['pin','c','b','a']);
+ assert.deepEqual(arrange(all,{order:'oldest'}).map(x=>x.slug),['pin','a','b','c'],'pinned stays on top');
+ assert.deepEqual(arrange(all,{order:'featured'}).map(x=>x.slug),['pin','b','c','a']);
+ assert.deepEqual(arrange(all,{kind:'work',tag:'film'}).map(x=>x.slug),['b'],'kind and hashtag both apply');
 });

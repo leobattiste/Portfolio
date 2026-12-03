@@ -24,6 +24,7 @@ export interface Post {
     art?: string;
   };
   pinned: boolean;
+  featured: boolean;
   sort: number;
   published: boolean;
   date: string;

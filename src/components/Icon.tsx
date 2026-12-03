@@ -25,6 +25,12 @@ export {
   Github01Icon,
   Clock01Icon,
   Tick02Icon,
+  FilterHorizontalIcon,
+  HashtagIcon,
+  Sorting05Icon,
+  Image01Icon,
+  WorkflowSquare01Icon,
+  StarIcon,
 } from "@hugeicons/core-free-icons";
 
 /* Every icon is decorative: the control around it carries the name. */

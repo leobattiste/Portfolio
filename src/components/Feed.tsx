@@ -5,6 +5,8 @@ import {
   type CSSProperties,
   type PointerEvent,
   type MouseEvent,
+  type ReactNode,
+  type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import type { Post } from "@/types";
 import {
@@ -19,7 +21,7 @@ import {
   useContent,
 } from "@/lib/site";
 import { useLike, share } from "@/lib/social";
-import { matches, isMediaKind } from "../content-model.mjs";
+import { arrange, allTags, feedOrders, isMediaKind } from "../content-model.mjs";
 import { Avatar } from "./Layout";
 import {
   Icon,
@@ -33,12 +35,18 @@ import {
   Camera01Icon,
   Video01Icon,
   Cancel01Icon,
+  FilterHorizontalIcon,
+  HashtagIcon,
+  Sorting05Icon,
+  Search01Icon,
+  Tick02Icon,
+  Image01Icon,
 } from "./Icon";
 
 export const kindIcon = {
   work: Briefcase01Icon,
   journal: BookOpen01Icon,
-  photo: Camera01Icon,
+  photo: Image01Icon,
   video: Video01Icon,
   life: Camera01Icon,
 };
@@ -318,46 +326,271 @@ export function PostCard({
   );
 }
 
-/* All, Projects, Writings, Photos, Videos. A hashtag picked on a post shows as one more chip,
-   which clears the filter when pressed. */
-const sections = [
-  { id: "", label: "All" },
+/* The feed's toolbar: three icon menus. What to show, which hashtag, and in what order.
+   Choices live in the address (?type=work&tag=film&sort=oldest), so a filtered feed can be shared. */
+const types = [
+  { id: "", label: "Everything" },
   { id: "work", label: "Projects" },
   { id: "journal", label: "Writings" },
-  { id: "photo", label: "Photos" },
+  { id: "photo", label: "Images" },
   { id: "video", label: "Videos" },
 ];
-function FilterBar({
-  chosen,
+const orders: Record<string, string> = { newest: "Newest", oldest: "Oldest", featured: "Featured" };
+type View = { kind: string; tag: string; order: string };
+const everything: View = { kind: "", tag: "", order: "newest" };
+
+function readView(): View {
+  const q = new URLSearchParams(location.search);
+  const view = { ...everything };
+  // Older links used ?tag=work for kinds too.
+  for (const t of [...q.getAll("tag"), ...q.getAll("type")].flatMap((t) => t.split(","))) {
+    const v = t.trim().toLowerCase();
+    if (!v) continue;
+    if (types.some((x) => x.id === v)) view.kind = v;
+    else if (!view.tag) view.tag = v;
+  }
+  const order = (q.get("sort") || "").toLowerCase();
+  if (feedOrders.includes(order)) view.order = order;
+  return view;
+}
+
+function writeView(v: View) {
+  const url = new URL(location.href);
+  for (const k of ["tag", "type", "sort"]) url.searchParams.delete(k);
+  if (v.kind) url.searchParams.set("type", v.kind);
+  if (v.tag) url.searchParams.set("tag", v.tag);
+  if (v.order !== "newest") url.searchParams.set("sort", v.order);
+  history.replaceState(history.state, "", url);
+}
+
+function Menu({
+  id,
+  icon,
+  label,
+  value,
+  active,
+  open,
+  onOpen,
+  children,
+}: {
+  id: string;
+  icon: Parameters<typeof Icon>[0]["icon"];
+  label: string;
+  value: string;
+  active: boolean;
+  open: boolean;
+  onOpen: (open: boolean) => void;
+  children: ReactNode;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => {
+      if (!box.current?.contains(e.target as Node)) onOpen(false);
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onOpen(false);
+        trigger.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", key);
+    // Focus the search box, or the current choice.
+    const first = box.current?.querySelector<HTMLElement>("input, [aria-selected=true], [role=option]");
+    first?.focus({ preventScroll: true });
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("keydown", key);
+    };
+  }, [open, onOpen]);
+  return (
+    <div className="menu" ref={box}>
+      <button
+        ref={trigger}
+        type="button"
+        className="menu-button glass glass-button"
+        aria-label={`${label}: ${value}`}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={`menu-${id}`}
+        data-active={active ? "" : undefined}
+        onClick={() => onOpen(!open)}
+      >
+        <Icon icon={icon} size={20} />
+      </button>
+      {open ? (
+        <div className="menu-pop glass" id={`menu-${id}`}>
+          {children}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function Choices({
+  label,
+  items,
+  value,
   onPick,
 }: {
-  chosen: string[];
-  onPick: (tags: string[]) => void;
+  label: string;
+  items: { id: string; label: string; count?: number }[];
+  value: string;
+  onPick: (id: string) => void;
 }) {
-  const tag = chosen.length === 1 && !sections.some((x) => x.id === chosen[0]) ? chosen[0] : "";
+  // Up and down move between choices, like a native select.
+  function move(e: ReactKeyboardEvent<HTMLDivElement>) {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const all = [...e.currentTarget.querySelectorAll<HTMLElement>("[role=option]")];
+    const at = all.indexOf(document.activeElement as HTMLElement);
+    all[Math.max(0, Math.min(all.length - 1, at + (e.key === "ArrowDown" ? 1 : -1)))]?.focus();
+  }
+  return (
+    <div className="menu-list" role="listbox" aria-label={label} onKeyDown={move}>
+      {items.map((x) => (
+        <button
+          key={x.id || "all"}
+          type="button"
+          role="option"
+          aria-selected={x.id === value}
+          className="menu-option"
+          onClick={() => onPick(x.id)}
+        >
+          <span>{x.label}</span>
+          {x.count !== undefined ? <span className="menu-count">{x.count}</span> : null}
+          {x.id === value ? <Icon icon={Tick02Icon} size={16} stroke={2} /> : null}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Toolbar({
+  view,
+  posts,
+  onChange,
+}: {
+  view: View;
+  posts: Post[];
+  onChange: (v: View) => void;
+}) {
+  const [open, setOpen] = useState("");
+  const [query, setQuery] = useState("");
+  const tags = allTags(posts)
+    .map((t) => ({ id: t.tag, label: `#${t.tag}`, count: t.count }))
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const found = tags.filter((t) => t.id.includes(query.trim().replace(/^#/, "").toLowerCase()));
+  const toggle = (name: string) => (next: boolean) => {
+    setOpen(next ? name : "");
+    if (!next) setQuery("");
+  };
+  const set = (patch: Partial<View>) => {
+    onChange({ ...view, ...patch });
+    setOpen("");
+    setQuery("");
+  };
+  const typeName = types.find((x) => x.id === view.kind)?.label || "Everything";
   return (
     <div className="tagbar" role="group" aria-label="Show">
       <div className="tagbar-track">
-        {sections.map((x) => (
+        <Menu
+          id="type"
+          icon={FilterHorizontalIcon}
+          label="Show"
+          value={typeName}
+          active={!!view.kind}
+          open={open === "type"}
+          onOpen={toggle("type")}
+        >
+          <Choices label="Show" items={types} value={view.kind} onPick={(kind) => set({ kind })} />
+        </Menu>
+        <Menu
+          id="tag"
+          icon={HashtagIcon}
+          label="Hashtag"
+          value={view.tag ? `#${view.tag}` : "All hashtags"}
+          active={!!view.tag}
+          open={open === "tag"}
+          onOpen={toggle("tag")}
+        >
+          <label className="menu-search">
+            <Icon icon={Search01Icon} size={16} />
+            <input
+              type="search"
+              value={query}
+              placeholder="Search hashtags"
+              aria-label="Search hashtags"
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && found.length) set({ tag: found[0].id });
+                if (e.key === "ArrowDown") {
+                  e.preventDefault();
+                  e.currentTarget.closest(".menu-pop")?.querySelector<HTMLElement>("[role=option]")?.focus();
+                }
+              }}
+            />
+          </label>
+          {found.length ? (
+            <Choices
+              label="Hashtags"
+              items={query ? found : [{ id: "", label: "All hashtags" }, ...found]}
+              value={view.tag}
+              onPick={(tag) => set({ tag })}
+            />
+          ) : (
+            <p className="menu-empty">No hashtag matches “{query}”.</p>
+          )}
+        </Menu>
+        <Menu
+          id="sort"
+          icon={Sorting05Icon}
+          label="Sort by"
+          value={orders[view.order]}
+          active={view.order !== "newest"}
+          open={open === "sort"}
+          onOpen={toggle("sort")}
+        >
+          <Choices
+            label="Sort by"
+            items={feedOrders.map((id) => ({ id, label: orders[id] }))}
+            value={view.order}
+            onPick={(order) => set({ order })}
+          />
+        </Menu>
+        {/* What's applied, each with a way to clear it. */}
+        {view.kind ? (
           <button
-            key={x.label}
             type="button"
             className="tag-chip glass"
-            aria-pressed={x.id ? chosen.length === 1 && chosen[0] === x.id : !chosen.length}
-            onClick={() => onPick(x.id ? [x.id] : [])}
+            aria-label={`${typeName}, show everything instead`}
+            onClick={() => onChange({ ...view, kind: "" })}
           >
-            {x.label}
+            {typeName}
+            <Icon icon={Cancel01Icon} size={14} stroke={2} />
           </button>
-        ))}
-        {tag ? (
+        ) : null}
+        {view.tag ? (
           <button
             type="button"
             className="tag-chip glass"
-            aria-pressed="true"
-            aria-label={`#${tag}, show everything instead`}
-            onClick={() => onPick([])}
+            aria-label={`#${view.tag}, show every hashtag instead`}
+            onClick={() => onChange({ ...view, tag: "" })}
           >
-            #{tag}
+            #{view.tag}
+            <Icon icon={Cancel01Icon} size={14} stroke={2} />
+          </button>
+        ) : null}
+        {view.order !== "newest" ? (
+          <button
+            type="button"
+            className="tag-chip glass"
+            aria-label={`${orders[view.order]} first, show newest first instead`}
+            onClick={() => onChange({ ...view, order: "newest" })}
+          >
+            {orders[view.order]}
             <Icon icon={Cancel01Icon} size={14} stroke={2} />
           </button>
         ) : null}
@@ -366,43 +599,33 @@ function FilterBar({
   );
 }
 
-const readTags = () =>
-  new URLSearchParams(location.search)
-    .getAll("tag")
-    .flatMap((t) => t.split(","))
-    .map((t) => t.trim().toLowerCase())
-    .filter(Boolean);
-
 export function Feed() {
   const { posts } = useContent();
-  const [chosen, setChosen] = useState<string[]>([]);
+  const [view, setView] = useState<View>(everything);
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const sync = () => setChosen(readTags());
+    const sync = () => setView(readView());
     sync();
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
-  function update(next: string[]) {
-    setChosen(next);
-    const url = new URL(location.href);
-    url.searchParams.delete("tag");
-    for (const t of next) url.searchParams.append("tag", t);
-    history.replaceState(history.state, "", url);
+  function update(next: View) {
+    setView(next);
+    writeView(next);
   }
   function pick(tag: string) {
-    update([tag]);
+    update({ ...view, tag });
     const top = list.current?.getBoundingClientRect().top;
     if (top !== undefined && top < 0)
       window.scrollBy({ top: top - 120, behavior: "smooth" });
   }
-  const shown = posts.filter((p) => matches(p, chosen));
+  const shown = arrange(posts, view);
   return (
     <>
       <h1 className="sr-only">
         {site.name}, {site.role.toLowerCase()} in {site.location}
       </h1>
-      <FilterBar chosen={chosen} onPick={update} />
+      <Toolbar view={view} posts={posts} onChange={update} />
       <div className="feed" ref={list}>
         <h2 className="sr-only">Posts</h2>
         {shown.map((p, i) => (
@@ -411,7 +634,7 @@ export function Feed() {
         {!shown.length ? (
           <div className="empty">
             <p>Nothing here yet.</p>
-            <button type="button" className="pill" onClick={() => update([])}>
+            <button type="button" className="pill" onClick={() => update(everything)}>
               Show everything
             </button>
           </div>

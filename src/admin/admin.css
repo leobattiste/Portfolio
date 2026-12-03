@@ -818,3 +818,11 @@ a.button {
     column-gap: clamp(2rem, 5vw, 4.5rem);
   }
 }
+.feature-check {
+  align-items: flex-start;
+  margin-block: 0.25rem 1.5rem;
+}
+.feature-check span {
+  display: grid;
+  gap: 0.15rem;
+}

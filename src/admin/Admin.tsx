@@ -332,7 +332,7 @@ function ImageSlot({
 const kindNames = {
   work: "Projects",
   journal: "Writings",
-  photo: "Photos",
+  photo: "Images",
   video: "Videos",
   life: "Other",
 } as const;
@@ -363,7 +363,7 @@ const whenLabel = (iso: string) =>
     minute: "2-digit",
   });
 
-/* Quick post: photos, a line and hashtags, published in one tap. */
+/* Quick post: images, a line and hashtags, published in one tap. */
 function QuickPost({ onDone }: { onDone: () => void }) {
   const [text, setText] = useState("");
   const [items, setItems] = useState<Row[]>([]);
@@ -376,7 +376,7 @@ function QuickPost({ onDone }: { onDone: () => void }) {
     setBusy(true);
     const stem = slugify(caption.split(/\s+/).slice(0, 6).join(" ")) || "post";
     const { error } = await db.from("posts").insert({
-      // Filed by what's attached: videos under Videos, photos under Photos.
+      // Filed by what's attached: videos under Videos, images under Images.
       kind: items.length
         ? items.every((m) => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(m.src))
           ? "video"
@@ -477,7 +477,7 @@ function PostList() {
             ["all", "All"],
             ["work", "Projects"],
             ["journal", "Writings"],
-            ["photo", "Photos"],
+            ["photo", "Images"],
             ["video", "Videos"],
             ["draft", "Drafts and scheduled"],
           ] as const
@@ -514,6 +514,7 @@ function PostList() {
                 </span>
                 <span className="post-row-end">
                   {row.pinned ? <span className="tag">Pinned</span> : null}
+                  {row.featured ? <span className="tag">Featured</span> : null}
                   <span className={`tag status-${statusOf(row).toLowerCase()}`}>{statusOf(row)}</span>
                   <span className="post-row-likes" title="Likes">
                     ♥ {row.likes || 0}
@@ -583,7 +584,7 @@ function MediaPicker({
   accept?: "image" | "video" | "both";
 }) {
   const allowed = accept === "both" ? /^(image|video)\// : accept === "image" ? /^image\// : /^video\//;
-  const noun = accept === "both" ? "photos or video" : accept === "image" ? "photos" : "videos";
+  const noun = accept === "both" ? "images or video" : accept === "image" ? "images" : "videos";
   const input = useRef<HTMLInputElement>(null);
   const [state, setState] = useState("");
   const [over, setOver] = useState(false);
@@ -908,6 +909,7 @@ function PostEditor({ id }: { id: string }) {
       tags: tagList(row.tags),
       details,
       pinned: !!row.pinned,
+      featured: !!row.featured,
       sort: row.sort ?? 0,
       published: publish,
       published_at: row.published_at || now(),
@@ -1008,14 +1010,14 @@ function PostEditor({ id }: { id: string }) {
           : kind === "journal"
             ? "Writing, shown title first."
             : kind === "photo"
-              ? "Photos, posted like Instagram. Several swipe as a carousel."
+              ? "Images, posted like Instagram. Several swipe as a carousel."
               : kind === "video"
                 ? "Video, posted like Instagram. Several swipe as a carousel."
-                : "An older post. Pick a kind above to file it under Projects, Writings, Photos or Videos."}
+                : "An older post. Pick a kind above to file it under Projects, Writings, Images or Videos."}
       </p>
       {isMediaKind(kind) ? (
         <section className="admin-section">
-          <h2 className="label">{kind === "video" ? "Videos" : kind === "photo" ? "Photos" : "Photos and video"}</h2>
+          <h2 className="label">{kind === "video" ? "Videos" : kind === "photo" ? "Images" : "Images and video"}</h2>
           <MediaPicker
             items={row.media || []}
             onChange={(m) => set({ media: m })}
@@ -1063,6 +1065,17 @@ function PostEditor({ id }: { id: string }) {
         <h2 className="label">Hashtags</h2>
         <TagInput value={row.tags || []} onChange={(tags) => set({ tags })} known={known} />
       </section>
+      <label className="check feature-check">
+        <input
+          type="checkbox"
+          checked={!!row.featured}
+          onChange={(e) => set({ featured: e.target.checked })}
+        />
+        <span>
+          Feature this post
+          <small className="muted">Featured posts come first when visitors sort the feed by Featured.</small>
+        </span>
+      </label>
       {kind === "work" ? (
         <section className="admin-section">
           <h2 className="label">Project details</h2>
