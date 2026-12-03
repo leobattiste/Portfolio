@@ -16,7 +16,6 @@ Only confirmed accounts whose email is listed in `private.admin_emails` can read
 | Section | Edits | Stored in |
 | --- | --- | --- |
 | Posts | Everything in the feed. **Work** has a title, cover, description (shown on the card), hashtags, role, status, link, and a case study written in the editor (it starts with The problem / The process / The result). **Journal** has a title, cover, description, hashtags and the entry. **Life** works like Instagram: photos and video (several swipe as a carousel), a description and hashtags. Photos and video for Work and Journal go inside the editor. Big photos are shrunk before upload. Pictures should have a description; empty ones are outlined. “Quick post” at the top of the list publishes photos, a line and #hashtags in one tap. Unsaved changes are kept on the device you typed them on and offered back when you return. “When” has Now, Tomorrow 9 am and a date picker; Publish, Save draft and Unpublish are separate buttons, and a live post shows Copy link. The preview can be switched between Phone and Wide. | `posts` |
-| Aspect ratio | The experiment's opening lines, notes, and each ratio's name, movie, fun fact and essay | `site_content` (`playground`) |
 | Profile | Opening statement, portrait, bio, Expertise (a title and description for each area) and Approach (numbered steps) | `site_content` (`about`) |
 | Inbox | Messages sent from the DM page | `messages` |
 | Insights | Page views, visits, top pages, most viewed and most liked posts, sources | `page_views` via `insights()`, `posts.likes` |
@@ -27,7 +26,7 @@ Only confirmed accounts whose email is listed in `private.admin_emails` can read
 - **Pinned.** Pinned posts stay at the top of the feed. With more than one, set their order with the arrows on the Posts list.
 - **Pictures.** The first picture sets the frame in the feed (between 4:5 and 1.91:1, like Instagram). Add a description to each for people who can't see it. Use "Earlier" and "Later" to reorder. This applies to Life posts; Work and Journal have one cover, with any other pictures placed in the text.
 - **Hashtags.** Type and press Enter, a comma or a space. "Product design" becomes #productdesign. They show on the post; tapping one filters the feed to it.
-- **Opens.** Leave empty and the post opens its own page. Point it at another page (like `/studio/aspect-ratio/`) and the card opens that page instead.
+- **Opens.** Leave empty and the post opens its own page. Point it at another page (like `/profile/`) and the card opens that page instead.
 
 Images and video upload to the public `media` storage bucket (50 MB per file).
 

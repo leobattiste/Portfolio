@@ -37,12 +37,12 @@
     },
     {
       "source": "/playground",
-      "destination": "/?tag=playground",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/playground/",
-      "destination": "/?tag=playground",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -57,12 +57,12 @@
     },
     {
       "source": "/playground/aspect-ratio",
-      "destination": "/studio/aspect-ratio/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/playground/aspect-ratio/",
-      "destination": "/studio/aspect-ratio/",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -83,6 +83,16 @@
     {
       "source": "/journal/:slug/",
       "destination": "/p/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/studio/aspect-ratio",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/studio/aspect-ratio/",
+      "destination": "/",
       "permanent": true
     },
     {

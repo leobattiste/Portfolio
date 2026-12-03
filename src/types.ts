@@ -38,29 +38,7 @@ export interface About {
   expertise?: { title: string; text: string }[];
   approach?: string[];
 }
-export interface PlaygroundRatio {
-  value: number;
-  name: string;
-  note?: string;
-  film: string;
-  essay: string[];
-  fact: string;
-}
-export interface Playground {
-  title: string;
-  intro: string;
-  description: string;
-  aspect: {
-    cardTitle: string;
-    cardBlurb: string;
-    lead: string;
-    description: string;
-    notes: string;
-    ratios: PlaygroundRatio[];
-  };
-}
 export interface Content {
   posts: Post[];
   about: About;
-  playground: Playground;
 }

@@ -7,9 +7,8 @@ import {
   type ReactNode,
 } from "react";
 import raw from "../../.build/content.json";
-import type { Post, About, Content, Playground } from "@/types";
+import type { Post, About, Content } from "@/types";
 import { fetchContent, postPath } from "../content-model.mjs";
-import { mergePlayground } from "../playground-content.mjs";
 
 export const site = raw.site;
 export const backend = site.backend as { url: string; key: string };
@@ -17,7 +16,6 @@ export const backend = site.backend as { url: string; key: string };
 export const initial: Content = {
   posts: raw.posts as Post[],
   about: raw.about as About,
-  playground: raw.playground as Playground,
 };
 
 const ContentContext = createContext<Content & { settled: boolean }>({
@@ -35,14 +33,12 @@ export function ContentProvider({ children }: { children: ReactNode }) {
           live: {
             posts: Post[];
             about: About | null;
-            playground: Partial<Playground> | null;
           } | null,
         ) => {
           if (active && live)
             setContent({
               posts: live.posts,
               about: { ...initial.about, ...(live.about || {}) },
-              playground: mergePlayground(initial.playground, live.playground),
             });
         },
       )
@@ -121,10 +117,6 @@ export function getPage(path: string, content: Content = initial) {
       description: `Send ${site.name} a message. Replies come by email.`,
     },
     "/profile/": { title: `Profile | ${site.name}`, description: site.bio },
-    "/studio/aspect-ratio/": {
-      title: `${content.playground.aspect.cardTitle} | ${site.name}`,
-      description: content.playground.aspect.description,
-    },
     "/privacy/": {
       title: `Privacy | ${site.name}`,
       description:

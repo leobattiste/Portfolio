@@ -19,7 +19,6 @@ import {
 } from "@/lib/site";
 import { useLike, share } from "@/lib/social";
 import { matches } from "../content-model.mjs";
-import { AspectRatioArt } from "./Experiments";
 import { Avatar } from "./Layout";
 import {
   Icon,
@@ -59,9 +58,7 @@ export function frameRatio(p: Post) {
   const natural =
     first?.width && first?.height
       ? first.width / first.height
-      : p.details.art
-        ? 16 / 9
-        : p.kind === "work"
+      : p.kind === "work"
           ? 1200 / 630
           : 4 / 5;
   return Math.min(1.91, Math.max(0.8, natural));
@@ -136,12 +133,11 @@ export function Media({
   eager?: boolean;
 }) {
   const items = post.media;
-  const art = post.details.art === "aspect-ratio";
   const [index, setIndex] = useState(0);
   const [burst, setBurst] = useState(0);
   const track = useRef<HTMLDivElement>(null);
   const tap = useRef({ at: 0, x: 0, y: 0, timer: 0 });
-  if (!items.length && !art) return null;
+  if (!items.length) return null;
   const ratio = frameRatio(post);
   const height = Math.round(1200 / ratio);
   function go(i: number) {
@@ -184,11 +180,6 @@ export function Media({
           setIndex(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
         }}
       >
-        {art ? (
-          <div className="slide slide-art">
-            <AspectRatioArt />
-          </div>
-        ) : null}
         {items.map((m, i) => (
           <figure className="slide" key={m.src + i}>
             {isVideo(m.src) ? (

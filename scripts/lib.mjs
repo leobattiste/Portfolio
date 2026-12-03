@@ -27,8 +27,6 @@ export function markdown(text, url = p => p) {
 }
 export function readingTime(body) { return Math.max(1, Math.ceil(body.split(/\s+/).length / 200)); }
 export function validateProjectRoutes(projects) {
-  if (projects.some(project => project.slug === 'aspect-ratio'))
-    throw new Error('Project address "aspect-ratio" is reserved for the Studio experiment.');
 }
 export function validateContent(site, projects, articles) {
   validateProjectRoutes(projects);

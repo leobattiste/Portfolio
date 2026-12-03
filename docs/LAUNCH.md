@@ -16,7 +16,7 @@ In repository Settings → Pages, choose GitHub Actions as the build source. In 
 
 Import the repository with its root directory left at the repository root. The tracked `vercel.json` installs the locked pnpm dependencies, runs `pnpm run build`, and serves `dist/`. Node.js is pinned to `22.x` in `package.json`, matching GitHub Actions. The site does not generate a `public/` directory.
 
-The site is a feed now. Vercel sends permanent redirects from the older addresses: `/studio/`, `/work/` and `/playground/` open the feed filtered to work and experiments, `/journal/` to journal posts, `/about/` to `/profile/`, `/dm/` to `/contact/`, and every project or entry address (`/studio/pheelm/`, `/work/pheelm/`, `/journal/…`) to its post at `/p/…/`. The Aspect ratio experiment stays at `/studio/aspect-ratio/`. Static hosts serve their normal 404 page for old addresses.
+The site is a feed now. Vercel sends permanent redirects from the older addresses: `/studio/` and `/work/` open the feed filtered to work, `/playground/` and the removed Aspect ratio experiment (`/studio/aspect-ratio/`) open the feed, `/journal/` to journal posts, `/about/` to `/profile/`, `/dm/` to `/contact/`, and every project or entry address (`/studio/pheelm/`, `/work/pheelm/`, `/journal/…`) to its post at `/p/…/`. Static hosts serve their normal 404 page for old addresses.
 
 With Vercel's Git integration, pushing to `main` builds a production deployment; other branches receive preview deployments. Set `SITE_ORIGIN` to the final HTTPS portfolio origin for canonical URLs, social metadata and the sitemap. Leave `BASE_PATH` unset for a Vercel root-domain deployment.
 
@@ -31,6 +31,6 @@ www.leobattiste.com is connected in Vercel and is the site's `origin` in `conten
 
 ## Verification
 
-`pnpm run check` builds the site from the files in `content/`, type-checks it, and runs the tests: the feed filter, likes, the contact flow, the Aspect ratio experiment, redirects, draft exclusion, metadata, unique headings and IDs, image alt text, and that every internal link and asset in the built site resolves. `python3 scripts/check-built.py` then parses every built page and the sitemap.
+`pnpm run check` builds the site from the files in `content/`, type-checks it, and runs the tests: the feed filter, likes, the contact flow, redirects, draft exclusion, metadata, unique headings and IDs, image alt text, and that every internal link and asset in the built site resolves. `python3 scripts/check-built.py` then parses every built page and the sitemap.
 
 Browser QA requires the managed preview/browser tools. If those are unavailable, desktop/mobile visual checks and screen-reader behavior remain unverified; static validation is not a substitute.

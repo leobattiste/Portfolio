@@ -119,8 +119,8 @@
 .app .page:has(> .tagbar) {
   padding-top: env(safe-area-inset-top);
 }
-/* Long-form pages (the experiment, legal pages) use the full width. */
-.app .page:has(> .row, > * > .row, > .lab) {
+/* Long-form pages (legal pages) use the full width. */
+.app .page:has(> .row, > * > .row) {
   max-width: none;
 }
 
@@ -460,14 +460,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.slide-art {
-  display: grid;
-  place-items: center;
-  background: radial-gradient(120% 90% at 50% 100%, #2b2433, #0e0d12);
-}
-.slide-art .art-frame {
-  width: 82%;
 }
 .media-arrow {
   position: absolute;

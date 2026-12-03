@@ -171,7 +171,6 @@ export async function fetchContent({ url, key }, { signal } = {}) {
   return {
     posts: sortPosts(posts.map(toPost)),
     about: stored.about || null,
-    playground: stored.playground || null,
   };
 }
 

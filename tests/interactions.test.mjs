@@ -4,7 +4,7 @@ import { JSDOM } from "jsdom";
 import { readFile } from "node:fs/promises";
 
 // Exercise the actual React components in a DOM, without replacing the browser QA requirement.
-test("Feed filters, likes, the Aspect ratio experiment and DM work together", async () => {
+test("Feed filters, likes and the contact page work together", async () => {
   const dom = new JSDOM(
     await readFile(new URL("../dist/index.html", import.meta.url), "utf8"),
     { url: "https://portfolio.test/", pretendToBeVisual: true },
@@ -120,9 +120,9 @@ test("Feed filters, likes, the Aspect ratio experiment and DM work together", as
     await click(chip("All"));
     assert.equal(location.search, "");
     // A hashtag on a post narrows the feed to it and appears as a chip that clears it.
-    await click(document.querySelector('.feed .tags a[href="/?tag=playground"]'));
+    await click(document.querySelector('.feed .tags a[href="/?tag=film"]'));
     assert.equal(posts().length, 1);
-    await click(chip("#playground"));
+    await click(chip("#film"));
     assert.equal(location.search, "");
 
     // Likes: the heart fills and the post is remembered in this browser only.
@@ -135,22 +135,6 @@ test("Feed filters, likes, the Aspect ratio experiment and DM work together", as
     assert.equal(heart.getAttribute("aria-pressed"), "false");
 
     assert.ok(!document.querySelector(".theme-toggle, .topbar"), "no top bar and no theme switch");
-    const buttonNamed = (name) => [...document.querySelectorAll("button")].find(b => b.textContent.trim() === name);
-    await render("/studio/aspect-ratio/");
-    assert.equal(
-      document.querySelector('.tab[href="/"]').getAttribute("aria-current"),
-      "page",
-      "the experiment belongs to the feed",
-    );
-    const frame = () => document.querySelector(".ratio-frame");
-    await click(buttonNamed("Standard"));
-    assert.equal(document.querySelector("[data-ratio]").textContent, "1.33 : 1");
-    assert.equal(frame().style.getPropertyValue("--letter"), "0%", "4:3 uses side bars, not top and bottom");
-    assert.ok(parseFloat(frame().style.getPropertyValue("--pillar")) > 12);
-    await key(frame(), { key: "End" });
-    assert.equal(document.querySelector("[data-ratio]").textContent, "2.76 : 1");
-    assert.equal(document.querySelector(".ratio-readout span").textContent, "Ultra Panavision");
-
     // DM: name, then email, then the message, one bubble at a time.
     await render("/contact/");
     const field = () => document.getElementById("composer-input");

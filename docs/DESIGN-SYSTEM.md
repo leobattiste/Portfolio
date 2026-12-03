@@ -30,7 +30,7 @@ One family, Schibsted Grotesk Variable, served with the site.
 
 One centred column, 40rem wide, like a phone held in the middle of the screen. There is no header and no theme switch: the site follows the device's light or dark setting, live. Leaving a post is done from the tab bar or the browser's back gesture. A floating tab bar at the bottom holds Feed, DM and Profile.
 
-The experiment and the legal pages keep the older wide layout: an 11rem label rail beside the content (`<Section label="…">` and `<Intro>` in `Layout.tsx`).
+The legal pages keep the older wide layout: an 11rem label rail beside the content (`<Section label="…">` and `<Intro>` in `Layout.tsx`).
 
 ## Liquid glass
 
@@ -61,4 +61,4 @@ All motion answers an action. `prefers-reduced-motion` turns transitions off.
 
 ## Checks
 
-`pnpm run check` builds the site and runs content, route and DOM interaction tests. The DOM suite hydrates the prerendered feed and exercises hashtag filters, likes, the theme, the Aspect ratio experiment and the DM conversation. It does not replace looking at the pages in a browser.
+`pnpm run check` builds the site and runs content, route and DOM interaction tests. The DOM suite hydrates the prerendered feed and exercises hashtag filters, likes and the contact conversation. It does not replace looking at the pages in a browser.

@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile,readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { defaultPlayground,mergePlayground } from '../src/playground-content.mjs';
 import { markdown,parseArticle,safeWebUrl,validateContent } from '../scripts/lib.mjs';
 import { toPost,fromPost,sectionsToHtml,slugify,minutes,toTag,tagList,sortPosts,matches,postPath } from '../src/content-model.mjs';
 test('Markdown escapes markup and prevents script URLs',()=>{
@@ -51,8 +50,8 @@ test('sitemap includes real pages and excludes drafts',async()=>{
  const sitemap=await readFile(new URL('sitemap.xml',out),'utf8');
  assert.ok(sitemap.includes('/p/pheelm/'));assert.ok(!sitemap.includes('designing-pheelm'));
  assert.ok(sitemap.includes('/p/art-of-simplicity/'));assert.ok(!sitemap.includes('toolbox'));
- for(const page of ['/contact/','/profile/','/terms/','/studio/aspect-ratio/'])assert.ok(sitemap.includes(page),page);
- assert.ok(!sitemap.includes('/p/aspect-ratio/'),'a post that opens another page has no page of its own');
+ for(const page of ['/contact/','/profile/','/terms/'])assert.ok(sitemap.includes(page),page);
+ assert.ok(!sitemap.includes('aspect-ratio'),'the Aspect ratio experiment is gone');
  await assert.rejects(()=>readFile(new URL('feed.xml',out)));
 });
 test('legal pages and post dates are visible',async()=>{
@@ -81,10 +80,10 @@ test('old addresses redirect to the new ones',async()=>{
  const to=Object.fromEntries(config.redirects.map(r=>[r.source,r.destination]));
  assert.equal(to['/work/:slug/'],'/p/:slug/');assert.equal(to['/journal/:slug'],'/p/:slug/');
  assert.equal(to['/about/'],'/profile/');assert.equal(to['/dm/'],'/contact/');assert.ok(!to['/contact/']);
- assert.equal(to['/work/'],'/?tag=work');assert.equal(to['/playground/'],'/?tag=playground');
- assert.ok(!to['/studio/aspect-ratio/'],'the experiment keeps its address');
- assert.equal(to['/studio/'],'/?tag=work');assert.equal(to['/search/'],'/');assert.equal(to['/playground/aspect-ratio/'],'/studio/aspect-ratio/');
- // Studio items moved to posts, but the experiment's own address must not be caught.
+ assert.equal(to['/work/'],'/?tag=work');assert.equal(to['/playground/'],'/');
+ assert.equal(to['/studio/aspect-ratio/'],'/','the removed experiment sends visitors to the feed');
+ assert.equal(to['/studio/'],'/?tag=work');assert.equal(to['/search/'],'/');assert.equal(to['/playground/aspect-ratio/'],'/');
+ // Studio items moved to posts; the old experiment address has its own redirect first.
  const item=Object.keys(to).find(k=>k.startsWith('/studio/:slug(')&&k.endsWith('/'));
  assert.equal(to[item],'/p/:slug/');
  const pattern=new RegExp('^/studio/'+item.slice('/studio/:slug'.length).replace(/\/$/,'')+'/?$');
@@ -104,24 +103,9 @@ test('the feed puts pinned posts first and filters by kind or hashtag',()=>{
  assert.deepEqual(order,['pin-a','pin-b','new','old']);
  const work=p('w','2026-01-01',{kind:'work',tags:['ios']});
  assert.ok(matches(work,[]));assert.ok(matches(work,['work']));assert.ok(matches(work,['film','ios']));assert.ok(!matches(work,['journal']));
- assert.equal(postPath(work),'/p/w/');assert.equal(postPath(p('a','2026-01-01',{details:{link:'/studio/aspect-ratio/'}})),'/studio/aspect-ratio/');
+ assert.equal(postPath(work),'/p/w/');assert.equal(postPath(p('a','2026-01-01',{details:{link:'/profile/'}})),'/profile/');
 });
 test('the admin is built but kept out of search and the sitemap',async()=>{
  const admin=await readFile(new URL('admin/index.html',out),'utf8');assert.ok(admin.includes('noindex'));
  assert.ok(!(await readFile(new URL('sitemap.xml',out),'utf8')).includes('/admin/'));
-});
-test('saved Playground text replaces the defaults field by field',()=>{
- assert.deepEqual(mergePlayground(defaultPlayground,null),defaultPlayground);
- const merged=mergePlayground(defaultPlayground,{intro:'Hello',aspect:{cardTitle:'Framing',notes:'  ',ratios:[{value:2.39,film:'Dune',essay:['One','','Two']},{value:9,name:'Nope'}]}});
- assert.equal(merged.intro,'Hello');assert.equal(merged.title,defaultPlayground.title);
- assert.equal(merged.aspect.cardTitle,'Framing');assert.equal(merged.aspect.notes,defaultPlayground.aspect.notes,'blank text falls back');
- assert.equal(merged.aspect.ratios.length,defaultPlayground.aspect.ratios.length,'ratios cannot be added or removed');
- const scope=merged.aspect.ratios.find(r=>r.value===2.39);
- assert.equal(scope.film,'Dune');assert.deepEqual(scope.essay,['One','Two']);assert.equal(scope.name,'Scope');
-});
-test('legacy Playground headings become Studio while saved experiment text survives',()=>{
- const merged=mergePlayground(defaultPlayground,{title:'Playground',aspect:{cardTitle:'Framing'}});
- assert.equal(merged.title,'Studio');
- assert.equal(merged.aspect.cardTitle,'Framing');
- assert.equal(mergePlayground(defaultPlayground,{title:'My studio'}).title,'My studio');
 });

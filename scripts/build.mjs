@@ -18,11 +18,6 @@ import {
   sortPosts,
   postPath,
 } from "../src/content-model.mjs";
-import {
-  defaultPlayground,
-  mergePlayground,
-  aspectPost,
-} from "../src/playground-content.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = async (p) =>
   JSON.parse(await readFile(path.join(root, p), "utf8"));
@@ -81,7 +76,6 @@ const fromFiles = {
     ...allArticles
       .filter((a) => a.published)
       .map(({ body, ...a }) => articleToPost(a, markdown(body, u))),
-    aspectPost(defaultPlayground),
     ...allPosts.filter((p) => p.published),
   ]),
   about: defaultAbout(site),
@@ -97,12 +91,11 @@ if (site.backend?.url && !process.env.CONTENT_FROM_FILES) {
 }
 const { posts } = live || fromFiles;
 const about = { ...fromFiles.about, ...(live?.about || {}) };
-const playground = mergePlayground(defaultPlayground, live?.playground);
 console.log(`Content source: ${live ? "database" : "files in /content"}.`);
 await mkdir(path.join(root, ".build"), { recursive: true });
 await writeFile(
   path.join(root, ".build/content.json"),
-  JSON.stringify({ site, posts, about, playground }),
+  JSON.stringify({ site, posts, about }),
 );
 execFileSync(path.join(root, "node_modules/.bin/tsc"), ["--noEmit"], {
   cwd: root,
@@ -131,7 +124,7 @@ await cp(path.join(root, "src/assets"), path.join(out, "assets"), {
   recursive: true,
 });
 await writeFile(path.join(out, ".nojekyll"), "");
-// Posts that point at their own page (an experiment) don't get a post page.
+// Posts that point at another page don't get a post page.
 const postRoutes = posts
   .filter((p) => !p.details?.link)
   .map((p) => postPath(p));
@@ -139,7 +132,6 @@ const routes = [
   "/",
   "/contact/",
   "/profile/",
-  "/studio/aspect-ratio/",
   "/privacy/",
   "/terms/",
   ...postRoutes,

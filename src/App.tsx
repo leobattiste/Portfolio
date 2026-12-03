@@ -5,7 +5,6 @@ import { Feed } from "@/components/Feed";
 import { PostPage } from "@/components/PostPage";
 import { Messages } from "@/components/Messages";
 import { Profile } from "@/components/Profile";
-import { AspectRatio } from "@/components/Experiments";
 import { Privacy, Terms } from "@/components/Legal";
 
 function NotFound() {
@@ -34,7 +33,6 @@ function Site({ path }: { path: string }) {
   if (path === "/") page = <Feed />;
   else if (path === "/contact/") page = <Messages />;
   else if (path === "/profile/") page = <Profile />;
-  else if (path === "/studio/aspect-ratio/") page = <AspectRatio />;
   else if (path === "/privacy/") page = <Privacy />;
   else if (path === "/terms/") page = <Terms />;
   else if (post) page = <PostPage post={post} />;
