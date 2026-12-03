@@ -21,14 +21,14 @@ Posts sit on `--card` (`#ffffff` / `#1a1b1f`) with a `--card-line` hairline.
 
 One family, Schibsted Grotesk Variable, served with the site.
 
-- Large titles (Explore, post pages, profile name): weight 650–700, tracking -0.035em, like iOS.
+- Large titles (post pages, profile name): weight 650–700, tracking -0.035em, like iOS.
 - The feed opens with a statement: weight 600, tracking -0.03em, the `h1`.
 - Body: 1rem / 1.55. Long-form prose: 1.0625rem / 1.6, 38rem measure.
 - Labels and metadata: 0.9375rem in graphite, sentence case. No capitals, no letter-spacing.
 
 ## Layout
 
-One centred column, 40rem wide, like a phone held in the middle of the screen. A top bar holds the name (or a back button on post pages) and the theme toggle; it softens what scrolls under it. A floating tab bar at the bottom holds Feed, DM and Profile, with Explore as a separate circle beside it.
+One centred column, 40rem wide, like a phone held in the middle of the screen. A top bar holds the name (or a back button on post pages) and the theme toggle; it softens what scrolls under it. A floating tab bar at the bottom holds Feed, DM and Profile.
 
 The experiment and the legal pages keep the older wide layout: an 11rem label rail beside the content (`<Section label="…">` and `<Intro>` in `Layout.tsx`).
 
@@ -38,7 +38,7 @@ The experiment and the legal pages keep the older wide layout: an 11rem label ra
 
 Don't give the tab bar, or anything that contains it, a `view-transition-name`, `filter` or `opacity`: each one cuts the glass off from what's behind it.
 
-Glass is for controls that float over content: the bars, hashtag chips, the search field, the composer, small badges. Content itself sits on cards, not glass.
+Glass is for controls that float over content: the bars, the feed filter, the composer, small badges. Content itself sits on cards, not glass.
 
 ## Posts
 
@@ -46,7 +46,8 @@ Glass is for controls that float over content: the bars, hashtag chips, the sear
 - **Journal:** title first, read time in the byline, no picture needed.
 - **Life:** picture first, the title in bold at the start of the caption.
 - Pictures are framed between 4:5 and 1.91:1, set by the first one. Swipe or use the arrows; double-tap to like.
-- Hashtag chips combine with "or": `#journal` and `#film` shows both. The choice is kept in the address (`/?tag=journal&tag=film`).
+- The feed filter is All, Work and Journal, in plain words. Hashtags live only on posts; tapping one filters the feed to it and adds a chip that clears it. The choice is kept in the address (`/?tag=journal`).
+- The pinned post (the welcome) leads with its title when it has no picture.
 
 ## Interaction
 

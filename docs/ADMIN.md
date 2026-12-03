@@ -26,7 +26,7 @@ Only confirmed accounts whose email is listed in `private.admin_emails` can read
 - **Draft, live or scheduled.** Unticked "Published" keeps a draft. Ticked with a date in the future schedules it: the post appears in the feed by itself at that time. Ticked with today's date puts it live now.
 - **Pinned.** Pinned posts stay at the top of the feed. With more than one, set their order with the arrows on the Posts list.
 - **Pictures.** The first picture sets the frame in the feed (between 4:5 and 1.91:1, like Instagram). Add a description to each for people who can't see it. Use "Earlier" and "Later" to reorder.
-- **Hashtags.** Type and press Enter, a comma or a space. "Product design" becomes #productdesign. They become filter chips on the feed and highlights on the profile.
+- **Hashtags.** Type and press Enter, a comma or a space. "Product design" becomes #productdesign. They show on the post; tapping one filters the feed to it.
 - **Opens.** Leave empty and the post opens its own page. Point it at another page (like `/studio/aspect-ratio/`) and the card opens that page instead.
 
 Images and video upload to the public `media` storage bucket (50 MB per file).

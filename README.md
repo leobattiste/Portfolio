@@ -30,7 +30,7 @@ The output is `dist/`: the feed (`/`), DM (`/dm/`), Profile (`/profile/`), one p
 - `src/content-model.mjs`: the post shape shared by the build, the site and the admin, plus sorting and hashtag filtering.
 - `src/components/Layout.tsx`: the shell. Top bar, the glass tab bar, the refraction filter and the toast.
 - `src/components/Feed.tsx`: post cards, the picture carousel, likes, sharing, the All / Work / Journal filter and grid tiles.
-- `src/components/PostPage.tsx`, `Explore.tsx`, `Messages.tsx` (DM), `Profile.tsx`: the other pages.
+- `src/components/PostPage.tsx`, `Messages.tsx` (DM), `Profile.tsx`: the other pages.
 - `src/components/Experiments.tsx`: the Aspect ratio experiment at `/studio/aspect-ratio/`. Its springs come from `src/lib/spring.ts`.
 - `src/styles.css`: tokens, type, prose and forms. `src/components/social.css`: the glass shell and the feed.
 - `src/lib`: content loading, likes and sharing, and the small write calls to Supabase.
