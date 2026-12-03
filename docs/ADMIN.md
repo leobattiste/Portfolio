@@ -16,7 +16,7 @@ Only confirmed accounts whose email is listed in `private.admin_emails` can read
 | Section | Edits | Stored in |
 | --- | --- | --- |
 | Posts | Everything in the feed. A post is Work (a case study with project details), Journal (writing) or Life (photos, video, hobbies). Each has pictures or video, a title, a caption, hashtags, an optional long body, a date, and can be pinned. The composer shows a preview of the card as it will look in the feed. | `posts` |
-| Playground | The Aspect ratio experiment's opening lines, notes, and each ratio's name, movie, fun fact and essay | `site_content` (`playground`) |
+| Aspect ratio | The experiment's opening lines, notes, and each ratio's name, movie, fun fact and essay | `site_content` (`playground`) |
 | Profile | Opening statement, portrait, bio, "What I do", and the hashtags shown as highlights | `site_content` (`about`) |
 | Inbox | Messages sent from the DM page | `messages` |
 | Insights | Page views, visits, top pages, most viewed and most liked posts, sources | `page_views` via `insights()`, `posts.likes` |
@@ -27,7 +27,7 @@ Only confirmed accounts whose email is listed in `private.admin_emails` can read
 - **Pinned.** Pinned posts stay at the top of the feed. With more than one, set their order with the arrows on the Posts list.
 - **Pictures.** The first picture sets the frame in the feed (between 4:5 and 1.91:1, like Instagram). Add a description to each for people who can't see it. Use "Earlier" and "Later" to reorder.
 - **Hashtags.** Type and press Enter, a comma or a space. "Product design" becomes #productdesign. They become filter chips on the feed and highlights on the profile.
-- **Opens.** Leave empty and the post opens its own page. Point it at another page (like `/playground/aspect-ratio/`) and the card opens that page instead.
+- **Opens.** Leave empty and the post opens its own page. Point it at another page (like `/studio/aspect-ratio/`) and the card opens that page instead.
 
 Images and video upload to the public `media` storage bucket (50 MB per file).
 

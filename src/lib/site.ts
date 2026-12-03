@@ -125,7 +125,7 @@ export function getPage(path: string, content: Content = initial) {
       description: `Send ${site.name} a message. Replies come by email.`,
     },
     "/profile/": { title: `Profile | ${site.name}`, description: site.bio },
-    "/playground/aspect-ratio/": {
+    "/studio/aspect-ratio/": {
       title: `${content.playground.aspect.cardTitle} | ${site.name}`,
       description: content.playground.aspect.description,
     },

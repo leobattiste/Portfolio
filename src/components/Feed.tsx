@@ -426,9 +426,9 @@ export function Feed() {
     if (top !== undefined && top < 0)
       window.scrollBy({ top: top - 120, behavior: "smooth" });
   }
-  const go = (tag: string) => (e: MouseEvent) => {
+  const go = (tags: string[]) => (e: MouseEvent) => {
     e.preventDefault();
-    pick(tag);
+    update(tags);
     document.querySelector(".tagbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const shown = posts.filter((p) => matches(p, chosen));
@@ -447,18 +447,14 @@ export function Feed() {
         </p>
         <p>
           Explore my{" "}
-          <a href={href("/?tag=work")} onClick={go("work")}>
-            work
+          <a href={href("/?tag=work&tag=playground")} onClick={go(["work", "playground"])}>
+            studio
           </a>
-          , read what’s on my mind in the{" "}
-          <a href={href("/?tag=journal")} onClick={go("journal")}>
+          , or read what’s on my mind in the{" "}
+          <a href={href("/?tag=journal")} onClick={go(["journal"])}>
             journal
           </a>
-          , or visit the{" "}
-          <a href={href("/?tag=playground")} onClick={go("playground")}>
-            playground
-          </a>{" "}
-          for personal projects and creative explorations.
+          .
         </p>
       </section>
       <TagBar posts={posts} chosen={chosen} onToggle={toggle} onClear={() => update([])} />

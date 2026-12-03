@@ -118,7 +118,7 @@ const routes = [
   "/search/",
   "/dm/",
   "/profile/",
-  "/playground/aspect-ratio/",
+  "/studio/aspect-ratio/",
   "/privacy/",
   "/terms/",
   ...postRoutes,

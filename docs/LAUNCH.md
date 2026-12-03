@@ -16,6 +16,8 @@ In repository Settings → Pages, choose GitHub Actions as the build source. In 
 
 Import the repository with its root directory left at the repository root. The tracked `vercel.json` installs the locked pnpm dependencies, runs `pnpm run build`, and serves `dist/`. Node.js is pinned to `22.x` in `package.json`, matching GitHub Actions. The site does not generate a `public/` directory.
 
+The site is a feed now. Vercel sends permanent redirects from the older addresses: `/studio/`, `/work/` and `/playground/` open the feed filtered to work and experiments, `/journal/` to journal posts, `/about/` to `/profile/`, `/contact/` to `/dm/`, and every project or entry address (`/studio/pheelm/`, `/work/pheelm/`, `/journal/…`) to its post at `/p/…/`. The Aspect ratio experiment stays at `/studio/aspect-ratio/`. Static hosts serve their normal 404 page for old addresses.
+
 With Vercel's Git integration, pushing to `main` builds a production deployment; other branches receive preview deployments. Set `SITE_ORIGIN` to the final HTTPS portfolio origin for canonical URLs, social metadata, RSS, and the sitemap. Leave `BASE_PATH` unset for a Vercel root-domain deployment.
 
 ## Domain

@@ -130,7 +130,12 @@ test("Feed filters, likes, theme, the Aspect ratio experiment and DM work togeth
     assert.equal(document.documentElement.dataset.theme, "dark");
     assert.equal(localStorage.getItem("leo-appearance"), "dark");
     const buttonNamed = (name) => [...document.querySelectorAll("button")].find(b => b.textContent.trim() === name);
-    await render("/playground/aspect-ratio/");
+    await render("/studio/aspect-ratio/");
+    assert.equal(
+      document.querySelector('.tab[href="/"]').getAttribute("aria-current"),
+      "page",
+      "the experiment belongs to the feed",
+    );
     const frame = () => document.querySelector(".ratio-frame");
     await click(buttonNamed("Standard"));
     assert.equal(document.querySelector("[data-ratio]").textContent, "1.33 : 1");

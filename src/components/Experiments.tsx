@@ -29,14 +29,12 @@ const lines = (text: string) =>
   ));
 
 export function ExperimentPage({
-  number,
   title,
   lead,
   meta,
   notes,
   children,
 }: {
-  number: string;
   title: string;
   lead: string;
   meta: string;
@@ -52,7 +50,7 @@ export function ExperimentPage({
             <p className="statement secondary">{lines(lead)}</p>
           </div>
           <span className="label">
-            Experiment {number} / {meta}
+            {meta}
           </span>
         </div>
       </Intro>
@@ -127,7 +125,6 @@ export function AspectRatio() {
   }
   return (
     <ExperimentPage
-      number="001"
       title={aspect.cardTitle}
       lead={aspect.lead}
       meta={`${ratios.length} ratios`}
@@ -220,7 +217,7 @@ export function AspectRatio() {
   );
 }
 
-/* Previews for the Playground index -------------------------------- */
+/* The preview shown on the experiment's post in the feed ----------- */
 
 export function AspectRatioArt() {
   return (

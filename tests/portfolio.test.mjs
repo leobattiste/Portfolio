@@ -51,7 +51,7 @@ test('sitemap includes real pages and excludes drafts',async()=>{
  const sitemap=await readFile(new URL('sitemap.xml',out),'utf8');
  assert.ok(sitemap.includes('/p/pheelm/'));assert.ok(!sitemap.includes('designing-pheelm'));
  assert.ok(sitemap.includes('/p/art-of-simplicity/'));assert.ok(!sitemap.includes('toolbox'));
- for(const page of ['/dm/','/profile/','/search/','/terms/','/playground/aspect-ratio/'])assert.ok(sitemap.includes(page),page);
+ for(const page of ['/dm/','/profile/','/search/','/terms/','/studio/aspect-ratio/'])assert.ok(sitemap.includes(page),page);
  assert.ok(!sitemap.includes('/p/aspect-ratio/'),'a post that opens another page has no page of its own');
  await assert.rejects(()=>readFile(new URL('feed.xml',out)));
 });
@@ -82,7 +82,13 @@ test('old addresses redirect to the new ones',async()=>{
  assert.equal(to['/work/:slug/'],'/p/:slug/');assert.equal(to['/journal/:slug'],'/p/:slug/');
  assert.equal(to['/about/'],'/profile/');assert.equal(to['/contact'],'/dm/');
  assert.equal(to['/work/'],'/?tag=work');assert.equal(to['/playground/'],'/?tag=playground');
- assert.ok(!to['/playground/aspect-ratio/'],'the experiment keeps its address');
+ assert.ok(!to['/studio/aspect-ratio/'],'the experiment keeps its address');
+ assert.equal(to['/studio/'],'/?tag=work&tag=playground');assert.equal(to['/playground/aspect-ratio/'],'/studio/aspect-ratio/');
+ // Studio items moved to posts, but the experiment's own address must not be caught.
+ const item=Object.keys(to).find(k=>k.startsWith('/studio/:slug(')&&k.endsWith('/'));
+ assert.equal(to[item],'/p/:slug/');
+ const pattern=new RegExp('^/studio/'+item.slice('/studio/:slug'.length).replace(/\/$/,'')+'/?$');
+ assert.ok(pattern.test('/studio/pheelm/'));assert.ok(!pattern.test('/studio/aspect-ratio/'));
 });
 test('content keeps its shape between the database and the site',()=>{
  const row={slug:'x',kind:'work',title:'X',caption:'c',body:'<p>Hi</p>',media:[{src:'a.png',alt:'A',width:1200,height:630}],tags:['film'],details:{role:'r'},pinned:true,sort:2,published:true,published_at:'2026-03-04T12:00:00Z'};
@@ -98,7 +104,7 @@ test('the feed puts pinned posts first and filters by kind or hashtag',()=>{
  assert.deepEqual(order,['pin-a','pin-b','new','old']);
  const work=p('w','2026-01-01',{kind:'work',tags:['ios']});
  assert.ok(matches(work,[]));assert.ok(matches(work,['work']));assert.ok(matches(work,['film','ios']));assert.ok(!matches(work,['journal']));
- assert.equal(postPath(work),'/p/w/');assert.equal(postPath(p('a','2026-01-01',{details:{link:'/playground/aspect-ratio/'}})),'/playground/aspect-ratio/');
+ assert.equal(postPath(work),'/p/w/');assert.equal(postPath(p('a','2026-01-01',{details:{link:'/studio/aspect-ratio/'}})),'/studio/aspect-ratio/');
 });
 test('the admin is built but kept out of search and the sitemap',async()=>{
  const admin=await readFile(new URL('admin/index.html',out),'utf8');assert.ok(admin.includes('noindex'));
@@ -112,4 +118,10 @@ test('saved Playground text replaces the defaults field by field',()=>{
  assert.equal(merged.aspect.ratios.length,defaultPlayground.aspect.ratios.length,'ratios cannot be added or removed');
  const scope=merged.aspect.ratios.find(r=>r.value===2.39);
  assert.equal(scope.film,'Dune');assert.deepEqual(scope.essay,['One','Two']);assert.equal(scope.name,'Scope');
+});
+test('legacy Playground headings become Studio while saved experiment text survives',()=>{
+ const merged=mergePlayground(defaultPlayground,{title:'Playground',aspect:{cardTitle:'Framing'}});
+ assert.equal(merged.title,'Studio');
+ assert.equal(merged.aspect.cardTitle,'Framing');
+ assert.equal(mergePlayground(defaultPlayground,{title:'My studio'}).title,'My studio');
 });

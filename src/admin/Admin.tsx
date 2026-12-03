@@ -24,12 +24,17 @@ const views = [
   { id: "inbox", label: "Inbox" },
   { id: "insights", label: "Insights" },
   { id: "posts", label: "Posts" },
-  { id: "playground", label: "Playground" },
+  { id: "playground", label: "Aspect ratio" },
   { id: "about", label: "Profile" },
 ] as const;
 
-const readHash = () =>
-  location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+const readHash = () => {
+  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  // Saved links from before the feed still open the right editor.
+  if (["work", "journal"].includes(parts[0])) return ["posts"];
+  if (parts[0] === "studio") return parts[1] === "aspect-ratio" ? ["playground"] : ["posts"];
+  return parts;
+};
 function useHash() {
   const [parts, setParts] = useState<string[]>(readHash);
   useEffect(() => {
@@ -877,7 +882,7 @@ function PostEditor({ id }: { id: string }) {
               onChange={(e) => set({ slug: e.target.value })}
             />
           </Field>
-          <Field label="Opens" hint="Leave empty to open the post. Or point it at a page, like /playground/aspect-ratio/">
+          <Field label="Opens" hint="Leave empty to open the post. Or point it at a page, like /studio/aspect-ratio/">
             {detail("link", "/p/…/")}
           </Field>
         </div>
@@ -969,7 +974,7 @@ function AboutEditor() {
   );
 }
 
-/* Playground: the index and each experiment's words --------------------- */
+/* Aspect ratio: the experiment's words. Its card in the feed is a post. */
 function PlaygroundEditor() {
   const base = initial.playground;
   const [row, setRow] = useState<typeof base | null>(null);
@@ -983,7 +988,6 @@ function PlaygroundEditor() {
       .then(({ data }) => setRow(mergePlayground(base, data?.value)));
   }, [base]);
   if (!row) return <p className="muted">Loading</p>;
-  const setTop = (patch: Partial<typeof base>) => setRow({ ...row, ...patch });
   const setAspect = (patch: Partial<typeof base.aspect>) =>
     setRow({ ...row, aspect: { ...row.aspect, ...patch } });
   const setRatio = (value: number, patch: Partial<(typeof base.aspect.ratios)[number]>) =>
@@ -1000,7 +1004,7 @@ function PlaygroundEditor() {
     setNote(error ? problem(error) : "Saved and live on the site.");
   }
   async function reset() {
-    if (!confirm("Go back to the original Playground text?")) return;
+    if (!confirm("Go back to the original Aspect ratio text?")) return;
     setBusy(true);
     const { error } = await db.from("site_content").delete().eq("key", "playground");
     setBusy(false);
@@ -1012,37 +1016,14 @@ function PlaygroundEditor() {
   }
   return (
     <>
-      <h1 className="sr-only">Edit the Playground</h1>
-      <section className="admin-section">
-        <h2 className="label">Playground page</h2>
-        <input
-          className="statement title-input"
-          value={row.title}
-          aria-label="Page title"
-          onChange={(e) => setTop({ title: e.target.value })}
-        />
-        <div className="facts">
-          <Field label="Search summary" hint="What search results and link previews show">
-            <input
-              value={row.description}
-              onChange={(e) => setTop({ description: e.target.value })}
-            />
-          </Field>
-        </div>
-      </section>
+      <h1 className="sr-only">Edit the Aspect ratio experiment</h1>
       <section className="admin-section">
         <h2 className="label">Aspect ratio</h2>
         <div className="facts">
-          <Field label="Name" hint="Also the experiment’s page title">
+          <Field label="Name" hint="The experiment’s page title">
             <input
               value={row.aspect.cardTitle}
               onChange={(e) => setAspect({ cardTitle: e.target.value })}
-            />
-          </Field>
-          <Field label="Card text" hint="Shown on the Playground page">
-            <input
-              value={row.aspect.cardBlurb}
-              onChange={(e) => setAspect({ cardBlurb: e.target.value })}
             />
           </Field>
           <Field label="Search summary">
@@ -1250,7 +1231,7 @@ function Insights() {
           "/profile/": "Profile",
           "/privacy/": "Privacy",
           "/terms/": "Terms",
-          "/playground/aspect-ratio/": "Aspect ratio",
+          "/studio/aspect-ratio/": "Aspect ratio",
         };
         for (const p of data || []) map[p.details?.link || `/p/${p.slug}/`] = rowTitle(p);
         setTitles(map);

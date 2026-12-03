@@ -1,7 +1,7 @@
 /* The feed: a glass shell around one column of posts ---------------- */
 :root {
   --column: 40rem;
-  --gutter: clamp(0.75rem, 3.5vw, 1.25rem);
+  --gutter: 20px;
   --card: #ffffff;
   --card-line: var(--mist);
   --glass-bg: rgb(255 255 255 / 0.68);
@@ -113,12 +113,12 @@
   min-height: auto;
   display: block;
 }
-/* Long-form pages (the experiment, legal pages) keep the wide label rail. */
+/* Long-form pages (the experiment, legal pages) use the full width. */
 .app .page:has(> .row, > * > .row, > .lab) {
-  max-width: 62rem;
+  max-width: none;
 }
 .app:has(.page > .row, .page > * > .row) .topbar-inner {
-  max-width: 62rem;
+  max-width: none;
 }
 
 .topbar {

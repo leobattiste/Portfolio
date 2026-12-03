@@ -6,6 +6,16 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "redirects": [
     {
+      "source": "/studio",
+      "destination": "/?tag=work&tag=playground",
+      "permanent": true
+    },
+    {
+      "source": "/studio/",
+      "destination": "/?tag=work&tag=playground",
+      "permanent": true
+    },
+    {
       "source": "/work",
       "destination": "/?tag=work",
       "permanent": true
@@ -56,6 +66,16 @@
       "permanent": true
     },
     {
+      "source": "/playground/aspect-ratio",
+      "destination": "/studio/aspect-ratio/",
+      "permanent": true
+    },
+    {
+      "source": "/playground/aspect-ratio/",
+      "destination": "/studio/aspect-ratio/",
+      "permanent": true
+    },
+    {
       "source": "/work/:slug",
       "destination": "/p/:slug/",
       "permanent": true
@@ -72,6 +92,16 @@
     },
     {
       "source": "/journal/:slug/",
+      "destination": "/p/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/studio/:slug((?!aspect-ratio)[^/]+)",
+      "destination": "/p/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/studio/:slug((?!aspect-ratio)[^/]+)/",
       "destination": "/p/:slug/",
       "permanent": true
     }

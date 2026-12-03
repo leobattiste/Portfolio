@@ -40,7 +40,7 @@ function Site({ path }: { path: string }) {
   else if (path === "/search/") page = <Explore />;
   else if (path === "/dm/") page = <Messages />;
   else if (path === "/profile/") page = <Profile />;
-  else if (path === "/playground/aspect-ratio/") page = <AspectRatio />;
+  else if (path === "/studio/aspect-ratio/") page = <AspectRatio />;
   else if (path === "/privacy/") page = <Privacy />;
   else if (path === "/terms/") page = <Terms />;
   else if (post) page = <PostPage post={post} />;

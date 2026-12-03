@@ -21,7 +21,7 @@ pnpm run check
 python3 scripts/check-built.py
 ```
 
-The output is `dist/`: the feed (`/`), Explore (`/search/`), DM (`/dm/`), Profile (`/profile/`), one page per post (`/p/<slug>/`), the Aspect ratio experiment, metadata, sitemap and 404 page. Vercel installs with pnpm, serves `dist`, and redirects the old `/work/`, `/journal/`, `/about/`, `/contact/` and `/playground/` addresses (see `vercel.json`).
+The output is `dist/`: the feed (`/`), Explore (`/search/`), DM (`/dm/`), Profile (`/profile/`), one page per post (`/p/<slug>/`), the Aspect ratio experiment, metadata, sitemap and 404 page. Vercel installs with pnpm, serves `dist`, and redirects the old `/studio/`, `/work/`, `/journal/`, `/about/`, `/contact/` and `/playground/` addresses (see `vercel.json`).
 
 ## Content and source
 
@@ -31,10 +31,10 @@ The output is `dist/`: the feed (`/`), Explore (`/search/`), DM (`/dm/`), Profil
 - `src/components/Layout.tsx`: the shell. Top bar, the glass tab bar, the refraction filter and the toast.
 - `src/components/Feed.tsx`: post cards, the picture carousel, likes, sharing, hashtag chips and grid tiles.
 - `src/components/PostPage.tsx`, `Explore.tsx`, `Messages.tsx` (DM), `Profile.tsx`: the other pages.
-- `src/components/Experiments.tsx`: the Aspect ratio experiment at `/playground/aspect-ratio/`. Its springs come from `src/lib/spring.ts`.
+- `src/components/Experiments.tsx`: the Aspect ratio experiment at `/studio/aspect-ratio/`. Its springs come from `src/lib/spring.ts`.
 - `src/styles.css`: tokens, type, prose and forms. `src/components/social.css`: the glass shell and the feed.
 - `src/lib`: content loading, likes and sharing, and the small write calls to Supabase.
-- `src/admin`: the admin at `/admin/` (posts, inbox, insights, profile, playground text).
+- `src/admin`: the admin at `/admin/` (posts, inbox, insights, profile, Aspect ratio text).
 - `scripts/build.mjs`: validation, React prerendering, sitemap, and static output.
 
 See [Admin guide](docs/ADMIN.md), [Design system](docs/DESIGN-SYSTEM.md), [Content guide](docs/CONTENT.md), and [Hosting guide](docs/LAUNCH.md).
