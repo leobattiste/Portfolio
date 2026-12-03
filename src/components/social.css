@@ -1435,3 +1435,14 @@
 .post-byline > a {
   justify-self: start;
 }
+
+/* While a page switch animates, browsers fade between pictures of the two
+   pages, and those pictures leave out the frosted blur. Glass would flash see-
+   through, so it turns solid for that moment (set by the script in <head>). */
+:root[data-vt] .glass,
+:root[data-vt][data-refract] .glass-lens,
+:root[data-vt][data-refract][data-theme] .glass-lens {
+  background: var(--card);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

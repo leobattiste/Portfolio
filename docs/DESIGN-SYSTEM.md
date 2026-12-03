@@ -82,3 +82,7 @@ The settings page, a page with a top back button (it returns to the page you cam
 | Double-tap to like | On | Off stops the double-tap heart on pictures; the heart button still works |
 
 A small script in the page head (`index.html` and `scripts/build.mjs`) reads the saved choices before first paint so there is no flash. Privacy and Terms are linked from the Legal group at the bottom of Settings and have their own back buttons.
+
+## Glass during page switches
+
+Page-to-page transitions fade between pictures of the old and new page, and those pictures leave out backdrop blur, so the tab bar would flash see-through. The script in `<head>` sets `data-vt` on `<html>` from `pageswap` (old page) and `pagereveal` (new page) until the transition finishes, and every `.glass` surface is solid (`--card`) while it's set.
