@@ -34,10 +34,9 @@ import {
   BookOpen01Icon,
   Camera01Icon,
   Video01Icon,
-  ArrowDown01Icon,
   FilterHorizontalIcon,
-  Tag01Icon,
-  Sorting05Icon,
+  HashtagIcon,
+  ArrowUpDownIcon,
   Search01Icon,
   Tick02Icon,
   Image01Icon,
@@ -418,9 +417,7 @@ function Menu({
         data-active={active ? "" : undefined}
         onClick={() => onOpen(!open)}
       >
-        <Icon icon={icon} size={18} />
-        <span className="menu-value">{value}</span>
-        <Icon icon={ArrowDown01Icon} size={14} stroke={2} className="menu-caret" />
+        <Icon icon={icon} size={20} />
       </button>
       {open ? (
         <div className="menu-pop glass" id={`menu-${id}`}>
@@ -511,7 +508,7 @@ function Toolbar({
         </Menu>
         <Menu
           id="tag"
-          icon={Tag01Icon}
+          icon={HashtagIcon}
           label="Hashtag"
           value={view.tag ? `#${view.tag}` : "All"}
           active={!!view.tag}
@@ -548,7 +545,7 @@ function Toolbar({
         </Menu>
         <Menu
           id="sort"
-          icon={Sorting05Icon}
+          icon={ArrowUpDownIcon}
           label="Sort by"
           value={orders[view.order]}
           active={view.order !== "newest"}

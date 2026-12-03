@@ -107,7 +107,7 @@ test("Feed filters, likes and the contact page work together", async () => {
     assert.deepEqual(
       [...document.querySelectorAll(".menu-button")].map((b) => b.getAttribute("aria-label")),
       ["Show: All", "Hashtag: All", "Sort by: Newest"],
-      "three menus, each an icon and its value",
+      "three icon menus that name their value",
     );
 
     // Type: pick a kind from the menu; the button then says it.
@@ -123,7 +123,7 @@ test("Feed filters, likes and the contact page work together", async () => {
     await click(menu("Show"));
     await click(option("Projects"));
     assert.ok(posts().every((p) => p.classList.contains("post-work")));
-    assert.equal(menu("Show").textContent.trim(), "Projects");
+    assert.equal(menu("Show").getAttribute("aria-label"), "Show: Projects");
     await click(menu("Show"));
     await click(option("All"));
     assert.equal(location.search, "");
@@ -142,7 +142,7 @@ test("Feed filters, likes and the contact page work together", async () => {
     await click(option("#film"));
     assert.equal(posts().length, 1);
     assert.equal(new URL(location.href).searchParams.get("tag"), "film");
-    assert.equal(menu("Hashtag").textContent.trim(), "#film");
+    assert.equal(menu("Hashtag").getAttribute("aria-label"), "Hashtag: #film");
     const allTagsAgain = async () => {
       await click(menu("Hashtag"));
       await click(option("All"));
