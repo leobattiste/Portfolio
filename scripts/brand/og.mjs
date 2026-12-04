@@ -1,5 +1,5 @@
 /* Draws the link preview image (src/assets/og.png, 1200×630): Leo's name next
-   to his photo, with the site's glass tab bar floating over it. Uses the site's real font, colors, icons and photos.
+   to his photo in black and white. Uses the site's real font, colors, icons and photos.
    Run from the repo root: node scripts/brand/og.mjs */
 import { createRequire } from "node:module";
 import { readFile, writeFile } from "node:fs/promises";
@@ -41,17 +41,10 @@ h1 { font-size: 104px; font-weight: 750; letter-spacing: -0.05em; line-height: 0
 .url { position: absolute; left: 80px; bottom: 64px;
   font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
 
-/* Leo's photo, with the site's glass tab bar floating over it. */
+/* Leo's photo, in black and white. */
 .photo { position: absolute; right: 80px; top: 64px; width: 400px; height: 502px;
-  border-radius: 32px; overflow: hidden; }
-.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
-.bar { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
-  width: 280px; height: 74px; padding: 6px; display: flex; border-radius: 999px;
-  background: rgb(255 255 255 / 0.55); backdrop-filter: blur(16px) saturate(1.6);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6) inset, 0 16px 40px -12px rgb(23 24 28 / 0.4); color: #17181c; }
-.tab { flex: 1; display: grid; place-items: center; border-radius: 999px; }
-.tab.on { background: rgb(255 255 255 / 0.75); }
-.tab img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+  border-radius: 32px; overflow: hidden; box-shadow: 0 0 0 1px #e4e5e9; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; filter: grayscale(1) contrast(1.05); }
 </style></head><body>
 <div class="left">
   <h1>${site.name}</h1>
@@ -60,11 +53,6 @@ h1 { font-size: 104px; font-weight: 750; letter-spacing: -0.05em; line-height: 0
 <p class="url">leobattiste.com</p>
 <div class="photo">
   <img src="${file("src/assets/portrait.jpg")}">
-  <nav class="bar">
-    <div class="tab on">${icon("Home01Icon", 28)}</div>
-    <div class="tab">${icon("BubbleChatIcon", 28)}</div>
-    <div class="tab"><img src="${file("src/assets/portrait.jpg")}"></div>
-  </nav>
 </div>
 </body></html>`;
 

@@ -108,4 +108,4 @@ Motion answers something the visitor did; nothing animates on its own on page lo
 ## Icons and share image
 
 - **Favicon:** Leo's initials in Schibsted Grotesk Bold on an ink tile. The SVG flips to a light tile in dark browser tabs. `favicon.ico` (16/32/48) covers browsers and crawlers that don't take SVG; `apple-touch-icon.png` is the square 180px version (iOS rounds it). Regenerate with `python3 scripts/brand/favicon.py` (the letters are outlined by `scripts/brand/glyphs.py`, so the icon needs no web font).
-- **Share image (`og.png`, 1200×630):** Leo's name, role and address beside his photo, with the site's glass tab bar floating over the bottom of the photo. No post previews. Drawn from the site's real font, colors, icons and photo by `node scripts/brand/og.mjs` (needs Playwright on the machine). Posts with their own cover still use that cover.
+- **Share image (`og.png`, 1200×630):** Leo's name, role and address beside his photo in black and white. No tab bar, no post previews. Drawn from the site's real font, colors, icons and photo by `node scripts/brand/og.mjs` (needs Playwright on the machine). Posts with their own cover still use that cover.
