@@ -345,7 +345,8 @@ export function Media({
 export function Actions({ post, open }: { post: Post; open?: string }) {
   const { liked, toggle } = useLike(post);
   const [feedback, setFeedback] = useState(false);
-  const label = open ? openLabel(post) : "";
+  // The welcome post is only a note; it has nothing to open.
+  const label = open && post.slug !== "welcome" ? openLabel(post) : "";
   const closeFeedback = useCallback(() => setFeedback(false), []);
   return (
     <div className="actions">
@@ -377,9 +378,8 @@ export function Actions({ post, open }: { post: Post; open?: string }) {
       </button>
       {feedback ? <FeedbackSheet post={post} onClose={closeFeedback} /> : null}
       {open && label ? (
-        <a className="pill" href={open}>
-          {label}
-          <span className="sr-only">: {postTitle(post)}</span>
+        <a className="action open" href={open} aria-label={`${label}: ${postTitle(post)}`}>
+          <Icon icon={ArrowRight01Icon} size={24} />
         </a>
       ) : null}
     </div>
