@@ -11,6 +11,8 @@
   --heart: #ff3048;
   --bar: 3.5rem;
   --bar-gap: calc(0.875rem + env(safe-area-inset-bottom));
+  /* Space between the last thing on a page and the top of the bar. */
+  --bar-clear: 1.25rem;
 }
 :root[data-theme="dark"] {
   --card: #1a1b1f;
@@ -111,7 +113,7 @@
   margin-inline: auto;
   padding-inline: var(--gutter);
   padding-top: calc(1rem + env(safe-area-inset-top));
-  padding-bottom: calc(var(--bar) + var(--bar-gap) + 2.5rem);
+  padding-bottom: calc(var(--bar) + var(--bar-gap) + var(--bar-clear));
   min-height: auto;
   display: block;
 }
@@ -217,7 +219,7 @@
 .toast-region {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--bar) + var(--bar-gap) + 10px);
+  bottom: calc(var(--bar) + var(--bar-gap) + var(--bar-clear));
   padding-bottom: 0;
   z-index: 60;
   transform: translateX(-50%);
@@ -881,8 +883,8 @@
 .dm {
   display: flex;
   flex-direction: column;
-  min-height: calc(100dvh - 1rem - env(safe-area-inset-top) - var(--bar) - var(--bar-gap) - 10px);
-  margin-bottom: -2.5rem;
+  min-height: calc(100dvh - 1rem - env(safe-area-inset-top) - var(--bar) - var(--bar-gap) - var(--bar-clear));
+  margin-bottom: calc(-1 * var(--bar-clear));
 }
 .dm-head {
   display: flex;
@@ -1011,7 +1013,7 @@
 }
 .dm-dock {
   position: sticky;
-  bottom: calc(var(--bar) + var(--bar-gap) + 10px);
+  bottom: calc(var(--bar) + var(--bar-gap) + var(--bar-clear));
   display: grid;
   gap: 0.5rem;
   padding-top: 0.5rem;
@@ -1123,17 +1125,6 @@
 }
 /* An iOS segmented control */
 
-.profile-foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin-top: 2.5rem;
-  font-size: 0.8125rem;
-  color: var(--graphite);
-}
-.profile-foot a:hover {
-  color: var(--ink);
-}
 
 .not-found {
   padding-top: 2rem;

@@ -247,11 +247,6 @@ export function Settings() {
         </a>
       </Group>
 
-      <footer className="profile-foot">
-        <span>
-          © {site.updated.slice(0, 4)} {site.name}
-        </span>
-      </footer>
     </div>
   );
 }
