@@ -1,5 +1,4 @@
-"""Draws the favicon: Leo's initials on an ink tile, with a marigold dot in
-the corner like an unread badge (the site is styled as a social app).
+"""Draws the favicon: Leo's initials on an ink tile.
 Writes src/assets/favicon.svg. Run from the repo root:
   python3 scripts/brand/favicon.py
 """
@@ -8,17 +7,16 @@ out = subprocess.run(["python3", "scripts/brand/glyphs.py", "LB", "760"], captur
 x0, y0, x1, y1 = [float(v) for v in re.findall(r"-?[\d.]+", out[0])[1:]]
 path = out[1]
 size = 64
-scale = 35 / (x1 - x0)          # letters 35 of 64 wide
+scale = 38 / (x1 - x0)          # letters 38 of 64 wide
 w, h = (x1 - x0) * scale, (y1 - y0) * scale
 tx = (size - w) / 2 - x0 * scale
-ty = (size + h) / 2 + 1          # baseline, nudged 1 down to sit optically centred
+ty = (size + h) / 2               # baseline, centred
 # Round the outline numbers to keep the file small.
 path = re.sub(r"-?\d+\.\d+", lambda m: f"{float(m.group()):.0f}", path)
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}">
 <style>.tile{{fill:#17181c}}.ink{{fill:#fafafb}}@media (prefers-color-scheme:dark){{.tile{{fill:#ecedef}}.ink{{fill:#17181c}}}}</style>
 <rect class="tile" width="{size}" height="{size}" rx="16"/>
 <path class="ink" transform="translate({tx:.2f} {ty:.2f}) scale({scale:.5f})" d="{path}"/>
-<circle cx="51.5" cy="12.5" r="7" fill="#ffc233"/>
 </svg>
 '''
 open("src/assets/favicon.svg", "w").write(svg)
