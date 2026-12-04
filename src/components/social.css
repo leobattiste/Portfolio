@@ -949,7 +949,9 @@
   max-width: min(78%, 26rem);
   padding: 0.55rem 0.9rem;
   border-radius: 1.25rem;
-  background: var(--wash);
+  /* The same fill and border as a card in the feed. */
+  background: var(--card);
+  border: 1px solid var(--card-line);
   font-size: 1rem;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -960,6 +962,7 @@
 }
 .from-you .bubble {
   background: var(--ink);
+  border-color: var(--ink);
   color: var(--paper);
   border-bottom-right-radius: 0.375rem;
 }
