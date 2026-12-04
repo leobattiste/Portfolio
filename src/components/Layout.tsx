@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { site, href, media, useContent } from "@/lib/site";
 import { recordView } from "@/lib/backend";
 import { motionReduced } from "@/lib/settings";
+import { Tour } from "./Tour";
 import {
   Icon,
   Home01Icon,
@@ -176,6 +177,7 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
         </div>
       </nav>
       <Toast />
+      <Tour path={path} />
       <GlassFilter />
     </div>
   );

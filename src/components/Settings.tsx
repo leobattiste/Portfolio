@@ -215,6 +215,13 @@ export function Settings() {
           checked={s.doubleTap}
           onChange={(doubleTap) => set({ doubleTap })}
         />
+        <a className="set-row set-link" href={href("/?tour")}>
+          <span className="set-text">
+            <span className="set-label">Show the tour</span>
+            <span className="set-hint">A quick look at how the site works.</span>
+          </span>
+          <Icon icon={ArrowRight01Icon} size={18} />
+        </a>
       </Group>
 
       <button

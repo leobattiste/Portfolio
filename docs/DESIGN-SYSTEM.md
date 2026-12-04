@@ -100,3 +100,12 @@ Motion answers something the visitor did; nothing animates on its own on page lo
 - **Carousel dots:** the current one stretches into a short bar.
 - **Pressed states:** like and share, menu options, segmented choices and settings rows give slightly when pressed; arrows on settings links nudge right.
 - **Existing:** like pop, double-tap heart burst, menu pop-in, typing dots and message bubbles on Contact.
+
+## First-visit tour
+
+`src/components/Tour.tsx`, mounted in the layout. On a first visit to the feed it waits about a second, then dims the page and walks through four real controls: the feed menus, a post's picture, the chat tab and the profile tab (which leads to Settings). A spotlight glides between them, and a card offers Skip, Back and Next with a step count. It's remembered in this browser (`localStorage["leo-tour"]`), so it shows once. Settings → Interaction → Show the tour, or `/?tour`, plays it again. A step whose control isn't on the page is skipped. Keyboard: focus starts on Next, Tab stays inside the card, arrows move between steps, Escape closes. It doesn't start for automated browsers (`navigator.webdriver`) unless `?tour` is in the address.
+
+## Icons and share image
+
+- **Favicon:** Leo's initials in Schibsted Grotesk Bold on an ink tile, with a marigold dot in the corner like an unread badge. The SVG flips to a light tile in dark browser tabs. `favicon.ico` (16/32/48) covers browsers and crawlers that don't take SVG; `apple-touch-icon.png` is the square 180px version (iOS rounds it). Regenerate with `python3 scripts/brand/favicon.py` (the letters are outlined by `scripts/brand/glyphs.py`, so the icon needs no web font).
+- **Share image (`og.png`, 1200×630):** Leo's name and role beside a slice of the feed: the Pheelm card, the next post peeking below, and the glass tab bar with an unread dot on the chat tab. Drawn from the site's real font, colors, icons and photos by `node scripts/brand/og.mjs` (needs Playwright on the machine). Posts with their own cover still use that cover.

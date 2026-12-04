@@ -64,6 +64,15 @@ test('settings page is built, unlisted, and holds the legal links',async()=>{
  const {clean,defaults}=await import('../src/lib/settings.ts').catch(()=>({}));
  if(clean){assert.deepEqual(clean(null),defaults);assert.equal(clean({theme:'blue',glass:'yes',textSize:'large'}).theme,'system');assert.equal(clean({textSize:'large'}).textSize,'large');}
 });
+test('icons and share image are built and linked',async()=>{
+ const home=await readFile(new URL('index.html',out),'utf8');
+ assert.ok(home.includes('/assets/favicon.ico')&&home.includes('/assets/favicon.svg')&&home.includes('/assets/apple-touch-icon.png'));
+ assert.ok(home.includes('og:image:alt'));
+ const og=await readFile(new URL('assets/og.png',out));
+ assert.equal(og.readUInt32BE(16),1200);assert.equal(og.readUInt32BE(20),630);
+ const ico=await readFile(new URL('assets/favicon.ico',out));assert.equal(ico.readUInt16LE(2),1);
+ const settings=await readFile(new URL('settings/index.html',out),'utf8');assert.ok(settings.includes('href="/?tour"'));
+});
 test('legal pages and post dates are visible',async()=>{
  const privacy=await readFile(new URL('privacy/index.html',out),'utf8');
  const terms=await readFile(new URL('terms/index.html',out),'utf8');
