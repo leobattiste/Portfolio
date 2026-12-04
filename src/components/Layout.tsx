@@ -171,7 +171,7 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
               }}
               aria-label={t.label}
             >
-              {t.icon ? <Icon icon={t.icon} size={24} /> : <Avatar size={24} />}
+              {t.icon ? <Icon icon={t.icon} size={24} /> : <Avatar size={20} />}
             </a>
           ))}
         </div>
