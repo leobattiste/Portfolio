@@ -93,6 +93,12 @@ export function PostPage({ post }: { post: Post }) {
         {post.html ? (
           <div className="prose post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
         ) : null}
+        {/* After a long read, the same actions again, so nobody scrolls back up. */}
+        {post.html ? (
+          <div className="post-actions-end">
+            <Actions post={post} />
+          </div>
+        ) : null}
       </article>
       {more.length ? (
         <section className="related" aria-labelledby="more-heading">

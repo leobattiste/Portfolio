@@ -1832,3 +1832,10 @@
     opacity: 0;
   }
 }
+
+/* The actions again at the end of a post, set off from the text above. */
+.post-actions-end {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--card-line);
+}
