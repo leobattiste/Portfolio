@@ -172,7 +172,11 @@ test("Feed filters, likes and the contact page work together", async () => {
     await click(heart);
     assert.equal(heart.getAttribute("aria-pressed"), "true");
     assert.ok(JSON.parse(localStorage.getItem("leo-likes")).includes("pheelm"));
-    assert.match(heart.getAttribute("aria-label"), /1 like$/);
+    // The count stays private: no number beside the heart.
+    assert.equal(heart.textContent.trim(), "");
+    // Feedback, not comments: the bubble opens a private sheet.
+    const card = heart.closest("article");
+    assert.ok(card.querySelector('[aria-label="Send feedback on this post"]'));
     await click(heart);
     assert.equal(heart.getAttribute("aria-pressed"), "false");
 

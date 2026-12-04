@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -25,9 +26,11 @@ import { useSettings } from "@/lib/settings";
 import { animate } from "@/lib/motion";
 import { arrange, allTags, feedOrders, isMediaKind, kinds } from "../content-model.mjs";
 import { Avatar } from "./Layout";
+import { FeedbackSheet } from "./Feedback";
 import {
   Icon,
   FavouriteIcon,
+  Comment01Icon,
   Share08Icon,
   PinIcon,
   ArrowLeft01Icon,
@@ -340,19 +343,29 @@ export function Media({
 }
 
 export function Actions({ post, open }: { post: Post; open?: string }) {
-  const { liked, count, toggle } = useLike(post);
+  const { liked, toggle } = useLike(post);
+  const [feedback, setFeedback] = useState(false);
   const label = open ? openLabel(post) : "";
+  const closeFeedback = useCallback(() => setFeedback(false), []);
   return (
     <div className="actions">
       <button
         type="button"
         className="action like"
         aria-pressed={liked}
-        aria-label={`Like, ${count} ${count === 1 ? "like" : "likes"}`}
+        aria-label="Like"
         onClick={toggle}
       >
         <Icon icon={FavouriteIcon} size={24} />
-        <span aria-hidden="true">{count || ""}</span>
+      </button>
+      <button
+        type="button"
+        className="action"
+        aria-label="Send feedback on this post"
+        aria-haspopup="dialog"
+        onClick={() => setFeedback(true)}
+      >
+        <Icon icon={Comment01Icon} size={23} />
       </button>
       <button
         type="button"
@@ -362,6 +375,7 @@ export function Actions({ post, open }: { post: Post; open?: string }) {
       >
         <Icon icon={Share08Icon} size={22} />
       </button>
+      {feedback ? <FeedbackSheet post={post} onClose={closeFeedback} /> : null}
       {open && label ? (
         <a className="pill" href={open}>
           {label}

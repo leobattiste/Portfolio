@@ -22,6 +22,7 @@ export function Privacy() {
       <Section label="Messages">
         <div className="prose">
           <p>When you send a message from the Contact page, the name, email address, and message you provide are stored so I can read and respond to you. Please avoid sending sensitive information through this form.</p>
+          <p>Feedback sent from a post works the same way: the text, the post it is about, and an email address if you choose to give one are stored for me to read. Feedback is never shown on the post.</p>
         </div>
       </Section>
       <Section label="Likes">

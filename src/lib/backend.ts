@@ -19,6 +19,8 @@ export async function sendMessage(message: {
   name: string;
   email: string;
   message: string;
+  /** Set when it's feedback on a post: the post's slug. */
+  post?: string;
 }) {
   const response = await send("messages", message);
   if (!response.ok) throw new Error(String(response.status));

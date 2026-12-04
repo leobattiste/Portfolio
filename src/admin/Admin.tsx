@@ -1362,7 +1362,7 @@ function Inbox({ onCount }: { onCount: (n: number) => void }) {
     <>
       <div className="admin-head">
         <h1 className="statement">Inbox</h1>
-        <p className="statement">Messages sent from the contact page.</p>
+        <p className="statement">Messages from the contact page, and feedback sent from posts.</p>
       </div>
       {rows && !rows.length ? (
         <p className="muted">
@@ -1382,19 +1382,34 @@ function Inbox({ onCount }: { onCount: (n: number) => void }) {
               }}
             >
               <span className="line-title">{m.name}</span>
-              <span className="line-note">{m.message}</span>
+              <span className="line-note">
+                {m.post ? `Feedback on /p/${m.post}/ · ` : ""}
+                {m.message}
+              </span>
               <span className="line-end">{when(m.created_at)}</span>
             </button>
             {open === m.id ? (
               <div className="message">
+                {m.post ? (
+                  <p className="muted">
+                    Feedback on{" "}
+                    <a href={`/p/${m.post}/`} target="_blank" rel="noreferrer">
+                      /p/{m.post}/
+                    </a>
+                  </p>
+                ) : null}
                 <p className="message-body">{m.message}</p>
                 <div className="message-end">
-                  <a
-                    className="button"
-                    href={`mailto:${m.email}?subject=${encodeURIComponent("Re: your message")}`}
-                  >
-                    Reply to {m.email}
-                  </a>
+                  {m.email ? (
+                    <a
+                      className="button"
+                      href={`mailto:${m.email}?subject=${encodeURIComponent(m.post ? "Re: your feedback" : "Re: your message")}`}
+                    >
+                      Reply to {m.email}
+                    </a>
+                  ) : (
+                    <span className="muted">No email left, so no reply.</span>
+                  )}
                   <button
                     type="button"
                     className="text-button"

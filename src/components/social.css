@@ -1701,3 +1701,132 @@
 .set-link .set-hint {
   display: block;
 }
+
+/* Feedback on a post: a sheet from the bottom on phones, a panel on wide
+   screens. Private: it goes to Leo's inbox. */
+.feedback {
+  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+.feedback::backdrop {
+  background: rgb(0 0 0 / 0.4);
+  animation: feedback-fade 0.25s var(--ease);
+}
+.feedback[open] .feedback-panel {
+  animation: feedback-up 0.35s var(--ease);
+}
+.feedback-panel {
+  display: grid;
+  gap: 0.875rem;
+  padding: 1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-bottom: 0;
+  border-radius: 1.625rem 1.625rem 0 0;
+}
+.feedback-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.feedback-head h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+}
+.feedback-close {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: -0.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.feedback-close:hover {
+  background: var(--wash);
+}
+.feedback form,
+.feedback-done {
+  display: grid;
+  gap: 0.75rem;
+}
+.feedback-note {
+  color: var(--graphite);
+  font-size: 0.9375rem;
+}
+.feedback-note b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.feedback textarea,
+.feedback input:not(.trap) {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--card-line);
+  border-radius: 1.125rem;
+  background: var(--paper);
+  color: var(--ink);
+  /* 16px or more, or iOS zooms in on focus. */
+  font: inherit;
+  font-size: 1rem;
+  resize: none;
+}
+.feedback textarea:focus-visible,
+.feedback input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -1px;
+}
+.feedback .trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+.feedback .button {
+  justify-self: stretch;
+  justify-content: center;
+}
+.feedback .button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.feedback-error {
+  color: var(--danger, #d33);
+  font-size: 0.9375rem;
+}
+.feedback-done-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+@media (min-width: 40rem) {
+  .feedback {
+    width: min(28rem, calc(100% - 2rem));
+    margin: auto;
+  }
+  .feedback-panel {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--card-line);
+    border-radius: 1.625rem;
+  }
+}
+@keyframes feedback-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@keyframes feedback-fade {
+  from {
+    opacity: 0;
+  }
+}
