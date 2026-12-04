@@ -255,6 +255,7 @@ export function Media({
       <div
         ref={track}
         className="media-track"
+        data-single={items.length === 1 ? "" : undefined}
         onScroll={(e) => {
           const el = e.currentTarget;
           setIndex(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));

@@ -32,6 +32,9 @@
   box-sizing: border-box;
 }
 html {
+  /* No double-tap zoom, and nothing that pans the page sideways. */
+  touch-action: manipulation;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 2rem;
 }

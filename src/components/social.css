@@ -593,7 +593,7 @@
   border-radius: 1.125rem;
   overflow: hidden;
   background: var(--wash);
-  touch-action: pan-x pan-y;
+  touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
   cursor: pointer;
@@ -608,6 +608,11 @@
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
+}
+/* One picture or video: nothing to swipe to, so it never slides sideways. */
+.media-track[data-single] {
+  overflow-x: hidden;
+  touch-action: pan-y;
 }
 .media-track::-webkit-scrollbar {
   display: none;
@@ -624,6 +629,7 @@
   object-fit: cover;
 }
 .slide video {
+  touch-action: manipulation;
   background: #000;
   cursor: auto;
 }
