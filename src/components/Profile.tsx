@@ -13,6 +13,8 @@ const tabs = [
 export function Profile() {
   const { about } = useContent();
   const [tab, setTab] = useState<"bio" | "expertise" | "approach">("bio");
+  // Panels ease in when you switch tabs, not on first load.
+  const [switched, setSwitched] = useState(false);
   // Written areas of expertise, or the older plain list of names.
   const expertise = about.expertise?.filter((e) => e.title.trim()).length
     ? about.expertise.filter((e) => e.title.trim())
@@ -66,7 +68,10 @@ export function Profile() {
             role="tab"
             aria-selected={tab === t.id}
             aria-controls={`panel-${t.id}`}
-            onClick={() => setTab(t.id)}
+            onClick={() => {
+              setSwitched(true);
+              setTab(t.id);
+            }}
           >
             {t.label}
           </button>
@@ -76,7 +81,7 @@ export function Profile() {
         id="panel-bio"
         role="tabpanel"
         aria-labelledby="tab-bio"
-        className="profile-panel"
+        className={switched ? "profile-panel switched" : "profile-panel"}
         hidden={tab !== "bio"}
       >
         {about.statement ? <p className="bio-statement">{about.statement}</p> : null}
@@ -86,7 +91,7 @@ export function Profile() {
         id="panel-expertise"
         role="tabpanel"
         aria-labelledby="tab-expertise"
-        className="profile-panel"
+        className={switched ? "profile-panel switched" : "profile-panel"}
         hidden={tab !== "expertise"}
       >
         <ul className="expertise">
@@ -102,7 +107,7 @@ export function Profile() {
         id="panel-approach"
         role="tabpanel"
         aria-labelledby="tab-approach"
-        className="profile-panel"
+        className={switched ? "profile-panel switched" : "profile-panel"}
         hidden={tab !== "approach"}
       >
         <ol className="approach">

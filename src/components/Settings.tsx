@@ -9,6 +9,7 @@ import {
   type Settings as Values,
 } from "@/lib/settings";
 import { BackButton } from "./Layout";
+import { animate } from "@/lib/motion";
 import { Icon, ArrowRight01Icon } from "./Icon";
 
 /* One setting: its name and a short note on the left, its control on the right. */
@@ -127,6 +128,8 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 export function Settings() {
   const s = useSettings();
   const set = (patch: Partial<Values>) => updateSettings(patch);
+  // Changes you can see across the whole page fade in rather than snap.
+  const look = (patch: Partial<Values>) => animate(() => updateSettings(patch));
   const changed = (Object.keys(defaults) as (keyof Values)[]).some(
     (k) => s[k] !== defaults[k],
   );
@@ -150,13 +153,13 @@ export function Settings() {
             { value: "light", label: "Light" },
             { value: "dark", label: "Dark" },
           ]}
-          onChange={(theme) => set({ theme })}
+          onChange={(theme) => look({ theme })}
         />
         <Toggle
           label="Glass effect"
           hint="Frosted, see-through bars and buttons. Off gives solid ones."
           checked={s.glass}
-          onChange={(glass) => set({ glass })}
+          onChange={(glass) => look({ glass })}
         />
         <Choice
           label="Text size"
@@ -165,7 +168,7 @@ export function Settings() {
             { value: "default", label: "Default" },
             { value: "large", label: "Large" },
           ]}
-          onChange={(textSize) => set({ textSize })}
+          onChange={(textSize) => look({ textSize })}
         />
       </Group>
 
@@ -219,7 +222,7 @@ export function Settings() {
         className="settings-reset"
         disabled={!changed}
         onClick={() => {
-          resetSettings();
+          animate(resetSettings);
           toast("Settings reset");
         }}
       >

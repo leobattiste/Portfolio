@@ -507,9 +507,37 @@ a.line:hover {
 @view-transition {
   navigation: auto;
 }
-::view-transition-old(root),
+/* Between pages: the old page fades out quickly, then the new one fades in
+   and settles up a few pixels, so the two never show through each other.
+   (The tab bar and morphing pictures are separate layers and don't fade.) */
+::view-transition-old(root) {
+  animation: 0.14s var(--ease) both vt-out;
+}
 ::view-transition-new(root) {
-  animation-duration: 0.22s;
+  animation: 0.26s var(--ease) 0.06s both vt-in;
+}
+/* Within a page (filters, theme): the new state fades in over the old. */
+:root[data-same]::view-transition-old(root) {
+  animation: none;
+}
+:root[data-same]::view-transition-new(root) {
+  animation: 0.3s var(--ease) both vt-fade;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
 }
 ::view-transition-group(*) {
   animation-duration: 0.45s;

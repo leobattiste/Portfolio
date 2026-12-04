@@ -147,6 +147,11 @@
   padding: 0.3125rem;
   border-radius: 999px;
 }
+/* After a page switch the solid bar melts back into glass. Only that way:
+   going solid has to be instant, or the bar is see-through as the switch starts. */
+:root:not([data-vt]) .tabs {
+  transition: background-color 0.4s var(--ease);
+}
 .tab {
   position: relative;
   display: flex;
@@ -227,10 +232,19 @@
   white-space: nowrap;
   animation: rise 0.35s var(--ease);
 }
+.toast[data-leaving] {
+  animation: sink 0.25s var(--ease) forwards;
+}
 @keyframes rise {
   from {
     opacity: 0;
     transform: translateY(8px) scale(0.96);
+  }
+}
+@keyframes sink {
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
   }
 }
 
@@ -666,16 +680,18 @@
 .media-dots i {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 3px;
   background: rgb(255 255 255 / 0.55);
   box-shadow: 0 0 2px rgb(0 0 0 / 0.4);
   transition:
     background 0.2s,
-    transform 0.3s var(--ease);
+    width 0.3s var(--ease);
 }
+/* The current picture's dot stretches into a short bar. */
 .media-dots i[data-on] {
+  width: 14px;
+  border-radius: 3px;
   background: #fff;
-  transform: scale(1.25);
 }
 /* Double-tap: a heart rises and fades over the picture. */
 .burst {
@@ -736,6 +752,9 @@
 }
 .action:hover {
   background: var(--wash);
+}
+.action:active {
+  transform: scale(0.92);
 }
 .like svg {
   transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
@@ -1457,4 +1476,69 @@
   background: var(--card);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+
+/* Small motion ------------------------------------------------------ */
+/* Feed cards are their own layers while the feed reorders, so they glide. */
+:root[data-same="reorder"] .post {
+  view-transition-name: var(--vt-card);
+}
+/* Profile panels ease in when you switch tabs. */
+.profile-panel.switched:not([hidden]) {
+  animation: panel-in 0.3s var(--ease);
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+/* Pressed states: everything you can tap gives a little. */
+.action {
+  transition:
+    background 0.15s,
+    transform 0.2s var(--ease);
+}
+.segment button:active,
+.settings-reset:active:not(:disabled) {
+  transform: scale(0.95);
+}
+.segment button {
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s var(--ease);
+}
+.set-link {
+  transition: background 0.15s;
+}
+.set-link:active {
+  background: var(--wash);
+}
+.set-link svg {
+  transition: transform 0.2s var(--ease);
+}
+.set-link:hover svg,
+.set-link:active svg {
+  transform: translateX(2px);
+}
+.menu-option:active {
+  transform: scale(0.98);
+}
+.menu-option {
+  transition:
+    background 0.15s,
+    transform 0.15s var(--ease);
+}
+/* The switch thumb stretches a little while pressed, like iOS. */
+.switch:active:not(:disabled) .switch-thumb {
+  width: 1.625rem;
+}
+.switch[aria-checked="true"]:active:not(:disabled) .switch-thumb {
+  transform: translateX(1rem);
+}
+.switch-thumb {
+  transition:
+    transform 0.25s var(--ease),
+    width 0.2s var(--ease);
 }

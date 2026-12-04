@@ -86,3 +86,17 @@ A small script in the page head (`index.html` and `scripts/build.mjs`) reads the
 ## Glass during page switches
 
 Page-to-page transitions fade between pictures of the old and new page, and those pictures leave out backdrop blur, so the tab bar would flash see-through. The script in `<head>` sets `data-vt` on `<html>` from `pageswap` (old page) and `pagereveal` (new page) until the transition finishes, and every `.glass` surface is solid (`--card`) while it's set. During a switch only (never at rest: a `view-transition-name` stops `backdrop-filter` from seeing the page behind, which makes the glass see-through), the tab bar gets its own `view-transition-name` (`tabbar`) and its group is lifted with `z-index`, so feed pictures that morph between pages (`media-<slug>`) pass under it instead of covering it. To watch a real switch in tests, run headed Chromium under `xvfb-run` and don't use Playwright request interception (`page.route`), which makes Chromium skip the transition.
+
+## Motion
+
+Motion answers something the visitor did; nothing animates on its own on page load. Everything below is cut to near-instant by the device's reduced-motion setting or Settings → Motion → Reduce (`src/lib/motion.ts` skips same-page transitions entirely).
+
+- **Page to page:** the old page fades out (0.14s), the new one fades in and settles up 6px (0.26s), so the two never show through each other. Feed pictures morph into the post page (`media-<slug>`). The tab bar's pill slides to the new tab.
+- **Filtering and sorting the feed:** `animate(update, "reorder")` runs a same-page view transition; each card is its own layer (`--vt-card`), so cards glide to their new places, new ones fade in and removed ones fade out.
+- **Settings:** changing theme, glass or text size crossfades the page. Switch thumbs stretch while pressed.
+- **Profile tabs:** the panel eases in (fade + 6px) when you switch tabs, not on first load.
+- **Tab bar:** tapping the tab you're already on, when scrolled down, glides back to the top instead of reloading.
+- **Toast:** rises in, sinks away.
+- **Carousel dots:** the current one stretches into a short bar.
+- **Pressed states:** like and share, menu options, segmented choices and settings rows give slightly when pressed; arrows on settings links nudge right.
+- **Existing:** like pop, double-tap heart burst, menu pop-in, typing dots and message bubbles on Contact.

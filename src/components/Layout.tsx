@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { site, href, media, useContent } from "@/lib/site";
 import { recordView } from "@/lib/backend";
+import { motionReduced } from "@/lib/settings";
 import {
   Icon,
   Home01Icon,
@@ -106,19 +107,29 @@ function GlassFilter() {
 
 function Toast() {
   const [text, setText] = useState("");
+  const [leaving, setLeaving] = useState(false);
   useEffect(() => {
     let timer = 0;
+    let gone = 0;
     const show = (event: Event) => {
       setText((event as CustomEvent<string>).detail);
+      setLeaving(false);
       clearTimeout(timer);
-      timer = window.setTimeout(() => setText(""), 2400);
+      clearTimeout(gone);
+      // It sinks away before it's removed.
+      timer = window.setTimeout(() => setLeaving(true), 2200);
+      gone = window.setTimeout(() => setText(""), 2450);
     };
     window.addEventListener("leo-toast", show);
     return () => window.removeEventListener("leo-toast", show);
   }, []);
   return (
     <div className="toast-region" role="status" aria-live="polite">
-      {text ? <span className="toast glass">{text}</span> : null}
+      {text ? (
+        <span className="toast glass" data-leaving={leaving ? "" : undefined}>
+          {text}
+        </span>
+      ) : null}
     </div>
   );
 }
@@ -150,6 +161,13 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
               className="tab"
               href={href(t.path)}
               aria-current={section === t.id ? "page" : undefined}
+              onClick={(event) => {
+                // Already here and scrolled down: glide back to the top
+                // instead of reloading, like a native tab bar.
+                if (path !== t.path || window.scrollY < 8) return;
+                event.preventDefault();
+                window.scrollTo({ top: 0, behavior: motionReduced() ? "auto" : "smooth" });
+              }}
               aria-label={t.label}
             >
               {t.icon ? <Icon icon={t.icon} size={24} /> : <Avatar size={28} />}

@@ -22,6 +22,7 @@ import {
 } from "@/lib/site";
 import { useLike, share } from "@/lib/social";
 import { useSettings } from "@/lib/settings";
+import { animate } from "@/lib/motion";
 import { arrange, allTags, feedOrders, isMediaKind, kinds } from "../content-model.mjs";
 import { Avatar } from "./Layout";
 import {
@@ -369,7 +370,11 @@ export function PostCard({
     location.assign(open);
   }
   return (
-    <article className={`post post-${post.kind}`} onClick={openFromCard}>
+    <article
+      className={`post post-${post.kind}`}
+      onClick={openFromCard}
+      style={{ "--vt-card": `card-${post.slug}` } as CSSProperties}
+    >
       <PostHead post={post} onTag={onTag} />
       {post.title ? (
         <a className="post-title" href={open}>
@@ -633,8 +638,9 @@ export function Feed() {
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
+  // Cards glide to their new places when the filter or order changes.
   function update(next: View) {
-    setView(next);
+    animate(() => setView(next), "reorder");
     writeView(next);
   }
   // A kind label (Project, Writing…) sets the Show menu; a hashtag sets the # menu.
