@@ -111,13 +111,13 @@ test('old addresses redirect to the new ones',async()=>{
 test('content keeps its shape between the database and the site',()=>{
  const row={slug:'x',kind:'work',title:'X',caption:'c',body:'<p>Hi</p>',media:[{src:'a.png',alt:'A',width:1200,height:630}],tags:['film'],details:{role:'r'},pinned:true,featured:true,sort:2,published:true,published_at:'2026-03-04T12:00:00Z'};
  assert.deepEqual(fromPost(toPost(row)),row);
- assert.equal(toPost({...row,kind:'nope'}).kind,'life');
+ assert.equal(toPost({...row,kind:'nope'}).kind,'journal');
  assert.equal(sectionsToHtml({sections:[{title:'<b>T</b>',body:'B & C'}],closing:''}),'<h2>&lt;b&gt;T&lt;/b&gt;</h2><p>B &amp; C</p>');
  assert.equal(slugify('Écriture & Type!'),'ecriture-type');assert.equal(minutes('<p>'+'word '.repeat(450)+'</p>'),3);
  assert.equal(toTag('Product Design'),'productdesign');assert.deepEqual(tagList(['#Film','film','UI/UX']),['film','uiux']);
 });
 test('the feed puts pinned posts first and filters by kind or hashtag',()=>{
- const p=(slug,date,extra={})=>({slug,date,kind:'life',tags:[],pinned:false,sort:0,details:{},...extra});
+ const p=(slug,date,extra={})=>({slug,date,kind:'journal',tags:[],pinned:false,sort:0,details:{},...extra});
  const order=sortPosts([p('old','2025-01-01'),p('new','2026-01-01'),p('pin-b','2024-01-01',{pinned:true,sort:2}),p('pin-a','2023-01-01',{pinned:true,sort:1})]).map(x=>x.slug);
  assert.deepEqual(order,['pin-a','pin-b','new','old']);
  const work=p('w','2026-01-01',{kind:'work',tags:['ios']});
@@ -130,7 +130,7 @@ test('the admin is built but kept out of search and the sitemap',async()=>{
 });
 test('the feed menus filter by kind and hashtag together and sort three ways',()=>{
  const p=(slug,date,extra={})=>({slug,date,kind:'photo',tags:[],pinned:false,featured:false,sort:0,details:{},...extra});
- const all=[p('pin','2020-01-01',{pinned:true,kind:'life'}),p('a','2024-01-01',{tags:['film']}),p('b','2025-01-01',{kind:'work',tags:['film'],featured:true}),p('c','2026-01-01',{kind:'work'})];
+ const all=[p('pin','2020-01-01',{pinned:true,kind:'journal'}),p('a','2024-01-01',{tags:['film']}),p('b','2025-01-01',{kind:'work',tags:['film'],featured:true}),p('c','2026-01-01',{kind:'work'})];
  assert.deepEqual(arrange(all).map(x=>x.slug),['pin','c','b','a']);
  assert.deepEqual(arrange(all,{order:'oldest'}).map(x=>x.slug),['pin','a','b','c'],'pinned stays on top');
  assert.deepEqual(arrange(all,{order:'featured'}).map(x=>x.slug),['pin','b','c','a']);

@@ -27,14 +27,14 @@ const escape = (value) =>
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 
-export const kinds = ["work", "journal", "photo", "video", "life"];
-// Picture-first posts: photos, videos, and older "life" posts such as the welcome.
-export const isMediaKind = (kind) => kind === "photo" || kind === "video" || kind === "life";
+export const kinds = ["work", "journal", "photo", "video"];
+// Picture-first posts: photos and videos.
+export const isMediaKind = (kind) => kind === "photo" || kind === "video";
 
 /* Database row <-> post ------------------------------------------------ */
 export const toPost = (r) => ({
   slug: r.slug,
-  kind: kinds.includes(r.kind) ? r.kind : "life",
+  kind: kinds.includes(r.kind) ? r.kind : "journal",
   title: r.title || "",
   caption: r.caption || "",
   html: r.body || "",

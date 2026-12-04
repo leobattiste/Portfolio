@@ -53,7 +53,7 @@ const allPosts = (
       .map((f) => read("content/posts/" + f)),
   )
 ).map((p) => ({
-  kind: "life",
+  kind: "journal",
   title: "",
   caption: "",
   html: "",

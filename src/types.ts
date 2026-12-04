@@ -1,4 +1,4 @@
-export type Kind = "work" | "journal" | "photo" | "video" | "life";
+export type Kind = "work" | "journal" | "photo" | "video";
 export interface Media {
   src: string;
   alt: string;

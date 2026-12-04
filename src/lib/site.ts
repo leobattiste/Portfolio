@@ -94,7 +94,6 @@ export const kindLabel = {
   journal: "Writing",
   photo: "Image",
   video: "Video",
-  life: "Post",
 } as const;
 export const postTitle = (p: Post) =>
   p.title || p.caption.split(/(?<=[.!?])\s/)[0].slice(0, 80) || kindLabel[p.kind];

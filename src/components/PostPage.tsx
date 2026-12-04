@@ -2,7 +2,7 @@ import type { Post } from "@/types";
 import { useContent, host, postTitle } from "@/lib/site";
 import { useLike } from "@/lib/social";
 import { isMediaKind } from "../content-model.mjs";
-import { PostHead, Media, Actions, Tags, PostCard } from "./Feed";
+import { PostHead, Media, Actions, Tags, PostCard, isWelcome } from "./Feed";
 import { Icon, Link01Icon, Github01Icon } from "./Icon";
 import { BackButton } from "./Layout";
 
@@ -14,7 +14,6 @@ const moreHeading = {
   work: "Keep exploring",
   photo: "Keep exploring",
   video: "Keep watching",
-  life: "Keep exploring",
 } as const;
 
 function related(post: Post, posts: Post[]) {
@@ -23,7 +22,7 @@ function related(post: Post, posts: Post[]) {
       (p) =>
         p.slug !== post.slug &&
         !p.pinned &&
-        (post.kind === "life" || p.kind === post.kind),
+        p.kind === post.kind,
     )
     .map((p) => ({ p, shared: p.tags.filter((t) => post.tags.includes(t)).length }))
     .sort((a, b) => b.shared - a.shared || b.p.date.localeCompare(a.p.date))
@@ -87,7 +86,7 @@ export function PostPage({ post }: { post: Post }) {
         {/* Like the feed card: hashtags, then the actions. Images and videos
             keep Instagram's order: actions, then the description. */}
         {life ? null : <Tags post={post} />}
-        <Actions post={post} />
+        {isWelcome(post) ? null : <Actions post={post} />}
         {life && post.caption ? <p className="post-lead post-caption-below">{post.caption}</p> : null}
         {life ? <Tags post={post} /> : null}
         {post.html ? (

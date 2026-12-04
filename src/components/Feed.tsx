@@ -52,7 +52,6 @@ export const kindIcon = {
   journal: BookOpen01Icon,
   photo: Image01Icon,
   video: Video01Icon,
-  life: Camera01Icon,
 };
 const openLabel = (p: Post) =>
   p.kind === "work"
@@ -103,6 +102,9 @@ export function Tags({ post, onTag }: { post: Post; onTag?: (tag: string) => voi
   );
 }
 
+/* The welcome is a note, not an entry: no kind label, reading time or buttons. */
+export const isWelcome = (p: Post) => p.slug === "welcome";
+
 export function PostHead({ post, onTag }: { post: Post; onTag?: (tag: string) => void }) {
   return (
     <header className="post-head">
@@ -112,18 +114,20 @@ export function PostHead({ post, onTag }: { post: Post; onTag?: (tag: string) =>
       <div className="post-byline">
         <a href={href("/profile/")}>{site.name}</a>
         <span>
-          <a
-            href={href(post.kind === "life" ? "/" : `/?type=${post.kind}`)}
-            onClick={(e) => {
-              if (!onTag) return;
-              e.preventDefault();
-              onTag(post.kind);
-            }}
-          >
-            {kindLabel[post.kind]}
-          </a>
+          {isWelcome(post) ? null : (
+            <a
+              href={href(`/?type=${post.kind}`)}
+              onClick={(e) => {
+                if (!onTag) return;
+                e.preventDefault();
+                onTag(post.kind);
+              }}
+            >
+              {kindLabel[post.kind]}
+            </a>
+          )}
           <time dateTime={post.date}>{shortDate(post.date)}</time>
-          {post.kind === "journal" ? <span>{post.minutes} min read</span> : null}
+          {post.kind === "journal" && !isWelcome(post) ? <span>{post.minutes} min read</span> : null}
         </span>
       </div>
       {post.pinned ? (
@@ -420,7 +424,7 @@ export function PostCard({
       <Media post={post} onDoubleTap={like} eager={eager} />
       {post.caption ? <p className="post-caption">{post.caption}</p> : null}
       <Tags post={post} onTag={onTag} />
-      <Actions post={post} open={open} />
+      {isWelcome(post) ? null : <Actions post={post} open={open} />}
     </article>
   );
 }

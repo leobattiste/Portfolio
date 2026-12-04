@@ -334,9 +334,8 @@ const kindNames = {
   journal: "Writings",
   photo: "Images",
   video: "Videos",
-  life: "Other",
 } as const;
-// The four kinds offered when posting; "Other" holds older posts like the welcome.
+// The kinds offered when posting.
 const pickable = ["work", "journal", "photo", "video"] as const;
 type KindId = keyof typeof kindNames;
 const now = () => new Date().toISOString();
@@ -381,7 +380,7 @@ function QuickPost({ onDone }: { onDone: () => void }) {
         ? items.every((m) => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(m.src))
           ? "video"
           : "photo"
-        : "life",
+        : "journal",
       slug: `${stem}-${Date.now().toString(36).slice(-4)}`,
       title: "",
       caption,
