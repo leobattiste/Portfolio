@@ -904,7 +904,7 @@ function PostEditor({ id }: { id: string }) {
       slug,
       title: String(row.title || "").trim(),
       caption: String(row.caption || "").trim(),
-      body: isMediaKind(kind) ? row.body || "" : isEmptyBody(row.body) ? "" : row.body,
+      body: isEmptyBody(row.body) ? "" : row.body,
       media: (row.media || []).map((m: Row) => ({ ...m, alt: String(m.alt || "").trim() })),
       tags: tagList(row.tags),
       details,
@@ -1089,20 +1089,22 @@ function PostEditor({ id }: { id: string }) {
           </div>
         </section>
       ) : null}
-      {!isMediaKind(kind) ? (
-        <section className="admin-section">
-          <h2 className="label">{kind === "work" ? "Case study" : "Entry"}</h2>
-          <RichText
-            value={row.body}
-            onChange={(body) => set({ body })}
-            placeholder={
-              kind === "work"
-                ? "Tell the story: the problem, the decisions, what changed. Drop in images or video anywhere."
+      <section className="admin-section">
+        <h2 className="label">
+          {kind === "work" ? "Case study" : isMediaKind(kind) ? "Full post" : "Entry"}
+        </h2>
+        <RichText
+          value={row.body}
+          onChange={(body) => set({ body })}
+          placeholder={
+            kind === "work"
+              ? "Tell the story: the problem, the decisions, what changed. Drop in images or video anywhere."
+              : isMediaKind(kind)
+                ? "Optional. Write more for people who open the full post. Drop in images or video anywhere."
                 : "Write the entry. Drop in images or video anywhere."
-            }
-          />
-        </section>
-      ) : null}
+          }
+        />
+      </section>
       <section className="admin-section">
         <h2 className="label">When</h2>
         <div className="when">

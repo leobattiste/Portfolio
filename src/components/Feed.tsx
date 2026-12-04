@@ -195,6 +195,16 @@ function VideoSlide({ src, alt }: { src: string; alt?: string }) {
       src={`${media(src)}#t=0.1`}
       controls
       playsInline
+      onLoadedMetadata={(e) => {
+        // Frame the card to the video once its size is known.
+        const v = e.currentTarget;
+        const frame = v.closest<HTMLElement>(".media");
+        if (frame && v.videoWidth && v.videoHeight)
+          frame.style.setProperty(
+            "--ratio",
+            String(Math.min(1.91, Math.max(0.8, v.videoWidth / v.videoHeight))),
+          );
+      }}
       preload={dataSaver ? "none" : "metadata"}
       aria-label={alt || undefined}
       onPlay={(e) => pauseOthers(e.currentTarget)}

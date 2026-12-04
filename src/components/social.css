@@ -619,16 +619,21 @@
 }
 .slide {
   flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
 .slide img,
 .slide video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 .slide video {
+  /* Whole video inside the frame, never cropped or pushed out of it. */
+  object-fit: contain;
   touch-action: manipulation;
   background: #000;
   cursor: auto;
