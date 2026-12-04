@@ -55,6 +55,7 @@ Glass is for controls that float over content: the bars, the feed filter, the co
 - **Page transitions.** `@view-transition { navigation: auto }` cross-fades between pages. A post's pictures carry the same `view-transition-name` on the feed and on the post page, and the active tab's highlight slides to the new tab.
 - **Theme.** Follows the device setting and switches with it; nothing is stored.
 - **Likes.** The heart pops and fills; the count is stored but never shown to visitors.
+- **Control height.** Every button, chip, tab and round control is `--control` (46px); the chat bar is 56px with its 46px send button; settings rows size to their content.
 - **Feedback.** The bubble after the heart opens a private sheet (`Feedback.tsx`). It goes to the admin Inbox with the post slug, never onto the post. Liked posts are remembered under `leo-likes`.
 - **Share.** Opens the phone's share sheet, or copies the link and says so in a toast.
 - **DM.** A contact page in the shape of a chat: an invitation, then the visitor's email (picked out even from a sentence), then the message, then a thank-you.
