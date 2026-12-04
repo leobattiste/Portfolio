@@ -163,8 +163,8 @@
   font-size: 0.6875rem;
   font-weight: 550;
   letter-spacing: 0.005em;
-  /* Darker than graphite: the glass can sit over pictures of any colour. */
-  color: color-mix(in srgb, var(--ink) 68%, transparent);
+  /* Full ink: black on the light theme, white on the dark one. */
+  color: var(--ink);
   transition: color 0.2s;
 }
 .tab > * {
@@ -188,7 +188,7 @@
 }
 /* The photo always wears its ring, at the size of the icons. */
 .tab .avatar {
-  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ink) 68%, transparent);
+  box-shadow: 0 0 0 1.5px var(--ink);
   transition: box-shadow 0.2s;
 }
 .tab[aria-current="page"] .avatar,
