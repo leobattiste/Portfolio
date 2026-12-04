@@ -6,14 +6,14 @@ import { Tour } from "./Tour";
 import {
   Icon,
   Home01Icon,
-  BubbleChatIcon,
+  Chat01Icon,
   ArrowLeft01Icon,
 } from "./Icon";
 import "./social.css";
 
 const tabs = [
   { id: "feed", label: "Feed", path: "/", icon: Home01Icon },
-  { id: "dm", label: "DM", path: "/contact/", icon: BubbleChatIcon },
+  { id: "dm", label: "DM", path: "/contact/", icon: Chat01Icon },
   { id: "profile", label: "Profile", path: "/profile/", icon: null },
 ] as const;
 const sectionOf = (path: string) =>

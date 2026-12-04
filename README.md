@@ -21,7 +21,7 @@ pnpm run check
 python3 scripts/check-built.py
 ```
 
-The output is `dist/`: the feed (`/`), DM (`/contact/`), Profile (`/profile/`), Settings (`/settings/`, unlisted), Privacy and Terms (linked from Settings), one page per post (`/p/<slug>/`), metadata, sitemap and 404 page. Vercel installs with pnpm, serves `dist`, and redirects the old `/studio/`, `/search/`, `/work/`, `/journal/`, `/about/`, `/dm/`, `/playground/` and `/studio/aspect-ratio/` addresses (see `vercel.json`).
+The output is `dist/`: the feed (`/`), DM (`/contact/`), Profile (`/profile/`), Settings (`/settings/`, unlisted), Album covers (`/albums/`, a full-screen app; see `docs/ALBUMS.md`), Privacy and Terms (linked from Settings), one page per post (`/p/<slug>/`), metadata, sitemap and 404 page. Vercel installs with pnpm, serves `dist`, and redirects the old `/studio/`, `/search/`, `/work/`, `/journal/`, `/about/`, `/dm/`, `/playground/` and `/studio/aspect-ratio/` addresses (see `vercel.json`).
 
 ## Content and source
 

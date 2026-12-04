@@ -73,6 +73,17 @@ test('icons and share image are built and linked',async()=>{
  const ico=await readFile(new URL('assets/favicon.ico',out));assert.equal(ico.readUInt16LE(2),1);
  const settings=await readFile(new URL('settings/index.html',out),'utf8');assert.ok(settings.includes('href="/?tour"'));
 });
+test('album covers app is built with all 24 albums',async()=>{
+ const data=JSON.parse(await readFile(new URL('../content/albums.json',import.meta.url),'utf8'));
+ assert.equal(data.albums.length,24);
+ for(const a of data.albums){assert.ok(a.title&&a.artist&&a.year&&a.notes.length>=2&&a.credits.length>=1,a.slug);
+  assert.ok(!/(Complex|Wikipedia|AllMusic|NME|\+\d)$/.test(a.notes.at(-1)),'source label left in '+a.slug);
+  if(a.cover)assert.match(a.cover.id,/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,a.slug);}
+ const page=await readFile(new URL('albums/index.html',out),'utf8');
+ assert.ok(page.includes('class="alb ')&&page.includes('coverartarchive.org/'));
+ assert.ok(!page.includes('class="tabbar'),'no site tab bar inside the app');
+ const sitemap=await readFile(new URL('sitemap.xml',out),'utf8');assert.ok(sitemap.includes('/albums/'));
+});
 test('legal pages and post dates are visible',async()=>{
  const privacy=await readFile(new URL('privacy/index.html',out),'utf8');
  const terms=await readFile(new URL('terms/index.html',out),'utf8');
