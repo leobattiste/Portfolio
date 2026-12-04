@@ -84,8 +84,10 @@ export function Profile() {
         className={switched ? "profile-panel switched" : "profile-panel"}
         hidden={tab !== "bio"}
       >
-        {about.statement ? <p className="bio-statement">{about.statement}</p> : null}
-        <div className="prose" dangerouslySetInnerHTML={{ __html: about.html }} />
+        <div className="profile-card">
+          {about.statement ? <p className="bio-statement">{about.statement}</p> : null}
+          <div className="prose" dangerouslySetInnerHTML={{ __html: about.html }} />
+        </div>
       </section>
       <section
         id="panel-expertise"
