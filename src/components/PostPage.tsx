@@ -10,11 +10,11 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
 
 /* Posts that share the most hashtags come first, then the newest. */
 const moreHeading = {
-  journal: "Read from the journal",
-  work: "Explore other case studies",
-  photo: "More images",
-  video: "More videos",
-  life: "Discover others",
+  journal: "Keep reading",
+  work: "Keep exploring",
+  photo: "Keep exploring",
+  video: "Keep watching",
+  life: "Keep exploring",
 } as const;
 
 function related(post: Post, posts: Post[]) {
