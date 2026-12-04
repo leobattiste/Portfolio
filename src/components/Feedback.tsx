@@ -20,7 +20,10 @@ export function FeedbackSheet({ post, onClose }: { post: Post; onClose: () => vo
     const d = dialog.current;
     if (!d) return;
     d.showModal();
-    field.current?.focus({ preventScroll: true });
+    // With a keyboard and mouse, start in the text box. On touch screens the
+    // keyboard waits until the visitor taps the field.
+    if (matchMedia("(pointer: fine)").matches) field.current?.focus({ preventScroll: true });
+    else d.focus({ preventScroll: true });
     // Esc closes the dialog natively; tell React so it unmounts.
     const onCancel = () => onClose();
     d.addEventListener("close", onCancel);
@@ -51,6 +54,7 @@ export function FeedbackSheet({ post, onClose }: { post: Post; onClose: () => vo
     <dialog
       ref={dialog}
       className="feedback"
+      tabIndex={-1}
       aria-labelledby="feedback-title"
       // Clicks stay inside: the card behind would otherwise open the post.
       onClick={(e) => {
