@@ -1,5 +1,5 @@
 /* Draws the link preview image (src/assets/og.png, 1200×630): Leo's name next
-   to his photo in black and white. Uses the site's real font, colors, icons and photos.
+   to his photo, on the site's dark theme. Uses the site's real font, colors, icons and photos.
    Run from the repo root: node scripts/brand/og.mjs */
 import { createRequire } from "node:module";
 import { readFile, writeFile } from "node:fs/promises";
@@ -32,19 +32,19 @@ function icon(name, size = 26, stroke = 1.6) {
 const html = `<!doctype html><html><head><style>
 @font-face { font-family: S; src: url("${font}") format("woff2"); font-weight: 100 900; }
 * { box-sizing: border-box; margin: 0; }
-body { width: 1200px; height: 630px; overflow: hidden; background: #fafafb; color: #17181c;
+body { width: 1200px; height: 630px; overflow: hidden; background: #131417; color: #ecedef;
   font-family: S, sans-serif; position: relative; }
 .left { position: absolute; left: 80px; top: 0; bottom: 0; width: 560px;
   display: flex; flex-direction: column; justify-content: center; }
 h1 { font-size: 104px; font-weight: 750; letter-spacing: -0.05em; line-height: 0.95; }
-.role { margin-top: 22px; font-size: 34px; font-weight: 450; letter-spacing: -0.02em; color: #62656e; }
+.role { margin-top: 22px; font-size: 34px; font-weight: 450; letter-spacing: -0.02em; color: #9a9da6; }
 .url { position: absolute; left: 80px; bottom: 64px;
   font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
 
 /* Leo's photo, in black and white. */
 .photo { position: absolute; right: 80px; top: 64px; width: 400px; height: 502px;
-  border-radius: 32px; overflow: hidden; box-shadow: 0 0 0 1px #e4e5e9; }
-.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; filter: grayscale(1) contrast(1.05); }
+  border-radius: 32px; overflow: hidden; box-shadow: 0 0 0 1px #2a2c32; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
 </style></head><body>
 <div class="left">
   <h1>${site.name}</h1>
