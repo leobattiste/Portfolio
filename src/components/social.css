@@ -1097,7 +1097,7 @@
   display: flex;
   align-items: center;
   gap: 1.125rem;
-  margin: 1rem 0 0.875rem;
+  margin: 1.25rem 0;
   padding: 1.125rem 1rem;
   background: var(--card);
   border: 1px solid var(--card-line);
@@ -1149,7 +1149,7 @@
 
 /* Profile tabs: Biography and Expertise */
 .profile-panel {
-  padding-top: 0.25rem;
+  padding-top: 0;
 }
 /* Each block is a card, the same as a post in the feed. */
 .profile-card,
@@ -1192,7 +1192,7 @@
 .profile-tabs {
   display: flex;
   gap: 0.5rem;
-  margin: 0.5rem 0 1.25rem;
+  margin: 0 0 1.25rem;
 }
 .profile-tabs .tag-chip {
   flex: 1;
@@ -1236,7 +1236,7 @@
   margin-top: -0.5rem;
 }
 .profile-bar + .profile-head {
-  margin-top: 1rem;
+  margin-top: 1.25rem;
 }
 .profile-bar .glass-button {
   border: 0;
