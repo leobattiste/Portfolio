@@ -186,14 +186,14 @@
 .tab:hover {
   color: var(--ink);
 }
+/* The photo always wears its ring, at the size of the icons. */
 .tab .avatar {
-  box-shadow: 0 0 0 1.5px transparent;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ink) 68%, transparent);
   transition: box-shadow 0.2s;
 }
-.tab[aria-current="page"] .avatar {
-  box-shadow:
-    0 0 0 1.5px var(--paper),
-    0 0 0 3px var(--ink);
+.tab[aria-current="page"] .avatar,
+.tab:hover .avatar {
+  box-shadow: 0 0 0 1.5px var(--ink);
 }
 .tab:active {
   transform: scale(0.94);

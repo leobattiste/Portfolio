@@ -123,11 +123,6 @@ export function getPage(path: string, content: Content = initial) {
       description: `Send ${site.name} a message. Replies come by email.`,
     },
     "/profile/": { title: `Profile | ${site.name}`, description: site.bio },
-    "/rap-album-covers/": {
-      title: `24 of my favorite album covers in hip-hop | ${site.name}`,
-      description:
-        "Explore 24 hip-hop album covers Leo Battiste loves: the designers, photographers and painters behind them, and what makes each one stand out.",
-    },
     "/settings/": {
       title: `Settings | ${site.name}`,
       description:

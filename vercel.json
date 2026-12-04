@@ -124,21 +124,6 @@
       "source": "/dm/",
       "destination": "/contact/",
       "permanent": true
-    },
-    {
-      "source": "/albums",
-      "destination": "/rap-album-covers/",
-      "permanent": true
-    },
-    {
-      "source": "/albums/",
-      "destination": "/rap-album-covers/",
-      "permanent": true
-    },
-    {
-      "source": "/rap-album-covers",
-      "destination": "/rap-album-covers/",
-      "permanent": true
     }
   ]
 }
