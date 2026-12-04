@@ -1,6 +1,6 @@
 # Album covers
 
-`/albums/` is a small full-screen app inside the site for exploring Leo's 24 favourite hip-hop album covers. It has no site tab bar; its own controls are a close button (back to where you came from, or the feed), shuffle, an info button, and a dock with five views.
+`/rap-album-covers/` is a small full-screen app inside the site for exploring Leo's 24 favourite hip-hop album covers. It has no site tab bar; its own controls are a close button (back to where you came from, or the feed), shuffle, an info button, and a dock with five views.
 
 ## Views
 

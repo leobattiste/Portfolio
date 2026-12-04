@@ -79,10 +79,10 @@ test('album covers app is built with all 24 albums',async()=>{
  for(const a of data.albums){assert.ok(a.title&&a.artist&&a.year&&a.notes.length>=2&&a.credits.length>=1,a.slug);
   assert.ok(!/(Complex|Wikipedia|AllMusic|NME|\+\d)$/.test(a.notes.at(-1)),'source label left in '+a.slug);
   if(a.cover)assert.match(a.cover.id,/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,a.slug);}
- const page=await readFile(new URL('albums/index.html',out),'utf8');
+ const page=await readFile(new URL('rap-album-covers/index.html',out),'utf8');
  assert.ok(page.includes('class="alb ')&&page.includes('coverartarchive.org/'));
  assert.ok(!page.includes('class="tabbar'),'no site tab bar inside the app');
- const sitemap=await readFile(new URL('sitemap.xml',out),'utf8');assert.ok(sitemap.includes('/albums/'));
+ const sitemap=await readFile(new URL('sitemap.xml',out),'utf8');assert.ok(sitemap.includes('/rap-album-covers/'));
 });
 test('legal pages and post dates are visible',async()=>{
  const privacy=await readFile(new URL('privacy/index.html',out),'utf8');

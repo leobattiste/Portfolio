@@ -133,7 +133,7 @@ const routes = [
   "/contact/",
   "/profile/",
   "/settings/",
-  "/albums/",
+  "/rap-album-covers/",
   "/privacy/",
   "/terms/",
   ...postRoutes,

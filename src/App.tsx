@@ -73,7 +73,7 @@ function Admin() {
 export function App({ path }: { path: string }) {
   if (path === "/admin/") return <Admin />;
   // A full-screen app of its own: no tab bar, its own controls.
-  if (path === "/albums/") return <AlbumsApp />;
+  if (path === "/rap-album-covers/") return <AlbumsApp />;
   return (
     <ContentProvider>
       <Site path={path} />
