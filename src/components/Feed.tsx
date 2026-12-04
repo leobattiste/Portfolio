@@ -212,7 +212,11 @@ function VideoSlide({ src, alt }: { src: string; alt?: string }) {
   );
 }
 
-/* Pictures and video: swipe or use the arrows; double-tap to like. */
+/* How much of the frame one carousel slide takes; the rest shows the next. */
+const PEEK = 0.86;
+
+/* Pictures and video: one fills the frame; several sit in a carousel with the
+   next one peeking in. Swipe or use the arrows; double-tap to like. */
 export function Media({
   post,
   onDoubleTap,
@@ -230,11 +234,15 @@ export function Media({
   const { doubleTap } = useSettings();
   if (!items.length) return null;
   const ratio = frameRatio(post);
+  const many = items.length > 1;
   const height = Math.round(1200 / ratio);
   function go(i: number) {
     const el = track.current;
     if (!el) return;
-    el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+    const slides = el.children as HTMLCollectionOf<HTMLElement>;
+    const target = slides[i];
+    if (!target) return;
+    el.scrollTo({ left: target.offsetLeft - slides[0].offsetLeft, behavior: "smooth" });
   }
   function down(e: PointerEvent) {
     tap.current.x = e.clientX;
@@ -257,8 +265,15 @@ export function Media({
   }
   return (
     <div
-      className="media"
-      style={{ ...shared(post), "--ratio": ratio } as CSSProperties}
+      className={many ? "media is-carousel" : "media"}
+      style={
+        {
+          ...shared(post),
+          // A carousel's slides are narrower than the frame, so the strip is
+          // shorter for the same picture shape.
+          "--ratio": many ? ratio / PEEK : ratio,
+        } as CSSProperties
+      }
       onPointerDown={down}
       onPointerUp={up}
     >
@@ -268,7 +283,11 @@ export function Media({
         data-single={items.length === 1 ? "" : undefined}
         onScroll={(e) => {
           const el = e.currentTarget;
-          setIndex(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
+          const first = el.children[0] as HTMLElement | undefined;
+          const second = el.children[1] as HTMLElement | undefined;
+          const step = first && second ? second.offsetLeft - first.offsetLeft : el.clientWidth;
+          const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 2;
+          setIndex(atEnd ? el.children.length - 1 : Math.round(el.scrollLeft / Math.max(1, step)));
         }}
       >
         {items.map((m, i) => (
@@ -309,14 +328,6 @@ export function Media({
           >
             <Icon icon={ArrowRight01Icon} size={18} />
           </button>
-          <span className="media-count glass" aria-hidden="true">
-            {index + 1}/{items.length}
-          </span>
-          <span className="media-dots" aria-hidden="true">
-            {items.map((m, i) => (
-              <i key={m.src + i} data-on={i === index ? "" : undefined} />
-            ))}
-          </span>
         </>
       ) : null}
       {burst ? (

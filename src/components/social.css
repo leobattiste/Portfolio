@@ -682,39 +682,24 @@
     display: none;
   }
 }
-.media-count {
-  position: absolute;
-  top: 0.625rem;
-  right: 0.625rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+/* Several pictures: a carousel. Each slide is its own rounded picture and the
+   next one peeks in from the right. */
+.media.is-carousel {
+  background: none;
+  border-radius: 0;
 }
-.media-dots {
-  position: absolute;
-  left: 50%;
-  bottom: 0.625rem;
-  display: flex;
-  gap: 0.3rem;
-  transform: translateX(-50%);
+.is-carousel .media-track {
+  gap: 0.5rem;
+  scroll-padding-inline: 0;
 }
-.media-dots i {
-  width: 6px;
-  height: 6px;
-  border-radius: 3px;
-  background: rgb(255 255 255 / 0.55);
-  box-shadow: 0 0 2px rgb(0 0 0 / 0.4);
-  transition:
-    background 0.2s,
-    width 0.3s var(--ease);
+.is-carousel .slide {
+  flex: 0 0 86%;
+  overflow: hidden;
+  border-radius: 1.125rem;
+  background: var(--wash);
 }
-/* The current picture's dot stretches into a short bar. */
-.media-dots i[data-on] {
-  width: 14px;
-  border-radius: 3px;
-  background: #fff;
+.is-carousel .slide:last-child {
+  scroll-snap-align: end;
 }
 /* Double-tap: a heart rises and fades over the picture. */
 .burst {
