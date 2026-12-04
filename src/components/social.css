@@ -1420,22 +1420,13 @@
 :root[data-text="large"] {
   font-size: 112.5%;
 }
-/* Glass off: the selected chip, the active menu and the current tab are solid
+/* Glass off: the selected chip, and the active menu are solid
    ink: white with dark text on the dark theme, dark with white text on light. */
 :root[data-glass="off"] .tag-chip.glass[aria-pressed="true"],
 :root[data-glass="off"] .tag-chip.glass[aria-selected="true"],
 :root[data-glass="off"] .menu-button.glass[data-active] {
   background: var(--ink);
   color: var(--paper);
-}
-:root[data-glass="off"] .tab[aria-current="page"] {
-  color: var(--paper);
-}
-:root[data-glass="off"] .tab[aria-current="page"]::before {
-  background: var(--ink);
-}
-:root[data-glass="off"] .tab[aria-current="page"] .avatar {
-  box-shadow: 0 0 0 1.5px var(--paper);
 }
 
 /* Glass off: the same bars and buttons, solid. */
