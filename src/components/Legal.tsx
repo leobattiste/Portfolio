@@ -21,7 +21,7 @@ export function Privacy() {
       </Section>
       <Section label="Messages">
         <div className="prose">
-          <p>When you send a message from the DM page, the name, email address, and message you provide are stored so I can read and respond to you. Please avoid sending sensitive information through this form.</p>
+          <p>When you send a message from the Contact page, the name, email address, and message you provide are stored so I can read and respond to you. Please avoid sending sensitive information through this form.</p>
         </div>
       </Section>
       <Section label="Likes">
@@ -50,7 +50,7 @@ export function Privacy() {
       <Section label="Changes">
         <div className="prose">
           <p>This policy may change when the website or its services change. The latest version will appear on this page.</p>
-          <p>Last updated: December 3, 2026.</p>
+          <p>Last updated: December 4, 2026.</p>
         </div>
       </Section>
     </>
@@ -64,7 +64,7 @@ export function Terms() {
       <Intro><h1 className="statement">Terms</h1></Intro>
       <Section label="Using the website">
         <div className="prose">
-          <p>These terms cover your use of {site.name}'s personal portfolio, including the feed, its posts, and the DM page. Please use the website lawfully and respect the rights of others.</p>
+          <p>These terms cover your use of {site.name}'s personal portfolio, including the feed, its posts, and the Contact page. Please use the website lawfully and respect the rights of others.</p>
         </div>
       </Section>
       <Section label="Content and ownership">
@@ -93,7 +93,7 @@ export function Terms() {
       <Section label="Updates and contact">
         <div className="prose">
           <p>These terms may be updated as the website changes. The current version will be available here. Questions can be sent to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-          <p>Last updated: December 3, 2026.</p>
+          <p>Last updated: December 4, 2026.</p>
         </div>
       </Section>
     </>

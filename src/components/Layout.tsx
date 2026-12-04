@@ -21,7 +21,9 @@ const sectionOf = (path: string) =>
       ? "dm"
       : ["/profile/", "/settings/", "/privacy/", "/terms/"].includes(path)
         ? "profile"
-        : "feed";
+        : path === "/" || path.startsWith("/p/")
+          ? "feed"
+          : null; // A page that doesn't exist isn't any tab.
 
 export function Avatar({ size = 32 }: { size?: number }) {
   const { about } = useContent();
