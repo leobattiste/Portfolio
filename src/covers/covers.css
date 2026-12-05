@@ -433,3 +433,9 @@
 :root[data-motion="reduce"] .cv * {
   animation: none !important;
 }
+
+/* While a cover opens or closes, only it morphs. */
+:root[data-cv-morph] .cv [data-n]:not([data-morph]),
+:root[data-cv-morph] .cv .tabbar {
+  view-transition-name: none !important;
+}

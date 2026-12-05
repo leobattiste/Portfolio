@@ -81,7 +81,21 @@ export function CoversApp() {
   }, [view, open]);
 
   const switchTo = (v: View) => v !== view && animate(() => setView(v), "reorder");
-  const show = useCallback((c: Cover | null) => animate(() => setOpen(c)), []);
+  const openRef = useRef<Cover | null>(null);
+  openRef.current = open;
+  /* Opening or closing a cover morphs only that cover between its tile and
+     the large picture. Every other cover, and the bars, stay part of the page,
+     so nothing flies over the open cover. */
+  const show = useCallback((c: Cover | null) => {
+    const n = (c || openRef.current)?.n;
+    const root = document.documentElement;
+    root.dataset.cvMorph = "";
+    document.querySelectorAll<HTMLElement>(`.cv [data-n="${n}"]`).forEach((el) => (el.dataset.morph = ""));
+    animate(() => setOpen(c)).finally(() => {
+      delete root.dataset.cvMorph;
+      document.querySelectorAll<HTMLElement>(".cv [data-morph]").forEach((el) => delete el.dataset.morph);
+    });
+  }, []);
   const lit = covers.filter(isLit);
   const step = (d: 1 | -1) => {
     if (!open) return;
@@ -120,7 +134,7 @@ export function CoversApp() {
   ];
 
   const tile = (c: Cover) => (
-    <li key={c.n} style={{ viewTransitionName: open?.n === c.n ? undefined : `cv-${c.n}` } as CSSProperties}>
+    <li key={c.n} data-n={c.n} style={{ viewTransitionName: open?.n === c.n ? undefined : `cv-${c.n}` } as CSSProperties}>
       <button type="button" onClick={() => show(c)} aria-label={`${c.title}, ${c.artist}, ${c.year}`}>
         <img src={image(c)} alt="" width={480} height={480} loading="lazy" decoding="async" />
       </button>
@@ -236,8 +250,14 @@ function Detail({ cover, close, step }: { cover: Cover; close: () => void; step:
   const panel = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const links = listen(cover);
-  useEffect(() => panel.current?.focus({ preventScroll: true }), []);
-  useEffect(() => panel.current?.scrollTo({ top: 0 }), [cover]);
+  useEffect(() => {
+    panel.current?.focus({ preventScroll: true });
+  }, []);
+  // Braces matter: newer browsers return a promise from scrollTo, and an
+  // effect may only return a cleanup function.
+  useEffect(() => {
+    panel.current?.scrollTo({ top: 0 });
+  }, [cover]);
   return (
     <div
       ref={panel}
