@@ -56,6 +56,8 @@ const save = (key: string, value: unknown) => {
   }
 };
 const ids: Record<number, string> = {};
+// Covers the deploy downloaded: served from the site like the first 100.
+const served = new Set<number>();
 const missed = new Set<number>();
 const listeners = new Set<() => void>();
 const changed = () => listeners.forEach((l) => l());
@@ -71,8 +73,9 @@ function start() {
   fetch(href("/assets/covers/found.json"))
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({}))
-    .then((built: Record<number, string>) => {
-      Object.assign(ids, built);
+    .then((built: { ids?: Record<number, string>; files?: number[] }) => {
+      Object.assign(ids, built.ids || {});
+      (built.files || []).forEach((n) => served.add(n));
       changed();
       lookUpMissing();
     });
@@ -82,7 +85,7 @@ function start() {
 async function lookUpMissing() {
   const store = read(FOUND);
   for (const c of covers) {
-    if (local(c) || c.mbid || ids[c.n]) continue;
+    if (local(c) || c.mbid || ids[c.n] || served.has(c.n)) continue;
     const artist = c.artist === "Various artists" ? "" : ` AND artist:"${c.artist.replace(/"/g, "")}"`;
     const q = `releasegroup:"${c.title.replace(/["“”]/g, "")}"${artist}`;
     try {
@@ -105,6 +108,7 @@ async function lookUpMissing() {
 
 export function image(c: Cover, small = false): string | null {
   if (local(c)) return href(`/assets/covers/${String(c.n).padStart(3, "0")}${small ? "-s" : ""}.webp`);
+  if (served.has(c.n)) return href(`/assets/covers/${String(c.n).padStart(3, "0")}.jpg`);
   const id = c.mbid || ids[c.n];
   return id ? `https://coverartarchive.org/release-group/${id}/front-${small ? 250 : 500}` : null;
 }

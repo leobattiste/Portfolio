@@ -1,38 +1,79 @@
-/* Finds the MusicBrainz release group for archive covers that have no ID yet,
-   so their art can come from the Cover Art Archive. Runs during the deploy
-   build (Vercel), politely: one request a second, a few minutes at most.
-   Writes dist/assets/covers/found.json; the page also looks up anything still
-   missing from the visitor's browser. */
-import { readFile, writeFile } from "node:fs/promises";
+/* Covers 101 onward: find any missing MusicBrainz release group, then download
+   each cover from the Cover Art Archive so the site serves it itself, like
+   covers 1–100. Runs during the deploy build (Vercel) only. Downloads are kept
+   in the build cache (node_modules/.cache), so later deploys reuse them.
+   Writes dist/assets/covers/found.json: { ids: {n: mbid}, files: [n, …] }. */
+import { readFile, writeFile, mkdir, copyFile, stat } from "node:fs/promises";
+import path from "node:path";
 
 const UA = "LeoBattistePortfolio/1.0 ( https://www.leobattiste.com )";
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const clean = (s) => s.replace(/["“”’]/g, "").replace(/\(.*?\)/g, "").trim();
+const exists = (f) => stat(f).then((s) => s.size > 1000, () => false);
 
-export async function findCoverIds(dataFile, outFile, { budgetMs = 240000 } = {}) {
+async function lookUp(a) {
+  const artist = a.artist === "Various artists" ? "" : ` AND artist:"${clean(a.artist)}"`;
+  const q = `releasegroup:"${clean(a.title)}"${artist}`;
+  const res = await fetch(
+    `https://musicbrainz.org/ws/2/release-group/?query=${encodeURIComponent(q)}&fmt=json&limit=1`,
+    { headers: { "User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(10000) },
+  );
+  if (!res.ok) return null;
+  return (await res.json())?.["release-groups"]?.[0]?.id || null;
+}
+
+export async function findCoverIds(dataFile, outDir, cacheDir, { budgetMs = 300000 } = {}) {
   const { albums } = JSON.parse(await readFile(dataFile, "utf8"));
-  const missing = albums.filter((a) => !a.mbid);
-  const found = {};
+  const later = albums.filter((a) => a.n > 100);
+  const ids = {};
   const until = Date.now() + budgetMs;
-  for (const a of missing) {
-    if (Date.now() > until) break;
-    const artist = a.artist === "Various artists" ? "" : ` AND artist:"${clean(a.artist)}"`;
-    const q = `releasegroup:"${clean(a.title)}"${artist}`;
-    try {
-      const res = await fetch(
-        `https://musicbrainz.org/ws/2/release-group/?query=${encodeURIComponent(q)}&fmt=json&limit=1`,
-        { headers: { "User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(8000) },
-      );
-      if (res.ok) {
-        const id = (await res.json())?.["release-groups"]?.[0]?.id;
-        if (id) found[a.n] = id;
-      } else if (res.status === 503) await wait(2000);
-    } catch {
-      // Offline or blocked: the visitor's browser will try instead.
-      if (!Object.keys(found).length && missing.indexOf(a) > 2) break;
+  let looked = 0;
+  for (const a of later) {
+    if (a.mbid) {
+      ids[a.n] = a.mbid;
+      continue;
     }
+    if (Date.now() > until) continue;
+    try {
+      const id = await lookUp(a);
+      if (id) ids[a.n] = id;
+    } catch {
+      /* Tried again on the next deploy, and in the browser. */
+    }
+    looked++;
     await wait(1100);
   }
-  await writeFile(outFile, JSON.stringify(found));
-  console.log(`Cover IDs: found ${Object.keys(found).length} of ${missing.length} missing.`);
+  await mkdir(cacheDir, { recursive: true });
+  const files = [];
+  let fetched = 0;
+  for (const a of later) {
+    const id = ids[a.n];
+    if (!id) continue;
+    const cached = path.join(cacheDir, `${a.n}-${id}.jpg`);
+    if (!(await exists(cached)) && Date.now() < until + 180000) {
+      try {
+        const res = await fetch(`https://coverartarchive.org/release-group/${id}/front-500`, {
+          headers: { "User-Agent": UA },
+          signal: AbortSignal.timeout(20000),
+        });
+        if (res.ok) {
+          await writeFile(cached, Buffer.from(await res.arrayBuffer()));
+          fetched++;
+        }
+      } catch {
+        /* No art for this one yet. */
+      }
+    }
+    if (await exists(cached)) {
+      await copyFile(cached, path.join(outDir, `${String(a.n).padStart(3, "0")}.jpg`));
+      files.push(a.n);
+    }
+  }
+  await writeFile(path.join(outDir, "found.json"), JSON.stringify({ ids, files }));
+  console.log(
+    `Album covers: ${Object.keys(ids).length} of ${later.length} have IDs (${looked} looked up); ` +
+      `${files.length} served from the site (${fetched} downloaded now).`,
+  );
+  const gaps = later.filter((a) => !files.includes(a.n)).map((a) => `${a.n} ${a.title}`);
+  if (gaps.length) console.log(`Album covers without art: ${gaps.join("; ")}`);
 }

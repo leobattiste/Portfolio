@@ -127,9 +127,14 @@ await writeFile(path.join(out, ".nojekyll"), "");
 // Album covers without a stored MusicBrainz ID: look them up on deploys only.
 {
   const { findCoverIds } = await import("./cover-ids.mjs");
-  const target = path.join(out, "assets/covers/found.json");
-  if (process.env.VERCEL) await findCoverIds(path.join(root, "content/album-covers.json"), target);
-  else await writeFile(target, "{}");
+  const coversOut = path.join(out, "assets/covers");
+  if (process.env.VERCEL)
+    await findCoverIds(
+      path.join(root, "content/album-covers.json"),
+      coversOut,
+      path.join(root, "node_modules/.cache/album-covers"),
+    );
+  else await writeFile(path.join(coversOut, "found.json"), JSON.stringify({ ids: {}, files: [] }));
 }
 // Posts that point at another page don't get a post page.
 const postRoutes = posts
