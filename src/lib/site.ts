@@ -122,6 +122,10 @@ export function getPage(path: string, content: Content = initial) {
       description: `Send ${site.name} a message. Replies come by email.`,
     },
     "/profile/": { title: `Profile | ${site.name}`, description: site.bio },
+    "/the-art-of-album-covers/": {
+      title: `The art of album covers | ${site.name}`,
+      description: "An archive of 100 iconic album covers, by Leo Battiste.",
+    },
     "/settings/": {
       title: `Settings | ${site.name}`,
       description:

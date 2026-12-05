@@ -1,0 +1,288 @@
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  Icon,
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+  Cancel01Icon,
+  Move01Icon,
+  GridViewIcon,
+  ColorsIcon,
+  FilterHorizontalIcon,
+  AppleMusicIcon,
+  SpotifyIcon,
+} from "@/components/Icon";
+import { href } from "@/lib/site";
+import { animate } from "@/lib/motion";
+import {
+  archive,
+  byColour,
+  bySlug,
+  covers,
+  decadeLabel,
+  decades,
+  genres,
+  image,
+  listen,
+  matches,
+  type Cover,
+  type Filter,
+} from "./data";
+import { Canvas } from "./Canvas";
+import "@/components/social.css";
+import "./covers.css";
+
+/* The art of album covers: an archive of 100 covers, full screen. Three ways
+   to look (a free canvas, a wall by genre, a field by colour), switched and
+   filtered from one floating bar at the bottom. The address keeps the view and
+   the open cover, so any state can be shared. */
+
+const views = [
+  { id: "canvas", label: "Canvas", icon: Move01Icon },
+  { id: "wall", label: "Wall", icon: GridViewIcon },
+  { id: "colour", label: "Colour", icon: ColorsIcon },
+] as const;
+type View = (typeof views)[number]["id"];
+
+export function CoversApp() {
+  const [view, setView] = useState<View>("canvas");
+  const [open, setOpen] = useState<Cover | null>(null);
+  const [filter, setFilter] = useState<Filter>({ genres: [], decades: [] });
+  const [filtering, setFiltering] = useState(false);
+  const filtered = filter.genres.length + filter.decades.length > 0;
+  const isLit = useCallback((c: Cover) => matches(c, filter), [filter]);
+
+  // Start from the address.
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    const v = q.get("view") as View | null;
+    if (v && views.some((x) => x.id === v)) setView(v);
+    const a = bySlug(q.get("a"));
+    if (a) setOpen(a);
+    document.documentElement.dataset.app = "covers";
+    return () => {
+      delete document.documentElement.dataset.app;
+    };
+  }, []);
+
+  // Keep the address in step, without adding history entries.
+  useEffect(() => {
+    const q = new URLSearchParams();
+    if (view !== "canvas") q.set("view", view);
+    if (open) q.set("a", open.slug);
+    const next = location.pathname + (q.size ? `?${q}` : "");
+    if (next !== location.pathname + location.search) history.replaceState(history.state, "", next);
+  }, [view, open]);
+
+  const switchTo = (v: View) => v !== view && animate(() => setView(v), "reorder");
+  const show = useCallback((c: Cover | null) => animate(() => setOpen(c)), []);
+  const lit = covers.filter(isLit);
+  const step = (d: 1 | -1) => {
+    if (!open) return;
+    const list = view === "colour" ? byColour.filter(isLit) : lit;
+    const i = list.findIndex((c) => c.n === open.n);
+    const next = list[(i + d + list.length) % list.length];
+    if (next) setOpen(next);
+  };
+
+  // Keyboard: 1–3 switch views, F opens filters, arrows step, Escape closes.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "Escape") {
+        if (open) show(null);
+        else setFiltering(false);
+        return;
+      }
+      if (open && e.key === "ArrowRight") step(1);
+      if (open && e.key === "ArrowLeft") step(-1);
+      if (open) return;
+      const n = Number(e.key);
+      if (n >= 1 && n <= views.length) switchTo(views[n - 1].id);
+      if (e.key === "f") setFiltering((f) => !f);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const toggle = <K extends keyof Filter>(key: K, value: Filter[K][number]) =>
+    animate(() =>
+      setFilter((f) => {
+        const list = f[key] as (typeof value)[];
+        return { ...f, [key]: list.includes(value) ? list.filter((x) => x !== value) : [...list, value] };
+      }),
+    );
+
+  const tile = (c: Cover) => (
+    <li key={c.n} style={{ viewTransitionName: open?.n === c.n ? undefined : `cv-${c.n}` } as CSSProperties}>
+      <button type="button" onClick={() => show(c)} aria-label={`${c.title}, ${c.artist}, ${c.year}`}>
+        <img src={image(c, true)} alt="" width={200} height={200} loading="lazy" decoding="async" />
+      </button>
+    </li>
+  );
+
+  return (
+    <div className="cv" data-view={view}>
+      <a className="skip" href="#cv-main">
+        Skip to the covers
+      </a>
+      <header className="cv-top glass">
+        <a className="cv-back" href={href("/")} aria-label="Back to the feed">
+          <Icon icon={ArrowLeft01Icon} size={22} />
+        </a>
+        <h1>{archive.title}</h1>
+      </header>
+
+      <main id="cv-main" className="cv-main" tabIndex={-1}>
+        <Canvas open={show} isLit={isLit} hidden={view !== "canvas"} opened={open} />
+        {view === "wall" ? (
+          <div className="cv-scroll">
+            {genres.map((g) => {
+              const list = lit.filter((c) => c.genre === g.id);
+              if (!list.length) return null;
+              return (
+                <section key={g.id} aria-label={g.label}>
+                  <ul className="cv-wall">{list.map(tile)}</ul>
+                </section>
+              );
+            })}
+          </div>
+        ) : null}
+        {view === "colour" ? (
+          <div className="cv-scroll">
+            <ul className="cv-field">{byColour.filter(isLit).map(tile)}</ul>
+          </div>
+        ) : null}
+      </main>
+
+      {filtering ? (
+        <div className="cv-filter glass" role="dialog" aria-label="Filter the covers">
+          <div className="cv-chips" role="group" aria-label="Genre">
+            {genres.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                aria-pressed={filter.genres.includes(g.id)}
+                onClick={() => toggle("genres", g.id)}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
+          <div className="cv-chips" role="group" aria-label="Decade">
+            {decades.map((d) => (
+              <button
+                key={d}
+                type="button"
+                aria-pressed={filter.decades.includes(d)}
+                onClick={() => toggle("decades", d)}
+              >
+                {decadeLabel(d)}
+              </button>
+            ))}
+          </div>
+          {filtered ? (
+            <button
+              type="button"
+              className="cv-clear"
+              onClick={() => animate(() => setFilter({ genres: [], decades: [] }))}
+            >
+              Show all
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+
+      <nav className="cv-bar glass" aria-label="View and filter">
+        <div className="cv-views" role="radiogroup" aria-label="View">
+          {views.map((v, i) => (
+            <button
+              key={v.id}
+              type="button"
+              role="radio"
+              aria-checked={view === v.id}
+              aria-label={v.label}
+              title={`${v.label} (${i + 1})`}
+              onClick={() => switchTo(v.id)}
+            >
+              <Icon icon={v.icon} size={22} />
+            </button>
+          ))}
+        </div>
+        <span className="cv-rule" aria-hidden="true" />
+        <button
+          type="button"
+          className={`cv-filter-button ${filtered ? "is-on" : ""}`}
+          aria-label={filtered ? "Filter, on" : "Filter"}
+          aria-expanded={filtering}
+          title="Filter (F)"
+          onClick={() => setFiltering((f) => !f)}
+        >
+          <Icon icon={FilterHorizontalIcon} size={22} />
+        </button>
+      </nav>
+
+      {open ? <Detail cover={open} close={() => show(null)} step={step} /> : null}
+    </div>
+  );
+}
+
+/* One cover, large, on a field of its own colour. Swipe or use the arrows to
+   move through the covers in the current view. */
+function Detail({ cover, close, step }: { cover: Cover; close: () => void; step: (d: 1 | -1) => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const links = listen(cover);
+  useEffect(() => closeRef.current?.focus({ preventScroll: true }), []);
+  return (
+    <div
+      className="cv-detail"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cv-detail-title"
+      style={{ "--c": cover.color } as CSSProperties}
+      onClick={(e) => e.target === e.currentTarget && close()}
+      onPointerDown={(e) => (swipe.current = { x: e.clientX, y: e.clientY })}
+      onPointerUp={(e) => {
+        const s = swipe.current;
+        swipe.current = null;
+        if (!s) return;
+        const dx = e.clientX - s.x;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - s.y)) step(dx < 0 ? 1 : -1);
+      }}
+    >
+      <button ref={closeRef} type="button" className="cv-round cv-close glass" aria-label="Close" onClick={close}>
+        <Icon icon={Cancel01Icon} size={22} />
+      </button>
+      <figure>
+        <img
+          src={image(cover)}
+          alt={`Cover of ${cover.title} by ${cover.artist}`}
+          width={480}
+          height={480}
+          draggable={false}
+          style={{ viewTransitionName: `cv-${cover.n}` }}
+        />
+        <figcaption key={cover.n}>
+          <h2 id="cv-detail-title">{cover.title}</h2>
+          <p>
+            {cover.artist} · {cover.year}
+          </p>
+          <span className="cv-listen">
+            <a href={links.apple} target="_blank" rel="noreferrer" aria-label={`Listen on Apple Music`}>
+              <Icon icon={AppleMusicIcon} size={20} />
+            </a>
+            <a href={links.spotify} target="_blank" rel="noreferrer" aria-label={`Listen on Spotify`}>
+              <Icon icon={SpotifyIcon} size={20} />
+            </a>
+          </span>
+        </figcaption>
+      </figure>
+      <button type="button" className="cv-round cv-prev glass" aria-label="Previous cover" onClick={() => step(-1)}>
+        <Icon icon={ArrowLeft01Icon} size={22} />
+      </button>
+      <button type="button" className="cv-round cv-next glass" aria-label="Next cover" onClick={() => step(1)}>
+        <Icon icon={ArrowRight01Icon} size={22} />
+      </button>
+    </div>
+  );
+}

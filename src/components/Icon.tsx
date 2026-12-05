@@ -36,6 +36,11 @@ export {
   WorkflowSquare01Icon,
   StarIcon,
   Settings01Icon,
+  Move01Icon,
+  GridViewIcon,
+  ColorsIcon,
+  AppleMusicIcon,
+  SpotifyIcon,
 } from "@hugeicons/core-free-icons";
 
 /* Every icon is decorative: the control around it carries the name. */

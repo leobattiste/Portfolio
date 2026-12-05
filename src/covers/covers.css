@@ -1,0 +1,432 @@
+/* The art of album covers. Full screen; the covers are the page. The glass
+   bars are the site's own, so it still feels like part of it. */
+
+:root[data-app="covers"],
+:root[data-app="covers"] body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.cv {
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.cv-main {
+  position: absolute;
+  inset: 0;
+  outline: none;
+}
+
+/* Title bar, top left: back and the name. */
+.cv-top {
+  position: fixed;
+  z-index: 5;
+  top: calc(0.75rem + env(safe-area-inset-top));
+  left: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  height: var(--control);
+  padding: 0 1.1rem 0 0;
+  border-radius: 999px;
+}
+.cv-top h1 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.cv-back {
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  border-radius: 50%;
+  color: var(--ink);
+}
+
+/* The floating bar: three views, a rule, the filter. */
+.cv-bar {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: var(--bar-gap);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: var(--bar);
+  padding: 0.3125rem;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  view-transition-name: cv-bar;
+}
+.cv-views {
+  display: flex;
+}
+.cv-bar button {
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 100%;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.2s var(--ease);
+}
+.cv-bar button[aria-checked="true"] {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.cv-bar button:active {
+  transform: scale(0.92);
+}
+.cv-rule {
+  width: 1px;
+  height: 1.5rem;
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.cv-filter-button {
+  position: relative;
+}
+.cv-filter-button.is-on::after {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  right: 1.05rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--marigold);
+}
+
+/* Filters open above the bar. */
+.cv-filter {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  bottom: calc(var(--bar) + var(--bar-gap) + 0.75rem);
+  display: grid;
+  gap: 0.75rem;
+  width: min(30rem, calc(100% - 1.5rem));
+  padding: 0.875rem;
+  border-radius: 1.625rem;
+  transform: translateX(-50%);
+  animation: cv-rise 0.3s var(--ease);
+}
+.cv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.cv-chips button,
+.cv-clear {
+  height: 2.25rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 520;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.cv-chips button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.cv-clear {
+  justify-self: start;
+  background: none;
+  padding: 0 0.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@keyframes cv-rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+}
+
+/* Canvas */
+.cv-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cv-canvas:active {
+  cursor: grabbing;
+}
+.cv-canvas[hidden] {
+  display: none;
+}
+.cv-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.cv-spot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--c);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.18),
+    0 18px 40px -18px rgb(0 0 0 / 0.55);
+  transform: rotate(var(--tilt));
+  cursor: inherit;
+  transition:
+    transform 0.35s var(--ease),
+    opacity 0.35s var(--ease),
+    filter 0.35s var(--ease);
+}
+.cv-spot img,
+.cv-wall img,
+.cv-field img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .cv-spot:hover {
+    z-index: 2;
+    transform: rotate(0deg) scale(1.06);
+  }
+}
+.cv-spot:focus-visible {
+  z-index: 2;
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+.cv-spot.is-dim {
+  opacity: 0.1;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+/* The one entrance: covers drop onto the table, from the middle outward. */
+.cv-canvas[data-ready=""] .cv-spot {
+  animation: cv-drop 0.7s var(--ease) both;
+  animation-delay: calc(var(--i) * 9ms);
+}
+@keyframes cv-drop {
+  from {
+    opacity: 0;
+    transform: rotate(calc(var(--tilt) * 3)) scale(1.25);
+  }
+}
+
+/* Wall and colour field scroll under the bars. */
+.cv-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(var(--control) + 1.5rem + env(safe-area-inset-top)) 0.75rem
+    calc(var(--bar) + var(--bar-gap) + 1.25rem);
+}
+.cv-scroll section + section {
+  margin-top: 0.5rem;
+}
+.cv-wall,
+.cv-field {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 90rem;
+}
+.cv-wall {
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.5rem;
+}
+.cv-field {
+  /* One seamless field, the colours running into each other. */
+  grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr));
+  gap: 0;
+}
+.cv-wall li,
+.cv-field li {
+  aspect-ratio: 1;
+}
+.cv-wall button,
+.cv-field button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.cv-wall button {
+  border-radius: 6px;
+  transition: transform 0.25s var(--ease);
+}
+.cv-field button {
+  border-radius: 0;
+}
+.cv-wall button:active,
+.cv-field button:active {
+  transform: scale(0.96);
+}
+.cv-wall button:focus-visible,
+.cv-field button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (min-width: 48rem) {
+  .cv-scroll {
+    padding-inline: 1.5rem;
+  }
+  .cv-wall {
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 0.75rem;
+  }
+  .cv-field {
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  }
+}
+
+/* One cover, large, on its own colour. */
+.cv-detail {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 4.5rem 1.25rem 6rem;
+  background: color-mix(in srgb, var(--c) 42%, #08080a);
+  color: #f4f4f6;
+  transition: background-color 0.45s var(--ease);
+  animation: cv-fade 0.3s var(--ease);
+  touch-action: pan-y;
+}
+.cv-detail figure {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  margin: 0;
+  pointer-events: none;
+}
+.cv-detail img {
+  width: min(84vw, 56vh, 34rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.7);
+}
+.cv-detail figcaption {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  text-align: center;
+  pointer-events: auto;
+  animation: cv-fade 0.4s var(--ease);
+}
+.cv-detail h2 {
+  font-size: 1.375rem;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.cv-detail p {
+  color: rgb(244 244 246 / 0.7);
+}
+.cv-listen {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.cv-listen a,
+.cv-round {
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  border: 0;
+  border-radius: 50%;
+  color: #f4f4f6;
+  cursor: pointer;
+}
+.cv-listen a {
+  background: rgb(255 255 255 / 0.12);
+}
+.cv-listen a:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+.cv-detail .glass {
+  --glass-bg: rgb(255 255 255 / 0.12);
+  color: #f4f4f6;
+}
+.cv-close {
+  position: absolute;
+  top: calc(0.75rem + env(safe-area-inset-top));
+  right: 0.75rem;
+}
+.cv-prev,
+.cv-next {
+  position: absolute;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+}
+.cv-prev {
+  left: calc(50% - var(--control) - 0.5rem);
+}
+.cv-next {
+  left: calc(50% + 0.5rem);
+}
+@media (min-width: 48rem) {
+  .cv-prev,
+  .cv-next {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+  .cv-prev {
+    left: 1.5rem;
+  }
+  .cv-next {
+    left: auto;
+    right: 1.5rem;
+  }
+}
+@keyframes cv-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-spot,
+  .cv-detail,
+  .cv-detail figcaption,
+  .cv-filter {
+    animation: none;
+    transition: none;
+  }
+}
+:root[data-motion="reduce"] .cv * {
+  animation: none !important;
+}

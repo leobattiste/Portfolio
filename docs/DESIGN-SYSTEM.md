@@ -111,3 +111,7 @@ Motion answers something the visitor did; nothing animates on its own on page lo
 
 - **Favicon:** Leo's initials in Schibsted Grotesk Bold on an ink tile. The SVG flips to a light tile in dark browser tabs. `favicon.ico` (16/32/48) covers browsers and crawlers that don't take SVG; `apple-touch-icon.png` is the square 180px version (iOS rounds it). Regenerate with `python3 scripts/brand/favicon.py` (the letters are outlined by `scripts/brand/glyphs.py`, so the icon needs no web font).
 - **Share image (`og.png`, 1200×630):** Leo's name, role and address beside his colour photo, on the site's dark theme (`#131417` paper, `#ecedef` ink). No tab bar, no post previews. Drawn from the site's real font, colors, icons and photo by `node scripts/brand/og.mjs` (needs Playwright on the machine). Posts with their own cover still use that cover.
+
+## The art of album covers
+
+`/the-art-of-album-covers/` is a full-screen archive of 100 album covers (`src/covers/`, data in `content/album-covers.json`). Covers are copies from the Cover Art Archive, served from `src/assets/covers/` (480px and a 200px `-s` copy); each album keeps its MusicBrainz release-group ID. Three views from the floating bar: Canvas (drag, fling, pinch or ctrl-scroll to zoom), Wall (by genre) and Colour (by each cover's dominant colour). Filters dim covers on the canvas and hide them in the grids. The address keeps `?view=` and the open cover `?a=`. Keys: 1–3 views, F filter, arrows and Escape in an open cover.

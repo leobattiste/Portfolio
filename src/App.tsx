@@ -7,6 +7,7 @@ import { Messages } from "@/components/Messages";
 import { Profile } from "@/components/Profile";
 import { Privacy, Terms } from "@/components/Legal";
 import { Settings } from "@/components/Settings";
+import { CoversApp } from "@/covers/CoversApp";
 
 function NotFound() {
   return (
@@ -71,6 +72,8 @@ function Admin() {
 
 export function App({ path }: { path: string }) {
   if (path === "/admin/") return <Admin />;
+  // A full-screen app of its own: no tab bar, its own controls.
+  if (path === "/the-art-of-album-covers/") return <CoversApp />;
   // A full-screen app of its own: no tab bar, its own controls.
   return (
     <ContentProvider>
