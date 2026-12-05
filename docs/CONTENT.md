@@ -12,14 +12,6 @@ Copy `content/projects/_template.json` to a new filename. Set a unique lowercase
 
 Pheelm is the first published project. Its copy is based on Leo's confirmed ownership, the public product, and the repository. Add research, iterations, screenshots, and verified outcomes as they become available. The `sources` field is editorial provenance and is not rendered.
 
-### The Art of Album Covers
-
-The Art of Album Covers opens an interactive archive at `/p/the-art-of-album-covers/`, outside the feed's narrow page shell. Its project file is bundled with the application and remains in the feed when database content loads, unless a live entry already uses its slug. This exception applies only to this interactive project; other file content remains fallback content. Edit its selection in `content/album-covers.json`. The original release years and nine genre groupings are editorial data; the catalogue numbers identify entries and do not rank them. Artwork comes from the Cover Art Archive, with MusicBrainz and image source links retained per entry.
-
-The canvas supports panning, moving sleeves, zooming, and resetting. The grouped grid opens by default on mobile.
-
-Artwork is served locally from `src/assets/album-covers/`, with MusicBrainz and Cover Art Archive provenance recorded per entry. Run `python3 scripts/fetch-album-covers.py` to resume missing artwork, or add `--ids 20 93 --refresh` to refresh particular sleeves. The importer rate-limits MusicBrainz and preserves the curated titles, artists, years, and genre order. Specific release overrides retain the original UK *Is This It* and Zippo *Catch a Fire* sleeves.
-
 ## Journal
 
 Create `content/journal/your-story.md`. Start with JSON metadata between `---` lines, followed by Markdown. See `art-of-simplicity.md` for a published example. Required metadata: slug, title, description, topic, date (YYYY-MM-DD), published. Each entry becomes a Journal post at `/p/slug/`, and its topic becomes its hashtag (or list `tags`).

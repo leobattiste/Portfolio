@@ -8,11 +8,11 @@ import {
 } from "react";
 import raw from "../../.build/content.json";
 import type { Post, About, Content } from "@/types";
-import { fetchContent, postPath, withBundledProjects } from "../content-model.mjs";
+import { fetchContent, postPath } from "../content-model.mjs";
 
 export const site = raw.site;
 export const backend = site.backend as { url: string; key: string };
-// Live content replaces this once loaded, retaining the bundled archive entry.
+// The content the site was built with. Live content replaces it once loaded.
 export const initial: Content = {
   posts: raw.posts as Post[],
   about: raw.about as About,
@@ -37,7 +37,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         ) => {
           if (active && live)
             setContent({
-              posts: withBundledProjects(live.posts, initial.posts),
+              posts: live.posts,
               about: { ...initial.about, ...(live.about || {}) },
             });
         },

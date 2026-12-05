@@ -4,7 +4,7 @@ import { JSDOM } from "jsdom";
 import { readFile } from "node:fs/promises";
 
 // Exercise the actual React components in a DOM, without replacing the browser QA requirement.
-test("Feed, contact, and album archive interactions work together", async () => {
+test("Feed filters, likes and the contact page work together", async () => {
   const dom = new JSDOM(
     await readFile(new URL("../dist/index.html", import.meta.url), "utf8"),
     { url: "https://portfolio.test/", pretendToBeVisual: true },
@@ -205,64 +205,6 @@ test("Feed, contact, and album archive interactions work together", async () => 
     // The test is offline, so the message can't be delivered; the page says so.
     assert.ok(document.querySelector(".bubble-status").textContent.includes("Not delivered"));
     assert.ok([...document.querySelectorAll("button")].some((b) => b.textContent === "Try again"));
-
-    // Hydrate the archive's own prerendered grid, as on a direct mobile visit.
-    await React.act(async () => root.unmount());
-    root = null;
-    const archiveDocument = new JSDOM(await readFile(new URL("../dist/p/the-art-of-album-covers/index.html", import.meta.url), "utf8"));
-    document.getElementById("root").innerHTML = archiveDocument.window.document.getElementById("root").innerHTML;
-    archiveDocument.window.close();
-    hydrationErrors.length = 0;
-    await render("/p/the-art-of-album-covers/");
-    assert.deepEqual(hydrationErrors, [], "the archive's static grid hydrates without mismatches");
-    assert.equal(document.querySelector(".album-archive").dataset.view, "grid", "mobile starts in the grid");
-    const sleeves = () => document.querySelectorAll(".archive-grid-sleeve");
-    assert.equal(sleeves().length, 100);
-    assert.equal(document.querySelectorAll(".archive-genre-section").length, 9);
-    assert.ok(!document.querySelector(".tabbar"), "the archive uses its own controls");
-
-    const genre = document.querySelector(".archive-genre select");
-    const jazz = [...genre.options].find((option) => option.textContent === "Jazz");
-    await React.act(async () => {
-      Object.getOwnPropertyDescriptor(win.HTMLSelectElement.prototype, "value").set.call(genre, jazz.value);
-      genre.dispatchEvent(new win.Event("change", { bubbles: true }));
-      await new Promise((r) => setTimeout(r, 20));
-    });
-    assert.equal(sleeves().length, 10, "genre filtering shows the ten jazz sleeves");
-    const searchAlbums = () => document.querySelector('[aria-label="Search albums or artists"]');
-    await type(searchAlbums(), "A Love Supreme");
-    assert.equal(sleeves().length, 1);
-    assert.match(sleeves()[0].textContent, /John Coltrane/);
-    await type(searchAlbums(), "no-such-album-in-the-archive");
-    assert.ok(document.querySelector(".archive-empty"));
-    assert.equal(sleeves().length, 0);
-    await click(document.querySelector(".archive-empty button"));
-    assert.equal(searchAlbums().value, "");
-    assert.equal(genre.value, "");
-    assert.equal(sleeves().length, 100, "clearing filters restores the whole collection");
-
-    await click([...document.querySelectorAll(".archive-view button")].find((button) => button.textContent === "Canvas"));
-    assert.equal(document.querySelectorAll(".archive-sleeve").length, 100);
-    const wheelCanvas = async () => {
-      const stage = document.querySelector(".archive-stage");
-      // JSDOM has no layout; give the real camera bounds a usable viewport.
-      Object.defineProperty(stage, "clientWidth", { value: 1000, configurable: true });
-      Object.defineProperty(stage, "clientHeight", { value: 600, configurable: true });
-      const before = document.querySelector(".archive-world").style.transform;
-      await React.act(async () => {
-        stage.dispatchEvent(new win.WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: 80 }));
-        await new Promise((r) => setTimeout(r, 20));
-      });
-      assert.notEqual(document.querySelector(".archive-world").style.transform, before, "wheel input pans the canvas");
-    };
-    await wheelCanvas();
-    await type(searchAlbums(), "no-such-album-in-the-archive");
-    assert.ok(document.querySelector(".archive-empty"));
-    assert.ok(!document.querySelector(".archive-stage"));
-    await click(document.querySelector(".archive-empty button"));
-    assert.equal(document.querySelector(".album-archive").dataset.view, "canvas");
-    assert.ok(document.querySelector(".archive-stage"), "the canvas returns after clearing no results");
-    await wheelCanvas();
   } finally {
     await React.act(async () => root.unmount());
     win.close();
