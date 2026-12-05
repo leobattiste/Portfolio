@@ -233,12 +233,15 @@ export function CoversApp() {
 /* One cover, large, on a field of its own colour. Swipe or use the arrows to
    move through the covers in the current view. */
 function Detail({ cover, close, step }: { cover: Cover; close: () => void; step: (d: 1 | -1) => void }) {
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const links = listen(cover);
-  useEffect(() => closeRef.current?.focus({ preventScroll: true }), []);
+  useEffect(() => panel.current?.focus({ preventScroll: true }), []);
+  useEffect(() => panel.current?.scrollTo({ top: 0 }), [cover]);
   return (
     <div
+      ref={panel}
+      tabIndex={-1}
       className="cv-detail"
       role="dialog"
       aria-modal="true"
@@ -254,7 +257,7 @@ function Detail({ cover, close, step }: { cover: Cover; close: () => void; step:
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - s.y)) step(dx < 0 ? 1 : -1);
       }}
     >
-      <button ref={closeRef} type="button" className="cv-round cv-close glass" aria-label="Close" onClick={close}>
+      <button type="button" className="cv-round cv-close glass" aria-label="Close" onClick={close}>
         <Icon icon={Cancel01Icon} size={22} />
       </button>
       <figure>
@@ -271,6 +274,17 @@ function Detail({ cover, close, step }: { cover: Cover; close: () => void; step:
           <p>
             {cover.artist} · {cover.year}
           </p>
+          <p className="cv-note">{cover.note}</p>
+          {cover.credits.length ? (
+            <dl className="cv-credits">
+              {cover.credits.map((c) => (
+                <div key={c.role + c.name}>
+                  <dt>{c.role}</dt>
+                  <dd>{c.name}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
           <span className="cv-listen">
             <a href={links.apple} target="_blank" rel="noreferrer" aria-label={`Listen on Apple Music`}>
               <Icon icon={AppleMusicIcon} size={20} />

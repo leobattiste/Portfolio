@@ -50,7 +50,18 @@
    "color": "#000000",
    "hue": -1,
    "light": 0,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Hipgnosis (Storm Thorgerson, Aubrey Powell)"
+    },
+    {
+     "role": "Illustration",
+     "name": "George Hardie"
+    }
+   ],
+   "note": "Rick Wright asked for something simple and bold, so Hipgnosis adapted a textbook photo of a prism splitting light. The spectrum carries on across the gatefold."
   },
   {
    "n": 2,
@@ -63,7 +74,18 @@
    "color": "#13232a",
    "hue": -1,
    "light": 12,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Iain Macmillan"
+    },
+    {
+     "role": "Design",
+     "name": "John Kosh"
+    }
+   ],
+   "note": "Shot from a stepladder outside EMI Studios on 8 August 1969 while a policeman held the traffic, from a sketch by Paul McCartney. The band chose the one frame where they walk in step."
   },
   {
    "n": 3,
@@ -76,7 +98,22 @@
    "color": "#88d0eb",
    "hue": 196,
    "light": 73,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Peter Blake, Jann Haworth"
+    },
+    {
+     "role": "Photography",
+     "name": "Michael Cooper"
+    },
+    {
+     "role": "Art direction",
+     "name": "Robert Fraser"
+    }
+   ],
+   "note": "A life-size collage of cardboard cut-outs of cultural figures, with Madame Tussauds waxworks of the Beatles. It won the 1968 Grammy for Best Album Cover."
   },
   {
    "n": 4,
@@ -89,7 +126,14 @@
    "color": "#ffffff",
    "hue": -1,
    "light": 100,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Cover art",
+     "name": "Andy Warhol"
+    }
+   ],
+   "note": "Early copies had a peelable banana sticker printed “Peel slowly and see”, with a pink banana underneath. The special printing helped delay the release."
   },
   {
    "n": 5,
@@ -102,7 +146,18 @@
    "color": "#0066b1",
    "hue": 205,
    "light": 35,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Kirk Weddle"
+    },
+    {
+     "role": "Art direction",
+     "name": "Robert Fisher"
+    }
+   ],
+   "note": "Kurt Cobain had the idea after a documentary about underwater births. Weddle photographed four-month-old Spencer Elden in a Pasadena pool; the dollar on a fishhook was added afterwards."
   },
   {
    "n": 6,
@@ -115,7 +170,22 @@
    "color": "#ffffff",
    "hue": -1,
    "light": 100,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Hipgnosis (Storm Thorgerson, Aubrey Powell)"
+    },
+    {
+     "role": "Photography",
+     "name": "Aubrey Powell"
+    },
+    {
+     "role": "Graphics",
+     "name": "George Hardie"
+    }
+   ],
+   "note": "Two stuntmen shook hands on the Warner Bros. backlot while one was actually set on fire. The record first came sealed in black cellophane, hiding the image."
   },
   {
    "n": 7,
@@ -128,7 +198,22 @@
    "color": "#986264",
    "hue": 358,
    "light": 49,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Brian Duffy"
+    },
+    {
+     "role": "Make-up",
+     "name": "Pierre Laroche"
+    },
+    {
+     "role": "Airbrushing",
+     "name": "Philip Castle"
+    }
+   ],
+   "note": "Duffy said the lightning bolt came from the logo on a rice cooker, and added the small teardrop on Bowie’s collarbone himself."
   },
   {
    "n": 8,
@@ -141,7 +226,22 @@
    "color": "#161500",
    "hue": 57,
    "light": 4,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Concept",
+     "name": "Andy Warhol"
+    },
+    {
+     "role": "Photography",
+     "name": "Billy Name"
+    },
+    {
+     "role": "Design",
+     "name": "Craig Braun"
+    }
+   ],
+   "note": "The sleeve had a real working zipper over a photo of a man in jeans. Early shipments came back with the zipper dented into the vinyl."
   },
   {
    "n": 9,
@@ -154,7 +254,14 @@
    "color": "#ffffff",
    "hue": -1,
    "light": 100,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Richard Hamilton"
+    }
+   ],
+   "note": "Hamilton made a plain white sleeve as the opposite of Sgt. Pepper. The name was embossed, and early copies were individually numbered like an art edition."
   },
   {
    "n": 10,
@@ -167,7 +274,18 @@
    "color": "#fffce9",
    "hue": 52,
    "light": 96,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Herbert Worthington"
+    },
+    {
+     "role": "Design",
+     "name": "Desmond Strobel"
+    }
+   ],
+   "note": "Stevie Nicks in her “Rhiannon” stage costume beside Mick Fleetwood, who wears the wooden toilet-chain balls he hung from his belt on stage."
   },
   {
    "n": 11,
@@ -180,7 +298,14 @@
    "color": "#001516",
    "hue": 183,
    "light": 4,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Peter Saville"
+    }
+   ],
+   "note": "Bernard Sumner found a plot of radio waves from the pulsar CP 1919 in an astronomy encyclopedia. Saville turned it white on black and left the sleeve without any text."
   },
   {
    "n": 12,
@@ -193,7 +318,18 @@
    "color": "#d9b2a5",
    "hue": 15,
    "light": 75,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Pennie Smith"
+    },
+    {
+     "role": "Design",
+     "name": "Ray Lowry"
+    }
+   ],
+   "note": "Paul Simonon smashing his bass at the New York Palladium in 1979. Smith thought the shot too blurry to use; Lowry’s pink and green lettering copies Elvis Presley’s debut."
   },
   {
    "n": 13,
@@ -206,7 +342,18 @@
    "color": "#382b2e",
    "hue": -1,
    "light": 19,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Brian Ward"
+    },
+    {
+     "role": "Colouring",
+     "name": "Terry Pastor"
+    }
+   ],
+   "note": "Shot on a rainy night on London’s Heddon Street under the “K. West” sign, then hand-coloured from a black-and-white print. A plaque marks the spot since 2012."
   },
   {
    "n": 14,
@@ -219,7 +366,14 @@
    "color": "#9d6441",
    "hue": 23,
    "light": 44,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design and photography",
+     "name": "Hipgnosis (Aubrey Powell, Storm Thorgerson)"
+    }
+   ],
+   "note": "Inspired by Arthur C. Clarke’s Childhood’s End: the children climbing the Giant’s Causeway are composites of two siblings, and the strange colours came from mistakes in hand-tinting."
   },
   {
    "n": 15,
@@ -232,7 +386,18 @@
    "color": "#8d5d3f",
    "hue": 23,
    "light": 40,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Concept",
+     "name": "Roger Waters"
+    },
+    {
+     "role": "Design",
+     "name": "Hipgnosis (Storm Thorgerson, Aubrey Powell)"
+    }
+   ],
+   "note": "An inflatable pig was flown over Battersea Power Station; during the shoot it broke loose and drifted into Heathrow’s flight paths. The final image is a composite."
   },
   {
    "n": 16,
@@ -245,7 +410,14 @@
    "color": "#141413",
    "hue": -1,
    "light": 8,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Mick Rock"
+    }
+   ],
+   "note": "Rock based the overhead lighting on a Marlene Dietrich still from Shanghai Express. The four-face pose came back a year later in the “Bohemian Rhapsody” video."
   },
   {
    "n": 17,
@@ -258,7 +430,18 @@
    "color": "#1d1d1d",
    "hue": -1,
    "light": 11,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Anton Corbijn"
+    },
+    {
+     "role": "Design",
+     "name": "Steve Averill"
+    }
+   ],
+   "note": "Shot over three days in December 1986 on a panoramic camera. The cover is Zabriskie Point in Death Valley; the lone Joshua tree is inside the gatefold."
   },
   {
    "n": 18,
@@ -271,7 +454,14 @@
    "color": "#cce0ec",
    "hue": 202,
    "light": 86,
-   "type": "illustration"
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Stanley Donwood, Thom Yorke"
+    }
+   ],
+   "note": "A collage made on an Apple Mac: white motorways, fragments of text and pictogram-like symbols, credited to “The White Chocolate Farm”."
   },
   {
    "n": 19,
@@ -284,7 +474,18 @@
    "color": "#e42397",
    "hue": 324,
    "light": 52,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Sleeve",
+     "name": "Designland"
+    },
+    {
+     "role": "Photography",
+     "name": "Angus Cameron"
+    }
+   ],
+   "note": "A blurred pink-and-red photograph, with the idea credited to the band. That it shows Kevin Shields’s guitar is often said but not confirmed."
   },
   {
    "n": 20,
@@ -297,7 +498,14 @@
    "color": "#f1f3ed",
    "hue": -1,
    "light": 94,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Colin Lane"
+    }
+   ],
+   "note": "A woman’s hip with a leather-gloved hand resting on it. The US release swapped it for an image of particle tracks in a bubble chamber."
   },
   {
    "n": 21,
@@ -310,7 +518,18 @@
    "color": "#5d4428",
    "hue": 32,
    "light": 26,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Vaughan Oliver (v23)"
+    },
+    {
+     "role": "Photography",
+     "name": "Simon Larbalestier"
+    }
+   ],
+   "note": "The haloed monkey refers to “Monkey Gone to Heaven”, one of a series of photographic tableaux made for 4AD to go with the album’s songs."
   },
   {
    "n": 22,
@@ -323,7 +542,18 @@
    "color": "#c2b374",
    "hue": 48,
    "light": 61,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Front photography",
+     "name": "Mick Rock"
+    },
+    {
+     "role": "Back photography",
+     "name": "Karl Stoecker"
+    }
+   ],
+   "note": "The front came from a slightly out-of-focus print of Reed on stage in London; Rock kept the washed-out, ghostly look because he liked it."
   },
   {
    "n": 23,
@@ -336,7 +566,14 @@
    "color": "#4b876d",
    "hue": 154,
    "light": 41,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "William V. “Red” Robertson"
+    }
+   ],
+   "note": "Presley caught mid-shout at a 1955 concert in Florida. RCA’s pink and green lettering was later copied by the Clash for London Calling."
   },
   {
    "n": 24,
@@ -349,7 +586,18 @@
    "color": "#ca4364",
    "hue": 345,
    "light": 53,
-   "type": "illustration"
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Martin Sharp"
+    },
+    {
+     "role": "Photography",
+     "name": "Bob Whitaker"
+    }
+   ],
+   "note": "Sharp painted a fluorescent psychedelic collage over photos of the band. He also wrote the lyrics to the album’s “Tales of Brave Ulysses”."
   },
   {
    "n": 25,
@@ -362,7 +610,14 @@
    "color": "#000014",
    "hue": 240,
    "light": 4,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Art direction and design",
+     "name": "Chris Bilheimer"
+    }
+   ],
+   "note": "A hand holding a heart-shaped grenade dripping blood: one stark image used on everything for the political rock opera, from singles to merchandise."
   },
   {
    "n": 26,
@@ -375,7 +630,22 @@
    "color": "#7f583e",
    "hue": 24,
    "light": 37,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Art direction",
+     "name": "Jo DiDonato"
+    },
+    {
+     "role": "Design",
+     "name": "Aimée Macauley"
+    },
+    {
+     "role": "Photography",
+     "name": "Danny Clinch"
+    }
+   ],
+   "note": "A photo of Nas at seven laid over the Queensbridge Houses. An early idea was Nas holding Jesus in a headlock, after a line from “Live at the Barbeque”."
   },
   {
    "n": 27,
@@ -388,7 +658,22 @@
    "color": "#6d0405",
    "hue": 359,
    "light": 22,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Jean Kelly (ZombArt)"
+    },
+    {
+     "role": "Lettering",
+     "name": "Nick Gamma"
+    },
+    {
+     "role": "Photography",
+     "name": "Joe Grant"
+    }
+   ],
+   "note": "Q-Tip wanted a painted woman like an Ohio Players cover. Kelly reworked the photo into glowing red and green on black, and the figure returned on later covers."
   },
   {
    "n": 28,
@@ -401,7 +686,18 @@
    "color": "#b3b2b2",
    "hue": -1,
    "light": 70,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Denis Rouvre"
+    },
+    {
+     "role": "Art direction",
+     "name": "Vlad Sepetov"
+    }
+   ],
+   "note": "Lamar and a crowd of shirtless young men with cash and champagne on the White House lawn, over a judge with X’s for eyes."
   },
   {
    "n": 29,
@@ -414,7 +710,18 @@
    "color": "#0f0f0f",
    "hue": -1,
    "light": 6,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Eric Coleman"
+    },
+    {
+     "role": "Design",
+     "name": "Jeff Jank"
+    }
+   ],
+   "note": "A close-up of MF DOOM cropped into a square inside a thick orange border like a Polaroid. No name, no title."
   },
   {
    "n": 30,
@@ -427,7 +734,14 @@
    "color": "#cf1d35",
    "hue": 352,
    "light": 46,
-   "type": "painting"
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Paintings",
+     "name": "George Condo"
+    }
+   ],
+   "note": "West commissioned several Condo paintings. The main one was pixelated or swapped for alternates, like a ballerina, by stores that objected to it."
   },
   {
    "n": 31,
@@ -440,7 +754,14 @@
    "color": "#a0884c",
    "hue": 43,
    "light": 46,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography and art direction",
+     "name": "Daniel Hastings"
+    }
+   ],
+   "note": "Members in stocking masks under gritty light. Hastings has said not everyone made the shoot, so the masks hid stand-ins."
   },
   {
    "n": 32,
@@ -453,7 +774,14 @@
    "color": "#222121",
    "hue": -1,
    "light": 13,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Art direction",
+     "name": "Kenny Gravillis"
+    }
+   ],
+   "note": "Five historical photos of “visual failure in society” became alternate covers. The main one shows police chasing two Black teenagers in 1960s Brooklyn."
   },
   {
    "n": 33,
@@ -466,7 +794,14 @@
    "color": "#231b1a",
    "hue": -1,
    "light": 12,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Eric Poppleton"
+    }
+   ],
+   "note": "A low-angle shot looking up at the group standing over the camera, with Eazy-E pointing a gun at the viewer."
   },
   {
    "n": 34,
@@ -479,7 +814,18 @@
    "color": "#ffffff",
    "hue": -1,
    "light": 100,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Cey Adams (The Drawing Board)"
+    },
+    {
+     "role": "Photography",
+     "name": "Butch Belair"
+    }
+   ],
+   "note": "Sean Combs wanted a baby on the cover. The child, Keithroy Yearwood, was cast through an agency; Adams kept the type small to contrast with the title."
   },
   {
    "n": 35,
@@ -492,7 +838,18 @@
    "color": "#9b5e3c",
    "hue": 21,
    "light": 42,
-   "type": "illustration"
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Eric Johnson"
+    },
+    {
+     "role": "Art direction",
+     "name": "Erwin Gorostiza, Lauryn Hill"
+    }
+   ],
+   "note": "Hill’s face appears carved into a wooden school desk, after the album’s classroom theme. Gorostiza insisted Hill share the art-direction credit."
   },
   {
    "n": 36,
@@ -505,7 +862,18 @@
    "color": "#ffffff",
    "hue": -1,
    "light": 100,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Kimberly Holt"
+    },
+    {
+     "role": "Photography",
+     "name": "Daniel Jordan"
+    }
+   ],
+   "note": "A homage to Zig-Zag rolling papers, with Dre’s portrait in place of the brand’s soldier mascot."
   },
   {
    "n": 37,
@@ -518,7 +886,18 @@
    "color": "#000000",
    "hue": -1,
    "light": 0,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Marc Baptiste"
+    },
+    {
+     "role": "Graphic design",
+     "name": "Richard O. White"
+    }
+   ],
+   "note": "A moody portrait of the trio for an album framed as a crime-film score. Baptiste was born in Haiti."
   },
   {
    "n": 38,
@@ -531,7 +910,14 @@
    "color": "#a1397c",
    "hue": 321,
    "light": 43,
-   "type": "illustration"
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Takashi Murakami"
+    }
+   ],
+   "note": "Kanye’s Dropout Bear launched out of a colourful, anime-like dream city, closing his three-album bear series."
   },
   {
    "n": 39,
@@ -544,7 +930,18 @@
    "color": "#000000",
    "hue": -1,
    "light": 0,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Jason Clark"
+    },
+    {
+     "role": "Photography",
+     "name": "Donn Thompson, Stan Musilik"
+    }
+   ],
+   "note": "A low-lit portrait with a glowing green “2001” set in Russell Square, a 1973 typeface, for a turn-of-the-millennium look."
   },
   {
    "n": 40,
@@ -557,7 +954,18 @@
    "color": "#71422c",
    "hue": 19,
    "light": 31,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Mike Rush"
+    },
+    {
+     "role": "Photography",
+     "name": "Michael Lavine"
+    }
+   ],
+   "note": "The duo in front of a black-and-white US flag that hung in their Atlanta studio, also called Stankonia."
   },
   {
    "n": 41,
@@ -570,7 +978,18 @@
    "color": "#000000",
    "hue": -1,
    "light": 0,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "George Pryce"
+    },
+    {
+     "role": "Photography",
+     "name": "Ken Nahoum"
+    }
+   ],
+   "note": "Shakur shirtless with a Death Row medallion, throwing up a West Coast “W”. It is often wrongly credited to David LaChapelle."
   },
   {
    "n": 42,
@@ -583,7 +1002,18 @@
    "color": "#192026",
    "hue": -1,
    "light": 12,
-   "type": "illustration"
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Jason Jägel"
+    },
+    {
+     "role": "Design",
+     "name": "Jeff Jank"
+    }
+   ],
+   "note": "Paintings of DOOM eating breakfast and mixing chemicals in a forest. The CD back has a recipe for “Villainous Mac & Cheese”."
   },
   {
    "n": 43,
@@ -596,7 +1026,22 @@
    "color": "#277187",
    "hue": 194,
    "light": 34,
-   "type": "illustration"
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Concept",
+     "name": "D.L. Warfield"
+    },
+    {
+     "role": "Illustration",
+     "name": "Frank Gomez"
+    },
+    {
+     "role": "Design",
+     "name": "Nigel Sawyer"
+    }
+   ],
+   "note": "Drawn like a comic-book cover with André and Big Boi as interstellar heroes; the CD booklet was a full comic."
   },
   {
    "n": 44,
@@ -609,7 +1054,14 @@
    "color": "#010109",
    "hue": 240,
    "light": 2,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Jeremy Shatan"
+    }
+   ],
+   "note": "A fold-out panorama of Ludlow and Rivington Streets on Manhattan’s Lower East Side, stitched from several frames."
   },
   {
    "n": 45,
@@ -622,7 +1074,18 @@
    "color": "#b42825",
    "hue": 1,
    "light": 43,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Sacha Waldman"
+    },
+    {
+     "role": "Design",
+     "name": "Slang Inc."
+    }
+   ],
+   "note": "50 Cent behind a pane of glass that cracks outward from his cross pendant."
   },
   {
    "n": 46,
@@ -635,7 +1098,14 @@
    "color": "#270a17",
    "hue": 333,
    "light": 10,
-   "type": "painting"
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Mati Klarwein"
+    }
+   ],
+   "note": "A surreal gatefold painting with day and night, sea and fire on opposite panels, matching the record’s mix of jazz and psychedelia."
   },
   {
    "n": 47,
@@ -648,7 +1118,14 @@
    "color": "#151514",
    "hue": -1,
    "light": 8,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Jay Maisel"
+    }
+   ],
+   "note": "A close-up of Davis playing, washed in green and blue. The sleeve leans almost entirely on the photograph."
   },
   {
    "n": 48,
@@ -661,7 +1138,18 @@
    "color": "#2f4d55",
    "hue": 193,
    "light": 26,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Reid Miles"
+    },
+    {
+     "role": "Photography",
+     "name": "Francis Wolff"
+    }
+   ],
+   "note": "Coltrane, hand to his mouth, in a blue duotone: Blue Note’s pairing of Wolff’s session photos with Miles’s bold type."
   },
   {
    "n": 49,
@@ -674,7 +1162,9 @@
    "color": "#151515",
    "hue": -1,
    "light": 8,
-   "type": "photography"
+   "type": "photography",
+   "credits": [],
+   "note": "A black-and-white portrait of Coltrane in Impulse!’s orange-and-black gatefold, with his devotional poem printed inside."
   },
   {
    "n": 50,
@@ -687,7 +1177,14 @@
    "color": "#4e3c61",
    "hue": 269,
    "light": 31,
-   "type": "painting"
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "S. Neil Fujita"
+    }
+   ],
+   "note": "Fujita, Columbia’s art director, used his own abstract painting. He later designed the Godfather logo."
   },
   {
    "n": 51,
@@ -700,7 +1197,14 @@
    "color": "#a6896b",
    "hue": 31,
    "light": 54,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "William Claxton"
+    }
+   ],
+   "note": "The New York saxophonist dressed as a cowboy among desert scrub, for his first California session and his love of westerns."
   },
   {
    "n": 52,
@@ -713,7 +1217,18 @@
    "color": "#e8ee9f",
    "hue": 65,
    "light": 78,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Reid Miles"
+    },
+    {
+     "role": "Photography",
+     "name": "Francis Wolff"
+    }
+   ],
+   "note": "A cropped photo of Morgan against big, moving type. The title track became one of Blue Note’s biggest hits."
   },
   {
    "n": 53,
@@ -726,7 +1241,18 @@
    "color": "#0b72b9",
    "hue": 204,
    "light": 38,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Reid Miles"
+    },
+    {
+     "role": "Photography",
+     "name": "Francis Wolff"
+    }
+   ],
+   "note": "Almost all typography in deep blue with a small photo of Burrell, often shown as type doing the work of an image."
   },
   {
    "n": 54,
@@ -739,7 +1265,18 @@
    "color": "#82b6c2",
    "hue": 191,
    "light": 64,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Reid Miles"
+    },
+    {
+     "role": "Photography",
+     "name": "Francis Wolff"
+    }
+   ],
+   "note": "A shop-door “will be back” clock with too many hands, matching Dolphy’s off-kilter compositions."
   },
   {
    "n": 55,
@@ -752,7 +1289,9 @@
    "color": "#223c88",
    "hue": 225,
    "light": 33,
-   "type": "illustration"
+   "type": "illustration",
+   "credits": [],
+   "note": "Hancock as a figure with a head based on a West African mask crossed with the dials of electronic gear, for his turn to synthesizer funk."
   },
   {
    "n": 56,
@@ -765,7 +1304,18 @@
    "color": "#586962",
    "hue": -1,
    "light": 38,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Jim Hendin"
+    },
+    {
+     "role": "Art direction",
+     "name": "Curtis McNair"
+    }
+   ],
+   "note": "Gaye in a raincoat with raindrops on his collar, looking away: a quiet image for Motown’s first openly political album."
   },
   {
    "n": 57,
@@ -778,7 +1328,14 @@
    "color": "#5f5147",
    "hue": -1,
    "light": 33,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Joel Brodsky"
+    }
+   ],
+   "note": "Model Barbara Cheeseborough screaming, her head rising out of the soil. The back cover shows a skull in the same place."
   },
   {
    "n": 58,
@@ -791,7 +1348,14 @@
    "color": "#ffffff",
    "hue": -1,
    "light": 100,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Albert Watson"
+    }
+   ],
+   "note": "Watson covered Sade’s skin in metallic paint to suggest gold. She first refused it as the cover; a print is now in London’s National Portrait Gallery."
   },
   {
    "n": 59,
@@ -804,7 +1368,14 @@
    "color": "#d7413a",
    "hue": 3,
    "light": 54,
-   "type": "illustration"
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Art direction",
+     "name": "Curtis McNair"
+    }
+   ],
+   "note": "An orange disc spirals out from Wonder’s face. The double album came with a bonus EP and a 24-page booklet."
   },
   {
    "n": 60,
@@ -817,7 +1388,22 @@
    "color": "#090312",
    "hue": 264,
    "light": 4,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Art direction",
+     "name": "Prince"
+    },
+    {
+     "role": "Design",
+     "name": "Laura LiPuma"
+    },
+    {
+     "role": "Painting",
+     "name": "Doug Henders"
+    }
+   ],
+   "note": "Prince on his purple motorcycle in fog, on the Warner Bros. backlot, framed by a painted floral border."
   },
   {
    "n": 61,
@@ -830,7 +1416,14 @@
    "color": "#837161",
    "hue": -1,
    "light": 45,
-   "type": "illustration"
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Photography and montage",
+     "name": "Jean-Paul Goude"
+    }
+   ],
+   "note": "Goude cut and rejoined photos of Jones into a pose no body can actually hold, then hid the seams."
   },
   {
    "n": 62,
@@ -843,7 +1436,18 @@
    "color": "#967467",
    "hue": 17,
    "light": 50,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Gribbitt!"
+    },
+    {
+     "role": "Photography",
+     "name": "David Alexander"
+    }
+   ],
+   "note": "George Clinton in silver space gear stepping out of a flying saucer, the start of the P-Funk mothership mythology."
   },
   {
    "n": 63,
@@ -856,7 +1460,22 @@
    "color": "#000000",
    "hue": -1,
    "light": 0,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Marc Baptiste"
+    },
+    {
+     "role": "Styling",
+     "name": "Andrew Dosunmu"
+    },
+    {
+     "role": "Design",
+     "name": "Susan Bibeau"
+    }
+   ],
+   "note": "A warm sepia portrait of Badu in a towering headwrap that helped set neo-soul’s look."
   },
   {
    "n": 64,
@@ -869,7 +1488,18 @@
    "color": "#99503b",
    "hue": 13,
    "light": 42,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Thierry Le Gouès"
+    },
+    {
+     "role": "Design",
+     "name": "Len Peltier"
+    }
+   ],
+   "note": "A close, bare-chested portrait in sepia, the title handwritten across the lower half."
   },
   {
    "n": 65,
@@ -882,7 +1512,14 @@
    "color": "#e2e4e3",
    "hue": -1,
    "light": 89,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Wolfgang Tillmans"
+    }
+   ],
+   "note": "Ocean in a shower with green-dyed hair and his hands over his face. The cover says “blond”, the spelling of the physical release."
   },
   {
    "n": 66,
@@ -895,7 +1532,14 @@
    "color": "#0a395a",
    "hue": 205,
    "light": 20,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Carlota Guerrero"
+    }
+   ],
+   "note": "Solange looking straight at the camera, clips and pins still in her hair."
   },
   {
    "n": 67,
@@ -908,7 +1552,9 @@
    "color": "#789582",
    "hue": -1,
    "light": 53,
-   "type": "photography"
+   "type": "photography",
+   "credits": [],
+   "note": "A still from the film’s “Don’t Hurt Yourself” sequence: Beyoncé in cornrows and fur, leaning on a car. No photographer has been credited."
   },
   {
    "n": 68,
@@ -921,7 +1567,18 @@
    "color": "#000000",
    "hue": -1,
    "light": 0,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Toshi Yajima"
+    },
+    {
+     "role": "Design",
+     "name": "Graham Smith"
+    }
+   ],
+   "note": "A soft-focus portrait of Sade Adu that set the band’s understated look for years."
   },
   {
    "n": 69,
@@ -934,7 +1591,14 @@
    "color": "#955a44",
    "hue": 16,
    "light": 43,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Stephen Paley"
+    }
+   ],
+   "note": "No text at all: a custom US flag in red, white and black, with suns for stars. Three of the flags were made."
   },
   {
    "n": 70,
@@ -947,7 +1611,18 @@
    "color": "#b73c1c",
    "hue": 12,
    "light": 41,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Art direction",
+     "name": "Glen Christensen"
+    },
+    {
+     "role": "Package design",
+     "name": "Milton Sincoff"
+    }
+   ],
+   "note": "First pressings came in a die-cut, fold-out jacket with a flap showing the film’s characters."
   },
   {
    "n": 71,
@@ -960,7 +1635,14 @@
    "color": "#0b1619",
    "hue": -1,
    "light": 7,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Dick Zimmerman"
+    }
+   ],
+   "note": "Jackson reclines in a white suit from Zimmerman’s own wardrobe. A tiger cub was brought to the shoot for the gatefold."
   },
   {
    "n": 72,
@@ -973,7 +1655,22 @@
    "color": "#5e3832",
    "hue": 8,
    "light": 28,
-   "type": "painting"
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Sam Emerson"
+    },
+    {
+     "role": "Art direction",
+     "name": "Tony Lane, Nancy Donald"
+    },
+    {
+     "role": "Lettering",
+     "name": "Jeffrey Spear"
+    }
+   ],
+   "note": "The label chose Emerson’s black-leather photo over Greg Gorman’s, which went on the back. Spear made the logo with an airbrush and a photocopier."
   },
   {
    "n": 73,
@@ -986,7 +1683,14 @@
    "color": "#8b7d6d",
    "hue": -1,
    "light": 49,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Mark Ryden"
+    }
+   ],
+   "note": "A carnival of symbols framing Jackson’s eyes behind a mask, full of circus, industry and his own mythology."
   },
   {
    "n": 74,
@@ -999,7 +1703,14 @@
    "color": "#1d101c",
    "hue": -1,
    "light": 9,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Herb Ritts"
+    }
+   ],
+   "note": "A blue-tinted portrait of a platinum-blonde Madonna, head tilted back, in a classic Hollywood mood."
   },
   {
    "n": 75,
@@ -1012,7 +1723,14 @@
    "color": "#2b1904",
    "hue": 32,
    "light": 9,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Steven Meisel"
+    }
+   ],
+   "note": "A wedding dress and a “Boy Toy” belt on satin sheets."
   },
   {
    "n": 76,
@@ -1025,7 +1743,14 @@
    "color": "#000000",
    "hue": -1,
    "light": 0,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Nick Knight"
+    }
+   ],
+   "note": "Gaga’s head and torso merged with a motorcycle: half human, half machine."
   },
   {
    "n": 77,
@@ -1038,7 +1763,14 @@
    "color": "#cebb9e",
    "hue": 36,
    "light": 71,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Lowfield (Sarah Barlow, Stephen Schofield)"
+    }
+   ],
+   "note": "A cropped Polaroid from around 460 taken, mostly in a New York apartment. CDs came with 13 Polaroid-style prints."
   },
   {
    "n": 78,
@@ -1051,7 +1783,14 @@
    "color": "#8bcf00",
    "hue": 80,
    "light": 41,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Brent David Freaney (Special Offer, Inc.)"
+    }
+   ],
+   "note": "Lower-case “brat” in a deliberately low-resolution Arial Narrow on acid green. It became a summer-long meme."
   },
   {
    "n": 79,
@@ -1064,7 +1803,14 @@
    "color": "#000000",
    "hue": -1,
    "light": 0,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Kenneth Cappello"
+    }
+   ],
+   "note": "Eilish on the edge of a white bed in a dark room, eyes all white, grinning: the album’s nightmares and sleep paralysis."
   },
   {
    "n": 80,
@@ -1077,7 +1823,22 @@
    "color": "#8386a5",
    "hue": -1,
    "light": 58,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Nick Knight"
+    },
+    {
+     "role": "Art direction",
+     "name": "Alexander McQueen"
+    },
+    {
+     "role": "Design",
+     "name": "M/M Paris"
+    }
+   ],
+   "note": "McQueen styled Björk as a warrior with a ringed neck and kimono-like costume, then the image was reworked digitally."
   },
   {
    "n": 81,
@@ -1090,7 +1851,18 @@
    "color": "#000000",
    "hue": -1,
    "light": 0,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Liquid-metal photography",
+     "name": "Mitchell Feinberg"
+    },
+    {
+     "role": "Helmets",
+     "name": "Tony Gardner"
+    }
+   ],
+   "note": "The chrome Daft Punk logo, photographed as liquid metal."
   },
   {
    "n": 82,
@@ -1103,7 +1875,18 @@
    "color": "#000000",
    "hue": -1,
    "light": 0,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Creative direction",
+     "name": "Cédric Hervet"
+    },
+    {
+     "role": "Illustration",
+     "name": "Warren Fu"
+    }
+   ],
+   "note": "Two helmets split down the middle and joined into one face, with a plain title set like a 1970s LP."
   },
   {
    "n": 83,
@@ -1116,7 +1899,18 @@
    "color": "#e52223",
    "hue": 360,
    "light": 52,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Karl Klefisch"
+    },
+    {
+     "role": "Photography",
+     "name": "Günter Fröhling"
+    }
+   ],
+   "note": "The four in red shirts and black ties on a staircase, laid out after the Russian Constructivist El Lissitzky."
   },
   {
    "n": 84,
@@ -1129,7 +1923,14 @@
    "color": "#ffffff",
    "hue": -1,
    "light": 100,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Logo",
+     "name": "Paul Nicholson"
+    }
+   ],
+   "note": "The rounded Aphex Twin logo fills the sleeve and became Richard D. James’s lasting mark."
   },
   {
    "n": 85,
@@ -1142,7 +1943,14 @@
    "color": "#000000",
    "hue": -1,
    "light": 0,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "So Me"
+    }
+   ],
+   "note": "A glossy cross, also the title, on black. The limited digipak folds out into a cross."
   },
   {
    "n": 86,
@@ -1155,7 +1963,14 @@
    "color": "#649f92",
    "hue": 167,
    "light": 51,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Corinne Day"
+    }
+   ],
+   "note": "Moby mid-leap against a pale background, light and plain like the album’s mix of old blues and electronics."
   },
   {
    "n": 87,
@@ -1168,7 +1983,14 @@
    "color": "#ebd257",
    "hue": 50,
    "light": 63,
-   "type": "painting"
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Paul Cannell"
+    }
+   ],
+   "note": "A sun face in red, yellow and blue that began as a doodle and came to stand for early-’90s rave."
   },
   {
    "n": 88,
@@ -1181,7 +2003,14 @@
    "color": "#56130a",
    "hue": 7,
    "light": 19,
-   "type": "painting"
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Don Brautigam"
+    }
+   ],
+   "note": "Rows of white crosses tied with puppet strings to hands in a blood-red sky."
   },
   {
    "n": 89,
@@ -1194,7 +2023,14 @@
    "color": "#914239",
    "hue": -1,
    "light": 40,
-   "type": "painting"
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Derek Riggs"
+    }
+   ],
+   "note": "First painted for a single, then kept for the album: Eddie works the Devil as a puppet while the Devil works a smaller Eddie."
   },
   {
    "n": 90,
@@ -1207,7 +2043,14 @@
    "color": "#ffff61",
    "hue": 60,
    "light": 69,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Jamie Reid"
+    }
+   ],
+   "note": "Ransom-note lettering on fluorescent yellow and pink. A record-shop manager who displayed the title was prosecuted for indecency, and acquitted."
   },
   {
    "n": 91,
@@ -1220,7 +2063,14 @@
    "color": "#111111",
    "hue": -1,
    "light": 7,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Roberta Bayley"
+    }
+   ],
+   "note": "Leather jackets against a brick wall near CBGB, after a pricier studio shoot was rejected. Bayley was paid $125."
   },
   {
    "n": 92,
@@ -1233,7 +2083,14 @@
    "color": "#775d58",
    "hue": -1,
    "light": 41,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography and design",
+     "name": "Keith Macmillan (Keef)"
+    }
+   ],
+   "note": "Shot at Mapledurham Watermill on infrared-toned film; the cloaked figure is model Louisa Livingstone."
   },
   {
    "n": 93,
@@ -1246,7 +2103,14 @@
    "color": "#628ea0",
    "hue": 197,
    "light": 51,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Rod Dyer, Bob Weiner"
+    }
+   ],
+   "note": "The first pressing was shaped like a Zippo lighter with a hinged lid that flipped up. It was too costly and was replaced in 1974."
   },
   {
    "n": 94,
@@ -1259,7 +2123,9 @@
    "color": "#a89967",
    "hue": 46,
    "light": 53,
-   "type": "graphic"
+   "type": "graphic",
+   "credits": [],
+   "note": "Gold, embossed-style lettering on a burlap-like ground: a plain, title-only design from the Wailers’ own art department."
   },
   {
    "n": 95,
@@ -1272,7 +2138,14 @@
    "color": "#271d21",
    "hue": -1,
    "light": 13,
-   "type": "illustration"
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Illustration",
+     "name": "Lemi Ghariokwu"
+    }
+   ],
+   "note": "A cartoon of mindless soldiers for Fela’s satire of military obedience. The junta was angered, and the army raided his compound in 1977."
   },
   {
    "n": 96,
@@ -1285,7 +2158,14 @@
    "color": "#6b3737",
    "hue": 0,
    "light": 32,
-   "type": "painting"
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Mati Klarwein"
+    }
+   ],
+   "note": "Carlos Santana picked an existing Klarwein painting, Annunciation (1961), after seeing it in a magazine."
   },
   {
    "n": 97,
@@ -1298,7 +2178,14 @@
    "color": "#cfcbab",
    "hue": 53,
    "light": 74,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Susan Titelman"
+    }
+   ],
+   "note": "Photography from the Havana sessions in a quiet layout that introduced veteran Cuban musicians to the world."
   },
   {
    "n": 98,
@@ -1311,7 +2198,14 @@
    "color": "#1b040d",
    "hue": 337,
    "light": 6,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Jim Marshall"
+    }
+   ],
+   "note": "Cash asked for Marshall, who shot him at Folsom on 13 January 1968, the day of both concerts."
   },
   {
    "n": 99,
@@ -1324,7 +2218,18 @@
    "color": "#01165e",
    "hue": 226,
    "light": 19,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Tim Considine"
+    },
+    {
+     "role": "Design",
+     "name": "Gary Burden"
+    }
+   ],
+   "note": "A close-up of Mitchell tinted deep blue, matching the title and the album’s confessional tone."
   },
   {
    "n": 100,
@@ -1337,7 +2242,14 @@
    "color": "#998b79",
    "hue": -1,
    "light": 54,
-   "type": "photography"
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Don Hunstein"
+    }
+   ],
+   "note": "Dylan and Suze Rotolo walking arm in arm up snowy Jones Street in Greenwich Village."
   }
  ],
  "types": [

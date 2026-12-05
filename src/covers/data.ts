@@ -16,6 +16,10 @@ export type Cover = {
   hue: number;
   light: number;
   type: string;
+  /** Who made the cover, as credited on the sleeve. */
+  credits: { role: string; name: string }[];
+  /** A short story about the cover. */
+  note: string;
 };
 
 export const archive = data as {
