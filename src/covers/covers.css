@@ -316,7 +316,7 @@
   align-content: start;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: calc(4.5rem + env(safe-area-inset-top)) 1.25rem calc(6rem + env(safe-area-inset-bottom));
+  padding: calc(4.5rem + env(safe-area-inset-top)) 1.25rem calc(6.5rem + env(safe-area-inset-bottom));
   background: color-mix(in srgb, var(--c) 42%, #08080a);
   color: #f4f4f6;
   transition: background-color 0.45s var(--ease);
@@ -339,9 +339,10 @@
 }
 .cv-detail figcaption {
   display: grid;
-  justify-items: center;
+  justify-items: start;
+  justify-self: stretch;
   gap: 0.25rem;
-  text-align: center;
+  text-align: left;
   pointer-events: auto;
   animation: cv-fade 0.4s var(--ease);
 }
@@ -355,8 +356,9 @@
 .cv-detail p {
   color: rgb(244 244 246 / 0.7);
 }
+/* The text lines up with the cover's left edge, at its width. */
 .cv-detail figcaption {
-  max-width: 32rem;
+  width: min(84vw, 54vh, 30rem);
 }
 .cv-detail .cv-note {
   margin-top: 0.75rem;
@@ -373,7 +375,7 @@
 }
 .cv-credits div {
   display: flex;
-  justify-content: center;
+  justify-content: start;
   gap: 0.4rem;
   flex-wrap: wrap;
 }
@@ -385,12 +387,6 @@
   color: #f4f4f6;
   font-weight: 550;
 }
-.cv-listen {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
-.cv-listen a,
 .cv-round {
   display: grid;
   place-items: center;
@@ -401,12 +397,6 @@
   color: #f4f4f6;
   cursor: pointer;
 }
-.cv-listen a {
-  background: rgb(255 255 255 / 0.12);
-}
-.cv-listen a:hover {
-  background: rgb(255 255 255 / 0.2);
-}
 .cv-detail .glass {
   --glass-bg: rgb(255 255 255 / 0.12);
   color: #f4f4f6;
@@ -416,31 +406,14 @@
   top: calc(0.75rem + env(safe-area-inset-top));
   right: 0.75rem;
 }
-.cv-prev,
-.cv-next {
+/* Listen, previous, next, listen: one row at the bottom. */
+.cv-controls {
   position: fixed;
+  left: 50%;
   bottom: calc(1.25rem + env(safe-area-inset-bottom));
-}
-.cv-prev {
-  left: calc(50% - var(--control) - 0.5rem);
-}
-.cv-next {
-  left: calc(50% + 0.5rem);
-}
-@media (min-width: 48rem) {
-  .cv-prev,
-  .cv-next {
-    top: 50%;
-    bottom: auto;
-    transform: translateY(-50%);
-  }
-  .cv-prev {
-    left: 1.5rem;
-  }
-  .cv-next {
-    left: auto;
-    right: 1.5rem;
-  }
+  display: flex;
+  gap: 0.75rem;
+  transform: translateX(-50%);
 }
 @keyframes cv-fade {
   from {

@@ -285,22 +285,22 @@ function Detail({ cover, close, step }: { cover: Cover; close: () => void; step:
               ))}
             </dl>
           ) : null}
-          <span className="cv-listen">
-            <a href={links.apple} target="_blank" rel="noreferrer" aria-label={`Listen on Apple Music`}>
-              <Icon icon={AppleMusicIcon} size={20} />
-            </a>
-            <a href={links.spotify} target="_blank" rel="noreferrer" aria-label={`Listen on Spotify`}>
-              <Icon icon={SpotifyIcon} size={20} />
-            </a>
-          </span>
         </figcaption>
       </figure>
-      <button type="button" className="cv-round cv-prev glass" aria-label="Previous cover" onClick={() => step(-1)}>
-        <Icon icon={ArrowLeft01Icon} size={22} />
-      </button>
-      <button type="button" className="cv-round cv-next glass" aria-label="Next cover" onClick={() => step(1)}>
-        <Icon icon={ArrowRight01Icon} size={22} />
-      </button>
+      <div className="cv-controls">
+        <a className="cv-round glass" href={links.apple} target="_blank" rel="noreferrer" aria-label="Listen on Apple Music">
+          <Icon icon={AppleMusicIcon} size={22} />
+        </a>
+        <button type="button" className="cv-round glass" aria-label="Previous cover" onClick={() => step(-1)}>
+          <Icon icon={ArrowLeft01Icon} size={22} />
+        </button>
+        <button type="button" className="cv-round glass" aria-label="Next cover" onClick={() => step(1)}>
+          <Icon icon={ArrowRight01Icon} size={22} />
+        </button>
+        <a className="cv-round glass" href={links.spotify} target="_blank" rel="noreferrer" aria-label="Listen on Spotify">
+          <Icon icon={SpotifyIcon} size={22} />
+        </a>
+      </div>
     </div>
   );
 }
