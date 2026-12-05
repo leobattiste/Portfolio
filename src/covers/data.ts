@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import data from "../../content/album-covers.json";
 import { href } from "@/lib/site";
 
@@ -33,17 +34,150 @@ export const genres = archive.genres;
 export const types = archive.types;
 export const bySlug = (slug: string | null) => covers.find((c) => c.slug === slug) || null;
 
-/* Covers are copies from the Cover Art Archive, served with the site so they
-   load fast and never break. -s is a small copy for the grids. */
-export const image = (c: Cover, small = false) =>
-  href(`/assets/covers/${String(c.n).padStart(3, "0")}${small ? "-s" : ""}.webp`);
+/* The first 100 covers are copies from the Cover Art Archive, served with the
+   site so they load fast and never break (-s is a small copy). Later ones load
+   from the Cover Art Archive itself, by MusicBrainz release group: IDs found
+   at deploy (found.json), else looked up once from this browser and kept. */
+const local = (c: Cover) => c.n <= 100;
+const FOUND = "album-cover-ids";
+const COLOURS = "album-cover-colours";
+const read = (key: string) => {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "{}");
+  } catch {
+    return {};
+  }
+};
+const save = (key: string, value: unknown) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* Found again next visit. */
+  }
+};
+const ids: Record<number, string> = {};
+const missed = new Set<number>();
+const listeners = new Set<() => void>();
+const changed = () => listeners.forEach((l) => l());
+let started = false;
 
-export const decades = [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
+function start() {
+  if (started || typeof window === "undefined") return;
+  started = true;
+  Object.assign(ids, read(FOUND));
+  // Colours measured on an earlier visit.
+  const known = read(COLOURS) as Record<number, Pick<Cover, "color" | "hue" | "light">>;
+  covers.forEach((c) => known[c.n] && Object.assign(c, known[c.n]));
+  fetch(href("/assets/covers/found.json"))
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}))
+    .then((built: Record<number, string>) => {
+      Object.assign(ids, built);
+      changed();
+      lookUpMissing();
+    });
+}
+
+/* MusicBrainz allows about one request a second, so lookups wait in line. */
+async function lookUpMissing() {
+  const store = read(FOUND);
+  for (const c of covers) {
+    if (local(c) || c.mbid || ids[c.n]) continue;
+    const artist = c.artist === "Various artists" ? "" : ` AND artist:"${c.artist.replace(/"/g, "")}"`;
+    const q = `releasegroup:"${c.title.replace(/["“”]/g, "")}"${artist}`;
+    try {
+      const res = await fetch(
+        `https://musicbrainz.org/ws/2/release-group/?query=${encodeURIComponent(q)}&fmt=json&limit=1`,
+        { headers: { Accept: "application/json" } },
+      );
+      const id = (await res.json())?.["release-groups"]?.[0]?.id;
+      if (id) {
+        ids[c.n] = store[c.n] = id;
+        save(FOUND, store);
+      } else missed.add(c.n);
+    } catch {
+      missed.add(c.n);
+    }
+    changed();
+    await new Promise((r) => setTimeout(r, 1100));
+  }
+}
+
+export function image(c: Cover, small = false): string | null {
+  if (local(c)) return href(`/assets/covers/${String(c.n).padStart(3, "0")}${small ? "-s" : ""}.webp`);
+  const id = c.mbid || ids[c.n];
+  return id ? `https://coverartarchive.org/release-group/${id}/front-${small ? 250 : 500}` : null;
+}
+
+/* The cover's address, updating as IDs are found. */
+export function useImage(c: Cover, small = false) {
+  const [, redraw] = useState(0);
+  useEffect(() => {
+    start();
+    const l = () => redraw((x) => x + 1);
+    listeners.add(l);
+    return () => void listeners.delete(l);
+  }, []);
+  return { src: image(c, small), missing: missed.has(c.n) };
+}
+
+/* Remote covers have no measured colour yet: measure one once it has loaded
+   (Cover Art Archive allows it), for the colour view and filter. */
+export function measure(c: Cover) {
+  const src = image(c, true);
+  if (local(c) || !src || c.hue !== -1 || c.light !== 50) return;
+  // A separate copy asked for with CORS, so a refusal never hides the cover.
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = () => read24(c, img);
+  img.src = src;
+}
+function read24(c: Cover, img: HTMLImageElement) {
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 24;
+    const g = canvas.getContext("2d", { willReadFrequently: true })!;
+    g.drawImage(img, 0, 0, 24, 24);
+    const px = g.getImageData(0, 0, 24, 24).data;
+    let r = 0, gr = 0, b = 0, w = 0;
+    for (let i = 0; i < px.length; i += 4) {
+      const max = Math.max(px[i], px[i + 1], px[i + 2]);
+      const min = Math.min(px[i], px[i + 1], px[i + 2]);
+      const k = 1 + (max - min) / 30;
+      r += px[i] * k; gr += px[i + 1] * k; b += px[i + 2] * k; w += k;
+    }
+    [r, gr, b] = [r / w, gr / w, b / w];
+    const max = Math.max(r, gr, b) / 255, min = Math.min(r, gr, b) / 255;
+    const light = (max + min) / 2;
+    const sat = max === min ? 0 : (max - min) / (1 - Math.abs(2 * light - 1));
+    let hue = 0;
+    if (max !== min) {
+      const [R, G, B] = [r / 255, gr / 255, b / 255];
+      const d = max - min;
+      hue = max === R ? ((G - B) / d) % 6 : max === G ? (B - R) / d + 2 : (R - G) / d + 4;
+      hue = (hue * 60 + 360) % 360;
+    }
+    const vivid = sat * (1 - Math.abs(light - 0.5) * 1.6);
+    const result = {
+      color: "#" + [r, gr, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join(""),
+      hue: vivid > 0.16 ? Math.round(hue) : -1,
+      light: Math.round(light * 100) === 50 ? 51 : Math.round(light * 100),
+    };
+    Object.assign(c, result);
+    const all = read(COLOURS);
+    all[c.n] = result;
+    save(COLOURS, all);
+  } catch {
+    /* No CORS for this one: it keeps the neutral colour. */
+  }
+}
+
+export const decades = [1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
 export const decadeLabel = (d: number) => `’${String(d).slice(2)}s`;
 
 /* Colour order: the colourful covers round the colour wheel from red, then
    the neutral ones from light to dark. */
-export const byColour = [...covers].sort((a, b) => {
+export const byColour = () => [...covers].sort((a, b) => {
   if (a.hue < 0 || b.hue < 0) return a.hue < 0 && b.hue < 0 ? b.light - a.light : a.hue < 0 ? 1 : -1;
   return ((a.hue + 345) % 360) - ((b.hue + 345) % 360);
 });

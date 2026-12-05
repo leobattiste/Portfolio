@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, type CSSProperties } from "react";
-import { covers, image, seeded, type Cover } from "./data";
+import { covers, seeded, type Cover } from "./data";
+import { Img } from "./Img";
 import { motionReduced } from "@/lib/settings";
 
 /* A free-form surface with no edges: every cover laid out loosely, a little
@@ -252,7 +253,7 @@ export function Canvas({
                 } as CSSProperties
               }
             >
-              <img src={image(cover)} alt="" width={480} height={480} draggable={false} decoding="async" />
+              <Img cover={cover} eager />
             </button>
           );
         })}

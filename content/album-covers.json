@@ -2250,6 +2250,2044 @@
     }
    ],
    "note": "Dylan and Suze Rotolo walking arm in arm up snowy Jones Street in Greenwich Village."
+  },
+  {
+   "n": 101,
+   "slug": "revolver",
+   "title": "Revolver",
+   "artist": "The Beatles",
+   "year": 1966,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Illustration and collage",
+     "name": "Klaus Voormann"
+    }
+   ],
+   "note": "Voormann, a friend from the band’s Hamburg days, drew the four in fine pen and filled their hair with cut-up photographs. It won the Grammy for Best Album Cover."
+  },
+  {
+   "n": 102,
+   "slug": "atom-heart-mother",
+   "title": "Atom Heart Mother",
+   "artist": "Pink Floyd",
+   "year": 1970,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Hipgnosis (Storm Thorgerson)"
+    }
+   ],
+   "note": "A cow in a field, with no band name or title on the front. Thorgerson wanted the most ordinary image he could find."
+  },
+  {
+   "n": 103,
+   "slug": "physical-graffiti",
+   "title": "Physical Graffiti",
+   "artist": "Led Zeppelin",
+   "year": 1975,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Peter Corriston"
+    }
+   ],
+   "note": "A New York tenement on St Mark’s Place with die-cut windows. Sliding the inner sleeves changes who appears in them."
+  },
+  {
+   "n": 104,
+   "slug": "heroes",
+   "title": "“Heroes”",
+   "artist": "David Bowie",
+   "year": 1977,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Masayoshi Sukita"
+    }
+   ],
+   "note": "A black-and-white portrait with Bowie’s hands raised stiffly, a pose often linked to the paintings of Erich Heckel."
+  },
+  {
+   "n": 105,
+   "slug": "in-the-court-of-the-crimson-king",
+   "title": "In the Court of the Crimson King",
+   "artist": "King Crimson",
+   "year": 1969,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Barry Godber"
+    }
+   ],
+   "note": "A screaming face painted by computer programmer Barry Godber, his only album cover. He died the following year, aged 24."
+  },
+  {
+   "n": 106,
+   "slug": "fragile",
+   "title": "Fragile",
+   "artist": "Yes",
+   "year": 1971,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Illustration",
+     "name": "Roger Dean"
+    }
+   ],
+   "note": "Dean’s first cover for Yes: a small planet breaking apart, the start of his long run of otherworldly landscapes for the band."
+  },
+  {
+   "n": 107,
+   "slug": "whos-next",
+   "title": "Who’s Next",
+   "artist": "The Who",
+   "year": 1971,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Ethan Russell"
+    }
+   ],
+   "note": "The band beside a concrete pillar on a slag heap, having apparently just relieved themselves on it: a jab at the monolith in 2001: A Space Odyssey."
+  },
+  {
+   "n": 108,
+   "slug": "axis-bold-as-love",
+   "title": "Axis: Bold as Love",
+   "artist": "The Jimi Hendrix Experience",
+   "year": 1967,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "David King"
+    },
+    {
+     "role": "Illustration",
+     "name": "Roger Law"
+    }
+   ],
+   "note": "The band painted into a Hindu devotional print of the forms of Vishnu, based on a photograph by Karl Ferris."
+  },
+  {
+   "n": 109,
+   "slug": "cheap-thrills",
+   "title": "Cheap Thrills",
+   "artist": "Big Brother and the Holding Company",
+   "year": 1968,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Illustration",
+     "name": "Robert Crumb"
+    }
+   ],
+   "note": "Crumb drew it as the back cover, but Janis Joplin liked it so much it became the front, with a comic panel for each song."
+  },
+  {
+   "n": 110,
+   "slug": "horses",
+   "title": "Horses",
+   "artist": "Patti Smith",
+   "year": 1975,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Robert Mapplethorpe"
+    }
+   ],
+   "note": "Shot in natural light in a Greenwich Village apartment, Smith in a white shirt with a jacket over her shoulder: a deliberately androgynous portrait."
+  },
+  {
+   "n": 111,
+   "slug": "remain-in-light",
+   "title": "Remain in Light",
+   "artist": "Talking Heads",
+   "year": 1980,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Concept",
+     "name": "Tina Weymouth, Chris Frantz"
+    },
+    {
+     "role": "Design",
+     "name": "Tibor Kalman (M&Co)"
+    }
+   ],
+   "note": "The band’s faces masked in red blocks made with early computer graphics, a quietly unsettling, futurist look."
+  },
+  {
+   "n": 112,
+   "slug": "born-in-the-u-s-a",
+   "title": "Born in the U.S.A.",
+   "artist": "Bruce Springsteen",
+   "year": 1984,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Annie Leibovitz"
+    }
+   ],
+   "note": "Springsteen from behind in jeans and a white T-shirt against the stripes of the flag, a red cap in his back pocket."
+  },
+  {
+   "n": 113,
+   "slug": "kid-a",
+   "title": "Kid A",
+   "artist": "Radiohead",
+   "year": 2000,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Stanley Donwood, Thom Yorke"
+    }
+   ],
+   "note": "Mountains of ice painted by Donwood, partly on screen, while he was thinking about images of the Kosovo war."
+  },
+  {
+   "n": 114,
+   "slug": "goo",
+   "title": "Goo",
+   "artist": "Sonic Youth",
+   "year": 1990,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Illustration",
+     "name": "Raymond Pettibon"
+    }
+   ],
+   "note": "Pettibon based the drawing on a 1966 press photo of two witnesses in the Moors murders case."
+  },
+  {
+   "n": 115,
+   "slug": "power-corruption-lies",
+   "title": "Power, Corruption & Lies",
+   "artist": "New Order",
+   "year": 1983,
+   "genre": "electronic",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Peter Saville"
+    },
+    {
+     "role": "Painting",
+     "name": "Henri Fantin-Latour"
+    }
+   ],
+   "note": "Saville set Fantin-Latour’s A Basket of Roses beside a colour code that spells the band’s name and title. The key to the code is on the back."
+  },
+  {
+   "n": 116,
+   "slug": "closer",
+   "title": "Closer",
+   "artist": "Joy Division",
+   "year": 1980,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Peter Saville, Martyn Atkins"
+    },
+    {
+     "role": "Photography",
+     "name": "Bernard Pierre Wolff"
+    }
+   ],
+   "note": "A tomb at Genoa’s Staglieno cemetery. The image was chosen before Ian Curtis’s death and released weeks after it."
+  },
+  {
+   "n": 117,
+   "slug": "the-queen-is-dead",
+   "title": "The Queen Is Dead",
+   "artist": "The Smiths",
+   "year": 1986,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Morrissey, Caryn Gough"
+    }
+   ],
+   "note": "A green-tinted still of Alain Delon from the 1964 film L’Insoumis. Morrissey’s sleeves used found images of cult figures."
+  },
+  {
+   "n": 118,
+   "slug": "raw-power",
+   "title": "Raw Power",
+   "artist": "Iggy and the Stooges",
+   "year": 1973,
+   "genre": "metal-punk",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Mick Rock"
+    }
+   ],
+   "note": "Iggy Pop on stage in silver trousers, caught in the light: the image of proto-punk."
+  },
+  {
+   "n": 119,
+   "slug": "their-satanic-majesties-request",
+   "title": "Their Satanic Majesties Request",
+   "artist": "The Rolling Stones",
+   "year": 1967,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Michael Cooper"
+    }
+   ],
+   "note": "The original sleeve was a 3D lenticular photo of the band in costume, by the photographer who shot Sgt. Pepper’s that year."
+  },
+  {
+   "n": 120,
+   "slug": "peter-gabriel-melt",
+   "title": "Peter Gabriel (Melt)",
+   "artist": "Peter Gabriel",
+   "year": 1980,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Hipgnosis"
+    }
+   ],
+   "note": "A Polaroid of Gabriel’s face, its emulsion smeared while developing so the face seems to melt."
+  },
+  {
+   "n": 121,
+   "slug": "country-life",
+   "title": "Country Life",
+   "artist": "Roxy Music",
+   "year": 1974,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Eric Boman"
+    }
+   ],
+   "note": "Two models in lingerie against a hedge. Some countries sold it with the women cropped out, leaving only the greenery."
+  },
+  {
+   "n": 122,
+   "slug": "demon-days",
+   "title": "Demon Days",
+   "artist": "Gorillaz",
+   "year": 2005,
+   "genre": "pop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Illustration",
+     "name": "Jamie Hewlett"
+    }
+   ],
+   "note": "The four cartoon band members in separate squares, a nod to the layout of the Beatles’ Let It Be."
+  },
+  {
+   "n": 123,
+   "slug": "in-utero",
+   "title": "In Utero",
+   "artist": "Nirvana",
+   "year": 1993,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Art direction",
+     "name": "Robert Fisher"
+    }
+   ],
+   "note": "Kurt Cobain’s idea: a transparent anatomical model with angel wings, on a warm, plain ground."
+  },
+  {
+   "n": 124,
+   "slug": "3-feet-high-and-rising",
+   "title": "3 Feet High and Rising",
+   "artist": "De La Soul",
+   "year": 1989,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Artwork and design",
+     "name": "Toby Mott, The Grey Organisation"
+    }
+   ],
+   "note": "Day-glo flowers around the trio shot from below, a hippie image that set them apart from hardcore rap. It is now in MoMA’s collection."
+  },
+  {
+   "n": 125,
+   "slug": "it-takes-a-nation-of-millions-to-hold-us-back",
+   "title": "It Takes a Nation of Millions to Hold Us Back",
+   "artist": "Public Enemy",
+   "year": 1988,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Glen E. Friedman"
+    }
+   ],
+   "note": "Chuck D and Flavor Flav looking up from behind the bars of a jail cell, shot from above."
+  },
+  {
+   "n": 126,
+   "slug": "fear-of-a-black-planet",
+   "title": "Fear of a Black Planet",
+   "artist": "Public Enemy",
+   "year": 1990,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Illustration",
+     "name": "B.E. Johnson"
+    }
+   ],
+   "note": "A painted planet bearing the group’s crosshair logo eclipsing the Earth, by an artist known for space art."
+  },
+  {
+   "n": 127,
+   "slug": "licensed-to-ill",
+   "title": "Licensed to Ill",
+   "artist": "Beastie Boys",
+   "year": 1986,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Illustration",
+     "name": "David Gambale"
+    }
+   ],
+   "note": "A jet with the band’s logo crashed into a hillside. Its tail number, 3MTA3, reads “EAT ME” in a mirror."
+  },
+  {
+   "n": 128,
+   "slug": "midnight-marauders",
+   "title": "Midnight Marauders",
+   "artist": "A Tribe Called Quest",
+   "year": 1993,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "ZombArt (Jean Kelly)"
+    }
+   ],
+   "note": "The group’s painted figure surrounded by small portraits of dozens of rappers and DJs, in three colour versions."
+  },
+  {
+   "n": 129,
+   "slug": "reasonable-doubt",
+   "title": "Reasonable Doubt",
+   "artist": "Jay-Z",
+   "year": 1996,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Jonathan Mannion"
+    }
+   ],
+   "note": "Jay-Z in a fedora with a cigar, styled like a scene from a mob film, on his first album."
+  },
+  {
+   "n": 130,
+   "slug": "its-dark-and-hell-is-hot",
+   "title": "It’s Dark and Hell Is Hot",
+   "artist": "DMX",
+   "year": 1998,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Jonathan Mannion"
+    }
+   ],
+   "note": "DMX bare-chested and covered in blood, arms raised: an image as raw as the record."
+  },
+  {
+   "n": 131,
+   "slug": "good-kid-m-a-a-d-city",
+   "title": "good kid, m.A.A.d city",
+   "artist": "Kendrick Lamar",
+   "year": 2012,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [],
+   "note": "An old family Polaroid of a young Lamar with his uncles and grandfather, the adult’s eyes covered with a black bar."
+  },
+  {
+   "n": 132,
+   "slug": "damn",
+   "title": "DAMN.",
+   "artist": "Kendrick Lamar",
+   "year": 2017,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Vlad Sepetov"
+    }
+   ],
+   "note": "A tight photo of Lamar against a brick wall under a huge red title. The sparse layout became an internet template."
+  },
+  {
+   "n": 133,
+   "slug": "flower-boy",
+   "title": "Flower Boy",
+   "artist": "Tyler, the Creator",
+   "year": 2017,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Eric White"
+    }
+   ],
+   "note": "Tyler in a field of sunflowers under a swarm of bees, painted in a sharp, retro realist style."
+  },
+  {
+   "n": 134,
+   "slug": "astroworld",
+   "title": "Astroworld",
+   "artist": "Travis Scott",
+   "year": 2018,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "David LaChapelle"
+    }
+   ],
+   "note": "A giant golden inflatable of Scott’s head as the entrance to a theme park, with people staged all around it."
+  },
+  {
+   "n": 135,
+   "slug": "pray-for-paris",
+   "title": "Pray for Paris",
+   "artist": "Westside Gunn",
+   "year": 2020,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Cover design",
+     "name": "Virgil Abloh"
+    },
+    {
+     "role": "Original painting",
+     "name": "Caravaggio"
+    }
+   ],
+   "note": "Abloh added jewellery to Caravaggio’s David with the Head of Goliath, mixing luxury fashion, old masters and underground rap."
+  },
+  {
+   "n": 136,
+   "slug": "alfredo",
+   "title": "Alfredo",
+   "artist": "Freddie Gibbs & The Alchemist",
+   "year": 2020,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Vlad Sepetov"
+    }
+   ],
+   "note": "A hand working strands of fettuccine like puppet strings: a pasta joke on The Godfather’s logo."
+  },
+  {
+   "n": 137,
+   "slug": "pray-for-haiti",
+   "title": "Pray for Haiti",
+   "artist": "Mach-Hommy",
+   "year": 2021,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Noah Leigh"
+    }
+   ],
+   "note": "A painting after Jean-Michel Basquiat, an artist of Haitian descent, for a record about Haiti."
+  },
+  {
+   "n": 138,
+   "slug": "culture",
+   "title": "Culture",
+   "artist": "Migos",
+   "year": 2017,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Stole Stojmenov"
+    }
+   ],
+   "note": "A dense collage of Atlanta landmarks, wealth and religious imagery around the trio."
+  },
+  {
+   "n": 139,
+   "slug": "nothing-was-the-same",
+   "title": "Nothing Was the Same",
+   "artist": "Drake",
+   "year": 2013,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Kadir Nelson"
+    }
+   ],
+   "note": "Two oil portraits, Drake as a child and as an adult, against the same blue sky, on two versions of the cover."
+  },
+  {
+   "n": 140,
+   "slug": "kids-see-ghosts",
+   "title": "Kids See Ghosts",
+   "artist": "Kids See Ghosts",
+   "year": 2018,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Takashi Murakami"
+    }
+   ],
+   "note": "Murakami drew Kanye West and Kid Cudi as spirits, mixing traditional Japanese imagery with his own cartoon style."
+  },
+  {
+   "n": 141,
+   "slug": "the-forever-story",
+   "title": "The Forever Story",
+   "artist": "JID",
+   "year": 2022,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Naskademini"
+    },
+    {
+     "role": "Creative direction",
+     "name": "Felton Brown"
+    }
+   ],
+   "note": "JID at the centre of a crowded street scene in which every person seems to carry a story of their own."
+  },
+  {
+   "n": 142,
+   "slug": "ds4ever",
+   "title": "DS4EVER",
+   "artist": "Gunna",
+   "year": 2022,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Sculpture",
+     "name": "Daniel Arsham"
+    }
+   ],
+   "note": "Arsham turned Gunna into an eroded, crystal-studded bust, as if a modern star had been dug up centuries later."
+  },
+  {
+   "n": 143,
+   "slug": "what-happened-to-the-streets",
+   "title": "What Happened to the Streets?",
+   "artist": "21 Savage",
+   "year": 2025,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Olaolu Slawn"
+    }
+   ],
+   "note": "Slawn’s portrait refers to Kerry James Marshall’s 1980 painting A Portrait of the Artist as a Shadow of His Former Self."
+  },
+  {
+   "n": 144,
+   "slug": "liquid-swords",
+   "title": "Liquid Swords",
+   "artist": "GZA",
+   "year": 1995,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Illustration",
+     "name": "Denys Cowan"
+    },
+    {
+     "role": "Design",
+     "name": "Mathematics"
+    }
+   ],
+   "note": "A comic-book chess game with sword-wielding fighters, drawn by a Marvel and DC artist."
+  },
+  {
+   "n": 145,
+   "slug": "cheat-codes",
+   "title": "Cheat Codes",
+   "artist": "Danger Mouse & Black Thought",
+   "year": 2022,
+   "genre": "hip-hop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Jacob Escobedo"
+    }
+   ],
+   "note": "A collage of photography, shapes and texture with the feel of a record pulled from an old crate."
+  },
+  {
+   "n": 146,
+   "slug": "lets-start-here",
+   "title": "Let’s Start Here.",
+   "artist": "Lil Yachty",
+   "year": 2023,
+   "genre": "rock",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Jon Rafman"
+    }
+   ],
+   "note": "An AI-made office meeting whose faces warp the longer you look, for Yachty’s turn to psychedelic rock."
+  },
+  {
+   "n": 147,
+   "slug": "smash-song-hits-by-rodgers-hart",
+   "title": "Smash Song Hits by Rodgers & Hart",
+   "artist": "Rodgers & Hart",
+   "year": 1940,
+   "genre": "pop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Alex Steinweiss"
+    }
+   ],
+   "note": "Often called the first illustrated album cover: Steinweiss talked Columbia out of plain brown sleeves, and sales of records with art rose sharply."
+  },
+  {
+   "n": 148,
+   "slug": "tutu",
+   "title": "Tutu",
+   "artist": "Miles Davis",
+   "year": 1986,
+   "genre": "jazz",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Irving Penn"
+    },
+    {
+     "role": "Art direction",
+     "name": "Eiko Ishioka"
+    }
+   ],
+   "note": "A severe close-up of Davis’s face by Penn. The package won a Grammy."
+  },
+  {
+   "n": 149,
+   "slug": "underground",
+   "title": "Underground",
+   "artist": "Thelonious Monk",
+   "year": 1968,
+   "genre": "jazz",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Art direction",
+     "name": "John Berg"
+    },
+    {
+     "role": "Photography",
+     "name": "Horn/Griner"
+    }
+   ],
+   "note": "Monk staged as a French Resistance fighter at a piano, with a rifle, grenades and a captured German officer. It won a Grammy."
+  },
+  {
+   "n": 150,
+   "slug": "moanin",
+   "title": "Moanin’",
+   "artist": "Art Blakey and the Jazz Messengers",
+   "year": 1959,
+   "genre": "jazz",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Reid Miles"
+    },
+    {
+     "role": "Photography",
+     "name": "Francis Wolff"
+    }
+   ],
+   "note": "A tight, golden-toned close-up of Blakey’s face fills the sleeve."
+  },
+  {
+   "n": 151,
+   "slug": "cool-struttin",
+   "title": "Cool Struttin’",
+   "artist": "Sonny Clark",
+   "year": 1958,
+   "genre": "jazz",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Reid Miles"
+    }
+   ],
+   "note": "A woman’s legs and heels mid-stride on a city pavement, cropped at the knee."
+  },
+  {
+   "n": 152,
+   "slug": "free-jazz",
+   "title": "Free Jazz",
+   "artist": "Ornette Coleman Double Quartet",
+   "year": 1961,
+   "genre": "jazz",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Jackson Pollock"
+    }
+   ],
+   "note": "A window cut into the sleeve shows part of Pollock’s The White Light, matching the record’s collective improvisation."
+  },
+  {
+   "n": 153,
+   "slug": "mingus-ah-um",
+   "title": "Mingus Ah Um",
+   "artist": "Charles Mingus",
+   "year": 1959,
+   "genre": "jazz",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "S. Neil Fujita"
+    }
+   ],
+   "note": "An abstract painting by Columbia’s art director, from the same year as his cover for Time Out."
+  },
+  {
+   "n": 154,
+   "slug": "giant-steps",
+   "title": "Giant Steps",
+   "artist": "John Coltrane",
+   "year": 1960,
+   "genre": "jazz",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Lee Friedlander"
+    },
+    {
+     "role": "Design",
+     "name": "Marvin Israel"
+    }
+   ],
+   "note": "Friedlander’s photo of a smiling Coltrane with his saxophone, set beside blocks of colour and type."
+  },
+  {
+   "n": 155,
+   "slug": "anatomy-of-a-murder",
+   "title": "Anatomy of a Murder",
+   "artist": "Duke Ellington",
+   "year": 1959,
+   "genre": "jazz",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Saul Bass"
+    }
+   ],
+   "note": "Bass’s cut-paper body, made for Otto Preminger’s film and used on the poster, the titles and Ellington’s score."
+  },
+  {
+   "n": 156,
+   "slug": "red-clay",
+   "title": "Red Clay",
+   "artist": "Freddie Hubbard",
+   "year": 1970,
+   "genre": "jazz",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Pete Turner"
+    }
+   ],
+   "note": "Saturated colour photography of the kind Turner shot for CTI Records, where his covers defined the label’s look."
+  },
+  {
+   "n": 157,
+   "slug": "all-n-all",
+   "title": "All ’N All",
+   "artist": "Earth, Wind & Fire",
+   "year": 1977,
+   "genre": "soul",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Shusei Nagaoka"
+    }
+   ],
+   "note": "An Egyptian temple floating in space, by the Japanese illustrator behind several of the band’s covers."
+  },
+  {
+   "n": 158,
+   "slug": "one-nation-under-a-groove",
+   "title": "One Nation Under a Groove",
+   "artist": "Funkadelic",
+   "year": 1978,
+   "genre": "soul",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Illustration",
+     "name": "Pedro Bell"
+    }
+   ],
+   "note": "A crowd planting a funk flag in a parody of the Iwo Jima photo, drawn in Bell’s dense marker style."
+  },
+  {
+   "n": 159,
+   "slug": "honey",
+   "title": "Honey",
+   "artist": "Ohio Players",
+   "year": 1975,
+   "genre": "soul",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Richard Fegley"
+    }
+   ],
+   "note": "Model Ester Cordet covered in honey, one of a run of provocative covers the band made for Mercury."
+  },
+  {
+   "n": 160,
+   "slug": "lovesexy",
+   "title": "Lovesexy",
+   "artist": "Prince",
+   "year": 1988,
+   "genre": "soul",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Jean-Baptiste Mondino"
+    }
+   ],
+   "note": "Prince naked among giant flowers. Some stores wrapped it or refused to stock it."
+  },
+  {
+   "n": 161,
+   "slug": "janet",
+   "title": "janet.",
+   "artist": "Janet Jackson",
+   "year": 1993,
+   "genre": "pop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Patrick Demarchelier"
+    }
+   ],
+   "note": "A cropped topless portrait of Jackson laughing, someone else’s hands covering her chest. The full photo ran on Rolling Stone’s cover."
+  },
+  {
+   "n": 162,
+   "slug": "channel-orange",
+   "title": "channel ORANGE",
+   "artist": "Frank Ocean",
+   "year": 2012,
+   "genre": "soul",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "graphic",
+   "credits": [],
+   "note": "A flat orange square with the title in small type, after the colour Ocean linked to the summer he first fell in love."
+  },
+  {
+   "n": 163,
+   "slug": "renaissance",
+   "title": "Renaissance",
+   "artist": "Beyoncé",
+   "year": 2022,
+   "genre": "pop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Carlijn Jacobs"
+    }
+   ],
+   "note": "Beyoncé riding a glowing crystal horse, a nod to Bianca Jagger’s white horse at Studio 54."
+  },
+  {
+   "n": 164,
+   "slug": "cowboy-carter",
+   "title": "Cowboy Carter",
+   "artist": "Beyoncé",
+   "year": 2024,
+   "genre": "country-folk",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Blair Caldwell"
+    }
+   ],
+   "note": "Beyoncé rides side-saddle holding a US flag, wearing a rodeo queen’s sash."
+  },
+  {
+   "n": 165,
+   "slug": "nightclubbing",
+   "title": "Nightclubbing",
+   "artist": "Grace Jones",
+   "year": 1981,
+   "genre": "pop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Jean-Paul Goude"
+    }
+   ],
+   "note": "Goude painted over a photograph of Jones in an Armani jacket with a cigarette, sharpening her into a sculpture."
+  },
+  {
+   "n": 166,
+   "slug": "ray-of-light",
+   "title": "Ray of Light",
+   "artist": "Madonna",
+   "year": 1998,
+   "genre": "pop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Mario Testino"
+    }
+   ],
+   "note": "Madonna with her hair and clothes caught in the wind against a pale blue ground."
+  },
+  {
+   "n": 167,
+   "slug": "artpop",
+   "title": "ARTPOP",
+   "artist": "Lady Gaga",
+   "year": 2013,
+   "genre": "pop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Jeff Koons"
+    }
+   ],
+   "note": "A Koons sculpture of a nude Gaga with one of his blue gazing balls, set against Botticelli’s Birth of Venus."
+  },
+  {
+   "n": 168,
+   "slug": "born-to-die",
+   "title": "Born to Die",
+   "artist": "Lana Del Rey",
+   "year": 2012,
+   "genre": "pop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Nicole Nodland"
+    }
+   ],
+   "note": "A plain close portrait of Del Rey against a sky, styled like a 1960s publicity still."
+  },
+  {
+   "n": 169,
+   "slug": "melodrama",
+   "title": "Melodrama",
+   "artist": "Lorde",
+   "year": 2017,
+   "genre": "pop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Sam McKinniss"
+    }
+   ],
+   "note": "McKinniss painted Lorde lying in bed in a wash of blue light."
+  },
+  {
+   "n": 170,
+   "slug": "hounds-of-love",
+   "title": "Hounds of Love",
+   "artist": "Kate Bush",
+   "year": 1985,
+   "genre": "pop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "John Carder Bush"
+    }
+   ],
+   "note": "Kate Bush lying in purple light with two dogs, photographed by her brother."
+  },
+  {
+   "n": 171,
+   "slug": "debut",
+   "title": "Debut",
+   "artist": "Björk",
+   "year": 1993,
+   "genre": "pop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Jean-Baptiste Mondino"
+    }
+   ],
+   "note": "A soft close-up of Björk in a mohair jumper, hands to her mouth."
+  },
+  {
+   "n": 172,
+   "slug": "rio",
+   "title": "Rio",
+   "artist": "Duran Duran",
+   "year": 1982,
+   "genre": "pop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Illustration",
+     "name": "Patrick Nagel"
+    }
+   ],
+   "note": "Nagel’s smiling woman in his flat poster style, one of the defining images of early-1980s design."
+  },
+  {
+   "n": 173,
+   "slug": "fine-line",
+   "title": "Fine Line",
+   "artist": "Harry Styles",
+   "year": 2019,
+   "genre": "pop",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Tim Walker"
+    }
+   ],
+   "note": "Styles in a pink shirt and white trousers, shot through a fisheye lens against pink and blue."
+  },
+  {
+   "n": 174,
+   "slug": "el-mal-querer",
+   "title": "El Mal Querer",
+   "artist": "Rosalía",
+   "year": 2018,
+   "genre": "reggae-afrobeat-latin",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Art direction",
+     "name": "Filip Custic"
+    }
+   ],
+   "note": "Rosalía floating on a white cloud like a religious icon, made with the artist Filip Custic."
+  },
+  {
+   "n": 175,
+   "slug": "autobahn",
+   "title": "Autobahn",
+   "artist": "Kraftwerk",
+   "year": 1974,
+   "genre": "electronic",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Emil Schult"
+    }
+   ],
+   "note": "A painted motorway running through the countryside, a Volkswagen and a Mercedes on the road."
+  },
+  {
+   "n": 176,
+   "slug": "mezzanine",
+   "title": "Mezzanine",
+   "artist": "Massive Attack",
+   "year": 1998,
+   "genre": "electronic",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Nick Knight"
+    },
+    {
+     "role": "Art direction",
+     "name": "Robert Del Naja, Tom Hingston"
+    }
+   ],
+   "note": "A close-up of a stag beetle, lit to look metallic and menacing."
+  },
+  {
+   "n": 177,
+   "slug": "dubnobasswithmyheadman",
+   "title": "dubnobasswithmyheadman",
+   "artist": "Underworld",
+   "year": 1994,
+   "genre": "electronic",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Tomato"
+    }
+   ],
+   "note": "Layered type and photography by the Tomato collective, which included two members of Underworld."
+  },
+  {
+   "n": 178,
+   "slug": "lp1",
+   "title": "LP1",
+   "artist": "FKA twigs",
+   "year": 2014,
+   "genre": "electronic",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Jesse Kanda"
+    }
+   ],
+   "note": "A digitally altered portrait of twigs whose features look like a doll’s."
+  },
+  {
+   "n": 179,
+   "slug": "mutant",
+   "title": "Mutant",
+   "artist": "Arca",
+   "year": 2015,
+   "genre": "electronic",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Jesse Kanda"
+    }
+   ],
+   "note": "A pale, mutated 3D figure, part of Kanda’s long run of covers for Arca."
+  },
+  {
+   "n": 180,
+   "slug": "oxyg-ne",
+   "title": "Oxygène",
+   "artist": "Jean-Michel Jarre",
+   "year": 1976,
+   "genre": "electronic",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Michel Granger"
+    }
+   ],
+   "note": "The Earth peeled open to reveal a skull beneath, a warning about the planet."
+  },
+  {
+   "n": 181,
+   "slug": "reign-in-blood",
+   "title": "Reign in Blood",
+   "artist": "Slayer",
+   "year": 1986,
+   "genre": "metal-punk",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Larry Carroll"
+    }
+   ],
+   "note": "A goat-headed demon carried on a throne through a hellscape, painted by an illustrator known for political work."
+  },
+  {
+   "n": 182,
+   "slug": "rust-in-peace",
+   "title": "Rust in Peace",
+   "artist": "Megadeth",
+   "year": 1990,
+   "genre": "metal-punk",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Ed Repka"
+    }
+   ],
+   "note": "The mascot Vic Rattlehead and world leaders inspect an alien in a secret base."
+  },
+  {
+   "n": 183,
+   "slug": "my-war",
+   "title": "My War",
+   "artist": "Black Flag",
+   "year": 1984,
+   "genre": "metal-punk",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Illustration",
+     "name": "Raymond Pettibon"
+    }
+   ],
+   "note": "Pettibon’s ink drawing of a man with a bloody knife and a heart, in the style he used for all of Black Flag’s art."
+  },
+  {
+   "n": 184,
+   "slug": "mot-rhead",
+   "title": "Motörhead",
+   "artist": "Motörhead",
+   "year": 1977,
+   "genre": "metal-punk",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Illustration",
+     "name": "Joe Petagno"
+    }
+   ],
+   "note": "The first drawing of Snaggletooth, the tusked War-Pig that became the band’s mascot."
+  },
+  {
+   "n": 185,
+   "slug": "iron-maiden",
+   "title": "Iron Maiden",
+   "artist": "Iron Maiden",
+   "year": 1980,
+   "genre": "metal-punk",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Derek Riggs"
+    }
+   ],
+   "note": "The first appearance of Eddie, the zombie mascot who has been on every cover since."
+  },
+  {
+   "n": 186,
+   "slug": "rage-against-the-machine",
+   "title": "Rage Against the Machine",
+   "artist": "Rage Against the Machine",
+   "year": 1992,
+   "genre": "metal-punk",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Malcolm Browne"
+    }
+   ],
+   "note": "Browne’s 1963 photo of the monk Thích Quảng Đức burning himself in Saigon in protest."
+  },
+  {
+   "n": 187,
+   "slug": "lateralus",
+   "title": "Lateralus",
+   "artist": "Tool",
+   "year": 2001,
+   "genre": "metal-punk",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Alex Grey"
+    }
+   ],
+   "note": "Transparent layers in the package build up Grey’s painting of the human body."
+  },
+  {
+   "n": 188,
+   "slug": "expensive-shit",
+   "title": "Expensive Shit",
+   "artist": "Fela Kuti & Africa 70",
+   "year": 1975,
+   "genre": "reggae-afrobeat-latin",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Illustration",
+     "name": "Lemi Ghariokwu"
+    }
+   ],
+   "note": "Fela in a cell after police tried to frame him. The title mocks their wait for evidence."
+  },
+  {
+   "n": 189,
+   "slug": "uprising",
+   "title": "Uprising",
+   "artist": "Bob Marley & the Wailers",
+   "year": 1980,
+   "genre": "reggae-afrobeat-latin",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Artwork",
+     "name": "Neville Garrick"
+    }
+   ],
+   "note": "Marley painted as a rising figure, dreadlocks spread against a sunset."
+  },
+  {
+   "n": 190,
+   "slug": "super-ape",
+   "title": "Super Ape",
+   "artist": "The Upsetters",
+   "year": 1976,
+   "genre": "reggae-afrobeat-latin",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Illustration",
+     "name": "Tony Wright"
+    }
+   ],
+   "note": "A huge ape holding a smoking chalice in a jungle, by the artist behind many Island Records covers."
+  },
+  {
+   "n": 191,
+   "slug": "tropic-lia-ou-panis-et-circencis",
+   "title": "Tropicália ou Panis et Circencis",
+   "artist": "Various artists",
+   "year": 1968,
+   "genre": "reggae-afrobeat-latin",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Olivier Perroy"
+    }
+   ],
+   "note": "The Tropicália group posed like an old family portrait, Caetano Veloso holding a framed photo of Nara Leão."
+  },
+  {
+   "n": 192,
+   "slug": "clube-da-esquina",
+   "title": "Clube da Esquina",
+   "artist": "Milton Nascimento & Lô Borges",
+   "year": 1972,
+   "genre": "reggae-afrobeat-latin",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Cafi"
+    }
+   ],
+   "note": "Two boys photographed by a road in Minas Gerais. For years many thought they were the musicians as children."
+  },
+  {
+   "n": 193,
+   "slug": "lo-mato",
+   "title": "Lo Mato",
+   "artist": "Willie Colón & Héctor Lavoe",
+   "year": 1973,
+   "genre": "reggae-afrobeat-latin",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Izzy Sanabria"
+    }
+   ],
+   "note": "Colón holding a gun to a man’s head, part of the gangster image Fania built around him."
+  },
+  {
+   "n": 194,
+   "slug": "lotus",
+   "title": "Lotus",
+   "artist": "Santana",
+   "year": 1974,
+   "genre": "reggae-afrobeat-latin",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "illustration",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Tadanori Yokoo"
+    }
+   ],
+   "note": "A live album in a 22-panel fold-out sleeve that Yokoo filled with psychedelic and Buddhist imagery."
+  },
+  {
+   "n": 195,
+   "slug": "fleet-foxes",
+   "title": "Fleet Foxes",
+   "artist": "Fleet Foxes",
+   "year": 2008,
+   "genre": "country-folk",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Pieter Bruegel the Elder"
+    }
+   ],
+   "note": "Bruegel’s 1559 Netherlandish Proverbs, packed with people acting out over a hundred sayings."
+  },
+  {
+   "n": 196,
+   "slug": "22-a-million",
+   "title": "22, A Million",
+   "artist": "Bon Iver",
+   "year": 2016,
+   "genre": "country-folk",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "graphic",
+   "credits": [
+    {
+     "role": "Design",
+     "name": "Eric Timothy Carlson"
+    }
+   ],
+   "note": "A field of symbols, numbers and glyphs that also run through the song titles."
+  },
+  {
+   "n": 197,
+   "slug": "clouds",
+   "title": "Clouds",
+   "artist": "Joni Mitchell",
+   "year": 1969,
+   "genre": "country-folk",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "painting",
+   "credits": [
+    {
+     "role": "Painting",
+     "name": "Joni Mitchell"
+    }
+   ],
+   "note": "Mitchell’s own self-portrait, holding a flower in front of a Saskatchewan river."
+  },
+  {
+   "n": 198,
+   "slug": "bringing-it-all-back-home",
+   "title": "Bringing It All Back Home",
+   "artist": "Bob Dylan",
+   "year": 1965,
+   "genre": "country-folk",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Daniel Kramer"
+    }
+   ],
+   "note": "Dylan with a cat and a woman in red among records and magazines, the edges blurred into a glow."
+  },
+  {
+   "n": 199,
+   "slug": "after-the-gold-rush",
+   "title": "After the Gold Rush",
+   "artist": "Neil Young",
+   "year": 1970,
+   "genre": "country-folk",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Joel Bernstein"
+    }
+   ],
+   "note": "A solarised photo of Young walking past an older woman in Greenwich Village."
+  },
+  {
+   "n": 200,
+   "slug": "crosby-stills-nash",
+   "title": "Crosby, Stills & Nash",
+   "artist": "Crosby, Stills & Nash",
+   "year": 1969,
+   "genre": "country-folk",
+   "mbid": "",
+   "color": "#2a2b30",
+   "hue": -1,
+   "light": 50,
+   "type": "photography",
+   "credits": [
+    {
+     "role": "Photography",
+     "name": "Henry Diltz"
+    }
+   ],
+   "note": "The trio on a couch outside a house in Los Angeles, sitting in the wrong order for their name."
   }
  ],
  "types": [

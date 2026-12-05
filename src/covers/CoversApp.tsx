@@ -26,7 +26,6 @@ import {
   decadeLabel,
   decades,
   genres,
-  image,
   listen,
   matches,
   noFilter,
@@ -35,6 +34,7 @@ import {
   type Filter,
 } from "./data";
 import { Canvas } from "./Canvas";
+import { Img } from "./Img";
 import "@/components/social.css";
 import "./covers.css";
 
@@ -99,7 +99,7 @@ export function CoversApp() {
   const lit = covers.filter(isLit);
   const step = (d: 1 | -1) => {
     if (!open) return;
-    const list = view === "colour" ? byColour.filter(isLit) : lit;
+    const list = view === "colour" ? byColour().filter(isLit) : lit;
     const i = list.findIndex((c) => c.n === open.n);
     const next = list[(i + d + list.length) % list.length];
     if (next) setOpen(next);
@@ -136,7 +136,7 @@ export function CoversApp() {
   const tile = (c: Cover) => (
     <li key={c.n} data-n={c.n} style={{ viewTransitionName: open?.n === c.n ? undefined : `cv-${c.n}` } as CSSProperties}>
       <button type="button" onClick={() => show(c)} aria-label={`${c.title}, ${c.artist}, ${c.year}`}>
-        <img src={image(c)} alt="" width={480} height={480} loading="lazy" decoding="async" />
+        <Img cover={c} />
       </button>
     </li>
   );
@@ -178,7 +178,7 @@ export function CoversApp() {
         ) : null}
         {view === "colour" ? (
           <div className="cv-scroll">
-            <ul className="cv-field">{byColour.filter(isLit).map(tile)}</ul>
+            <ul className="cv-field">{byColour().filter(isLit).map(tile)}</ul>
           </div>
         ) : null}
       </main>
@@ -281,14 +281,9 @@ function Detail({ cover, close, step }: { cover: Cover; close: () => void; step:
         <Icon icon={Cancel01Icon} size={22} />
       </button>
       <figure>
-        <img
-          src={image(cover)}
-          alt={`Cover of ${cover.title} by ${cover.artist}`}
-          width={480}
-          height={480}
-          draggable={false}
-          style={{ viewTransitionName: `cv-${cover.n}` }}
-        />
+        <span className="cv-big" style={{ viewTransitionName: `cv-${cover.n}` }}>
+          <Img cover={cover} eager alt={`Cover of ${cover.title} by ${cover.artist}`} />
+        </span>
         <figcaption key={cover.n}>
           <h2 id="cv-detail-title">{cover.title}</h2>
           <p>

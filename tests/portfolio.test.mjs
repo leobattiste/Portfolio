@@ -136,16 +136,18 @@ test('the feed menus filter by kind and hashtag together and sort three ways',()
  assert.deepEqual(arrange(all,{order:'featured'}).map(x=>x.slug),['pin','b','c','a']);
  assert.deepEqual(arrange(all,{kind:'work',tag:'film'}).map(x=>x.slug),['b'],'kind and hashtag both apply');
 });
-test('the art of album covers: 100 covers, each served, the app prerendered and listed',async()=>{
+test('the art of album covers: 200 covers, the first 100 served from the site, the app prerendered and listed',async()=>{
  const {albums,genres}=JSON.parse(await readFile(new URL('../content/album-covers.json',import.meta.url),'utf8'));
- assert.equal(albums.length,100);assert.equal(new Set(albums.map(a=>a.slug)).size,100,'slugs are unique');
+ assert.equal(albums.length,200);assert.equal(new Set(albums.map(a=>a.slug)).size,200,'slugs are unique');assert.equal(new Set(albums.map(a=>a.n)).size,200);
  const ids=new Set(genres.map(g=>g.id));
  for(const a of albums){
+  assert.ok(ids.has(a.genre),a.title);assert.match(a.color,/^#[0-9a-f]{6}$/);assert.ok(a.note,a.title);
+  if(a.n>100)continue;
   assert.match(a.mbid,/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,a.title);
-  assert.ok(ids.has(a.genre),a.title);assert.match(a.color,/^#[0-9a-f]{6}$/);
   const n=String(a.n).padStart(3,'0');
   for(const f of [`${n}.webp`,`${n}-s.webp`]) await readFile(new URL(`assets/covers/${f}`,out));
  }
+ JSON.parse(await readFile(new URL('assets/covers/found.json',out),'utf8'));
  const html=await readFile(new URL('the-art-of-album-covers/index.html',out),'utf8');
  assert.ok(html.includes('The art of album covers'));assert.ok(!html.includes('aria-label="Main"'),'no site tab bar');
  assert.ok((await readFile(new URL('sitemap.xml',out),'utf8')).includes('/the-art-of-album-covers/'));
