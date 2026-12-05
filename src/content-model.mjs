@@ -75,21 +75,6 @@ export const sortPosts = (posts) =>
       a.slug.localeCompare(b.slug),
   );
 
-// This project ships with an interactive route, rather than an editable case
-// study. Keep its entry when live content loads, without reviving other file
-// content that the editor may have removed. A live entry with this slug wins.
-export const albumArchiveSlug = "the-art-of-album-covers";
-export function withBundledProjects(posts, bundledPosts) {
-  const present = new Set(posts.map((post) => post.slug));
-  return sortPosts([
-    ...posts,
-    ...bundledPosts.filter(
-      (post) =>
-        post.slug === albumArchiveSlug && post.published && !present.has(post.slug),
-    ),
-  ]);
-}
-
 /* The files in /content become posts too ------------------------------ */
 // A project file lists sections; the site and the editor work with one HTML body.
 export const sectionsToHtml = (project) =>

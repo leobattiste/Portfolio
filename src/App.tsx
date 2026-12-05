@@ -7,8 +7,6 @@ import { Messages } from "@/components/Messages";
 import { Profile } from "@/components/Profile";
 import { Privacy, Terms } from "@/components/Legal";
 import { Settings } from "@/components/Settings";
-import { AlbumArchive } from "@/components/AlbumArchive";
-import { albumArchiveSlug } from "./content-model.mjs";
 
 function NotFound() {
   return (
@@ -29,7 +27,6 @@ function Site({ path }: { path: string }) {
   useEffect(() => {
     if (content.settled) document.title = getPage(path, content).title;
   }, [path, content]);
-  if (path === `/p/${albumArchiveSlug}/`) return <AlbumArchive />;
   let page;
   if (path === "/") page = <Feed />;
   else if (path === "/contact/") page = <Messages />;
@@ -74,6 +71,7 @@ function Admin() {
 
 export function App({ path }: { path: string }) {
   if (path === "/admin/") return <Admin />;
+  // A full-screen app of its own: no tab bar, its own controls.
   return (
     <ContentProvider>
       <Site path={path} />

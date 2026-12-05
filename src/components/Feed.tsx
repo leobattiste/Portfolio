@@ -24,7 +24,7 @@ import {
 import { useLike, share } from "@/lib/social";
 import { useSettings } from "@/lib/settings";
 import { animate } from "@/lib/motion";
-import { arrange, allTags, feedOrders, isMediaKind, kinds, albumArchiveSlug } from "../content-model.mjs";
+import { arrange, allTags, feedOrders, isMediaKind, kinds } from "../content-model.mjs";
 import { Avatar } from "./Layout";
 import { FeedbackSheet } from "./Feedback";
 import {
@@ -54,17 +54,15 @@ export const kindIcon = {
   video: Video01Icon,
 };
 const openLabel = (p: Post) =>
-  p.slug === albumArchiveSlug
-    ? "Open archive"
-    : p.kind === "work"
-      ? "Read case study"
-      : p.kind === "journal"
-        ? "Read the entry"
-        : p.details.link
-          ? "Try it"
-          : p.html
-            ? "Read more"
-            : "";
+  p.kind === "work"
+    ? "Read case study"
+    : p.kind === "journal"
+      ? "Read the entry"
+      : p.details.link
+        ? "Try it"
+        : p.html
+          ? "Read more"
+          : "";
 // Same name on the feed and the post page lets the browser carry the picture across.
 export const shared = (p: Post) =>
   ({ viewTransitionName: `media-${p.slug}` }) as CSSProperties;
