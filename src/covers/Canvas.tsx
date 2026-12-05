@@ -2,10 +2,12 @@ import { useEffect, useLayoutEffect, useMemo, useRef, type CSSProperties } from 
 import { covers, image, seeded, type Cover } from "./data";
 import { motionReduced } from "@/lib/settings";
 
-/* A free-form surface: every cover laid out loosely, a little tilted, at
-   different sizes. Drag or fling to wander, pinch or ctrl-scroll to zoom,
-   arrows to move with a keyboard. The arrangement is fixed (seeded), so it is
-   the same place every visit. */
+/* A free-form surface with no edges: every cover laid out loosely, a little
+   tilted, at different sizes, and the whole arrangement repeats in every
+   direction. Each cover is drawn once, at whichever repeat is nearest the
+   middle of the screen, so wandering never runs out. Drag or fling to wander,
+   pinch or ctrl-scroll to zoom, arrows to move with a keyboard. The
+   arrangement is fixed (seeded), so it is the same place every visit. */
 
 const CELL = 400;
 const COLS = 10;
@@ -55,23 +57,35 @@ export function Canvas({
   const gesture = useRef({ moved: 0, vx: 0, vy: 0, t: 0, pinch: 0, z: 1 });
   const fling = useRef(0);
   const ready = useRef(false);
+  const items = useRef<(HTMLButtonElement | null)[]>([]);
 
   const apply = () => {
     const el = world.current;
     const s = stage.current;
     if (!el || !s) return;
     const v = view.current;
-    // Keep at least the middle of the screen over the covers.
-    const w = s.clientWidth;
-    const h = s.clientHeight;
-    v.x = Math.min(w / 2, Math.max(w / 2 - WORLD_W * v.z, v.x));
-    v.y = Math.min(h / 2, Math.max(h / 2 - WORLD_H * v.z, v.y));
     el.style.transform = `translate3d(${v.x}px, ${v.y}px, 0) scale(${v.z})`;
+    // The middle of the screen, in surface units; each cover jumps to the
+    // repeat of itself that sits within half a surface of it.
+    const cx = (s.clientWidth / 2 - v.x) / v.z;
+    const cy = (s.clientHeight / 2 - v.y) / v.z;
+    spots.forEach((spot, i) => {
+      const node = items.current[i];
+      if (!node) return;
+      const mx = spot.x + spot.size / 2;
+      const my = spot.y + spot.size / 2;
+      const kx = Math.round((cx - mx) / WORLD_W);
+      const ky = Math.round((cy - my) / WORLD_H);
+      node.style.translate = `${kx * WORLD_W}px ${ky * WORLD_H}px`;
+    });
   };
 
   const zoomAt = (z: number, cx: number, cy: number) => {
     const v = view.current;
-    const next = Math.min(1.6, Math.max(0.3, z));
+    // Zoomed out no further than one full surface across, so no gaps show.
+    const s = stage.current!;
+    const least = Math.max(0.3, s.clientWidth / (WORLD_W - 300), s.clientHeight / (WORLD_H - 300));
+    const next = Math.min(1.6, Math.max(least, z));
     v.x = cx - ((cx - v.x) / v.z) * next;
     v.y = cy - ((cy - v.y) / v.z) * next;
     v.z = next;
@@ -196,12 +210,15 @@ export function Canvas({
         apply();
       }}
     >
-      <div ref={world} className="cv-world" style={{ width: WORLD_W, height: WORLD_H }}>
+      <div ref={world} className="cv-world">
         {spots.map(({ cover, x, y, size, tilt }, i) => {
           const lit = isLit(cover);
           return (
             <button
               key={cover.n}
+              ref={(node) => {
+                items.current[i] = node;
+              }}
               type="button"
               data-n={cover.n}
               className={`cv-spot ${lit ? "" : "is-dim"}`}
@@ -216,8 +233,10 @@ export function Canvas({
                 const s = stage.current;
                 if (!s || e.currentTarget.matches(":hover")) return;
                 const v = view.current;
-                v.x = s.clientWidth / 2 - (x + size / 2) * v.z;
-                v.y = s.clientHeight / 2 - (y + size / 2) * v.z;
+                const r = e.currentTarget.getBoundingClientRect();
+                const box = s.getBoundingClientRect();
+                v.x += box.left + s.clientWidth / 2 - (r.left + r.width / 2);
+                v.y += box.top + s.clientHeight / 2 - (r.top + r.height / 2);
                 apply();
               }}
               style={

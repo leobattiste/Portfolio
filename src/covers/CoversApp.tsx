@@ -5,7 +5,7 @@ import {
   ArrowRight01Icon,
   Cancel01Icon,
   ArrowDown01Icon,
-  Move01Icon,
+  Album02Icon,
   GridViewIcon,
   ColorsIcon,
   FilterHorizontalIcon,
@@ -44,7 +44,7 @@ import "./covers.css";
    the open cover, so any state can be shared. */
 
 const views = [
-  { id: "canvas", label: "Canvas", icon: Move01Icon },
+  { id: "canvas", label: "Canvas", icon: Album02Icon },
   { id: "wall", label: "Wall", icon: GridViewIcon },
   { id: "colour", label: "Colour", icon: ColorsIcon },
 ] as const;

@@ -36,7 +36,7 @@ export {
   WorkflowSquare01Icon,
   StarIcon,
   Settings01Icon,
-  Move01Icon,
+  Album02Icon,
   GridViewIcon,
   ColorsIcon,
   AppleMusicIcon,
