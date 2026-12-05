@@ -17,6 +17,7 @@ import {
   articleToPost,
   sortPosts,
   postPath,
+  withBundledProjects,
 } from "../src/content-model.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = async (p) =>
@@ -89,7 +90,7 @@ if (site.backend?.url && !process.env.CONTENT_FROM_FILES) {
     console.warn(`Database not reachable (${error.message}); building from /content.`);
   }
 }
-const { posts } = live || fromFiles;
+const posts = withBundledProjects((live || fromFiles).posts, fromFiles.posts);
 const about = { ...fromFiles.about, ...(live?.about || {}) };
 console.log(`Content source: ${live ? "database" : "files in /content"}.`);
 await mkdir(path.join(root, ".build"), { recursive: true });

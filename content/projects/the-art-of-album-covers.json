@@ -1,0 +1,19 @@
+{
+  "slug": "the-art-of-album-covers",
+  "title": "The Art of Album Covers",
+  "description": "100 iconic album covers. A visual archive of music, photography, graphic design and art direction. Organized by genre, not ranked.",
+  "published": true,
+  "featured": false,
+  "order": 2,
+  "date": "2026-12-05",
+  "tags": ["archive", "music", "graphicdesign", "artdirection"],
+  "cover": "album-covers-project.jpg",
+  "coverAlt": "The Art of Album Covers canvas, showing iconic sleeves from Pink Floyd, Nas, Miles Davis, Marvin Gaye, and Michael Jackson",
+  "disciplines": ["Curation", "Interaction design", "Development"],
+  "platform": "Web archive",
+  "sections": [],
+  "sources": [
+    "Album selection, original release years, and genre groupings provided by Leo Battiste",
+    "MusicBrainz release metadata and the Cover Art Archive"
+  ]
+}
