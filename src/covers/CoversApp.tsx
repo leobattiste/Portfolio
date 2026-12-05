@@ -115,7 +115,7 @@ export function CoversApp() {
   const tile = (c: Cover) => (
     <li key={c.n} style={{ viewTransitionName: open?.n === c.n ? undefined : `cv-${c.n}` } as CSSProperties}>
       <button type="button" onClick={() => show(c)} aria-label={`${c.title}, ${c.artist}, ${c.year}`}>
-        <img src={image(c, true)} alt="" width={200} height={200} loading="lazy" decoding="async" />
+        <img src={image(c)} alt="" width={480} height={480} loading="lazy" decoding="async" />
       </button>
     </li>
   );

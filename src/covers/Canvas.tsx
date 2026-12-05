@@ -7,7 +7,7 @@ import { motionReduced } from "@/lib/settings";
    arrows to move with a keyboard. The arrangement is fixed (seeded), so it is
    the same place every visit. */
 
-const CELL = 300;
+const CELL = 400;
 const COLS = 10;
 const ROWS = Math.ceil(covers.length / COLS);
 const WORLD_W = COLS * CELL + CELL / 2;
@@ -27,9 +27,9 @@ function layout(): Spot[] {
   return order.map((cover, i) => {
     const row = Math.floor(i / COLS);
     const col = i % COLS;
-    const size = 168 + Math.round(rand() * 92);
+    const size = 250 + Math.round(rand() * 100);
     // Brick rows, then a nudge, so it never reads as a grid.
-    const x = col * CELL + (row % 2 ? CELL / 2 : 0) + (CELL - size) / 2 + (rand() - 0.5) * 64;
+    const x = col * CELL + (row % 2 ? CELL / 2 : 0) + (CELL - size) / 2 + (rand() - 0.5) * 70;
     const y = row * CELL + (CELL - size) / 2 + (rand() - 0.5) * 64;
     const tilt = Math.round((rand() - 0.5) * 9 * 10) / 10;
     return { cover, x, y, size, tilt };
@@ -82,7 +82,7 @@ export function Canvas({
   useIso(() => {
     const s = stage.current;
     if (!s) return;
-    const z = Math.min(0.85, Math.max(0.42, s.clientWidth / 1500));
+    const z = Math.min(0.85, Math.max(0.55, s.clientWidth / 1500));
     view.current = { z, x: s.clientWidth / 2 - (WORLD_W * z) / 2, y: s.clientHeight / 2 - (WORLD_H * z) / 2 };
     apply();
     if (!ready.current) {

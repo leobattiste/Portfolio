@@ -185,7 +185,8 @@
   position: absolute;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: 1.625rem;
+  overflow: hidden;
   background: var(--c);
   box-shadow:
     0 1px 2px rgb(0 0 0 / 0.18),
@@ -256,12 +257,12 @@
   max-width: 90rem;
 }
 .cv-wall {
-  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
 }
 .cv-field {
   /* One seamless field, the colours running into each other. */
-  grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 0;
 }
 .cv-wall li,
@@ -279,7 +280,8 @@
   cursor: pointer;
 }
 .cv-wall button {
-  border-radius: 6px;
+  overflow: hidden;
+  border-radius: 1.625rem;
   transition: transform 0.25s var(--ease);
 }
 .cv-field button {
@@ -301,11 +303,11 @@
     padding-inline: 1.5rem;
   }
   .cv-wall {
-    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 1rem;
   }
   .cv-field {
-    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
   }
 }
 
@@ -334,7 +336,7 @@
   width: min(84vw, 56vh, 34rem);
   height: auto;
   aspect-ratio: 1;
-  border-radius: 4px;
+  border-radius: 1.625rem;
   box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.7);
 }
 .cv-detail figcaption {
