@@ -4,13 +4,17 @@ import {
   ArrowLeft01Icon,
   ArrowRight01Icon,
   Cancel01Icon,
+  ArrowDown01Icon,
   Move01Icon,
   GridViewIcon,
   ColorsIcon,
   FilterHorizontalIcon,
   AppleMusicIcon,
   SpotifyIcon,
+  Share08Icon,
 } from "@/components/Icon";
+import { GlassFilter, Toast } from "@/components/Layout";
+import { shareLink } from "@/lib/social";
 import { href } from "@/lib/site";
 import { animate } from "@/lib/motion";
 import {
@@ -18,12 +22,15 @@ import {
   byColour,
   bySlug,
   covers,
+  colours,
   decadeLabel,
   decades,
   genres,
   image,
   listen,
   matches,
+  noFilter,
+  types,
   type Cover,
   type Filter,
 } from "./data";
@@ -46,9 +53,9 @@ type View = (typeof views)[number]["id"];
 export function CoversApp() {
   const [view, setView] = useState<View>("canvas");
   const [open, setOpen] = useState<Cover | null>(null);
-  const [filter, setFilter] = useState<Filter>({ genres: [], decades: [] });
+  const [filter, setFilter] = useState<Filter>(noFilter);
   const [filtering, setFiltering] = useState(false);
-  const filtered = filter.genres.length + filter.decades.length > 0;
+  const filtered = Object.values(filter).some(Boolean);
   const isLit = useCallback((c: Cover) => matches(c, filter), [filter]);
 
   // Start from the address.
@@ -104,13 +111,13 @@ export function CoversApp() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  const toggle = <K extends keyof Filter>(key: K, value: Filter[K][number]) =>
-    animate(() =>
-      setFilter((f) => {
-        const list = f[key] as (typeof value)[];
-        return { ...f, [key]: list.includes(value) ? list.filter((x) => x !== value) : [...list, value] };
-      }),
-    );
+  const choose = (key: keyof Filter, value: string) => animate(() => setFilter((f) => ({ ...f, [key]: value })));
+  const menus: { key: keyof Filter; all: string; options: { id: string; label: string }[] }[] = [
+    { key: "type", all: "All types", options: types },
+    { key: "genre", all: "All genres", options: genres },
+    { key: "decade", all: "All decades", options: decades.map((d) => ({ id: String(d), label: decadeLabel(d) })) },
+    { key: "colour", all: "All colours", options: colours },
+  ];
 
   const tile = (c: Cover) => (
     <li key={c.n} style={{ viewTransitionName: open?.n === c.n ? undefined : `cv-${c.n}` } as CSSProperties}>
@@ -125,11 +132,19 @@ export function CoversApp() {
       <a className="skip" href="#cv-main">
         Skip to the covers
       </a>
-      <header className="cv-top glass">
-        <a className="cv-back" href={href("/")} aria-label="Back to the feed">
+      <header className="cv-top">
+        <a className="glass glass-button" href={href("/")} aria-label="Back to the feed">
           <Icon icon={ArrowLeft01Icon} size={22} />
         </a>
-        <h1>{archive.title}</h1>
+        <h1 className="sr-only">{archive.title}</h1>
+        <button
+          type="button"
+          className="glass glass-button"
+          aria-label="Share"
+          onClick={() => shareLink(archive.title, location.pathname + location.search, "An archive of 100 iconic album covers.")}
+        >
+          <Icon icon={Share08Icon} size={22} />
+        </button>
       </header>
 
       <main id="cv-main" className="cv-main" tabIndex={-1}>
@@ -156,70 +171,59 @@ export function CoversApp() {
 
       {filtering ? (
         <div className="cv-filter glass" role="dialog" aria-label="Filter the covers">
-          <div className="cv-chips" role="group" aria-label="Genre">
-            {genres.map((g) => (
-              <button
-                key={g.id}
-                type="button"
-                aria-pressed={filter.genres.includes(g.id)}
-                onClick={() => toggle("genres", g.id)}
-              >
-                {g.label}
-              </button>
-            ))}
-          </div>
-          <div className="cv-chips" role="group" aria-label="Decade">
-            {decades.map((d) => (
-              <button
-                key={d}
-                type="button"
-                aria-pressed={filter.decades.includes(d)}
-                onClick={() => toggle("decades", d)}
-              >
-                {decadeLabel(d)}
-              </button>
-            ))}
-          </div>
+          {menus.map((m) => (
+            <label key={m.key} className={`cv-select ${filter[m.key] ? "is-on" : ""}`}>
+              <span className="sr-only">{m.all.replace("All ", "")}</span>
+              <select value={filter[m.key]} onChange={(e) => choose(m.key, e.target.value)}>
+                <option value="">{m.all}</option>
+                {m.options.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+              <Icon icon={ArrowDown01Icon} size={18} />
+            </label>
+          ))}
           {filtered ? (
-            <button
-              type="button"
-              className="cv-clear"
-              onClick={() => animate(() => setFilter({ genres: [], decades: [] }))}
-            >
-              Show all
+            <button type="button" className="cv-clear" onClick={() => animate(() => setFilter(noFilter))}>
+              Clear filters
             </button>
           ) : null}
+          {filtered && !lit.length ? <p className="cv-none">No covers match. Try fewer filters.</p> : null}
         </div>
       ) : null}
 
-      <nav className="cv-bar glass" aria-label="View and filter">
-        <div className="cv-views" role="radiogroup" aria-label="View">
+      <nav className="tabbar cv-bar" aria-label="View and filter">
+        <div className="tabs glass glass-lens" role="radiogroup" aria-label="View">
           {views.map((v, i) => (
             <button
               key={v.id}
               type="button"
+              className="tab"
               role="radio"
               aria-checked={view === v.id}
               aria-label={v.label}
               title={`${v.label} (${i + 1})`}
               onClick={() => switchTo(v.id)}
             >
-              <Icon icon={v.icon} size={22} />
+              <Icon icon={v.icon} size={24} />
             </button>
           ))}
         </div>
-        <span className="cv-rule" aria-hidden="true" />
         <button
           type="button"
-          className={`cv-filter-button ${filtered ? "is-on" : ""}`}
+          className={`glass glass-lens cv-filter-button ${filtered ? "is-on" : ""}`}
           aria-label={filtered ? "Filter, on" : "Filter"}
           aria-expanded={filtering}
           title="Filter (F)"
           onClick={() => setFiltering((f) => !f)}
         >
-          <Icon icon={FilterHorizontalIcon} size={22} />
+          <Icon icon={FilterHorizontalIcon} size={24} />
         </button>
       </nav>
+      <Toast />
+      <GlassFilter />
 
       {open ? <Detail cover={open} close={() => show(null)} step={step} /> : null}
     </div>

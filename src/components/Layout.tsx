@@ -74,7 +74,7 @@ export function BackButton({ fallback, label = "Back" }: { fallback: string; lab
 const lensMap = encodeURIComponent(
   `<svg xmlns='http://www.w3.org/2000/svg' width='240' height='80' viewBox='0 0 240 80' preserveAspectRatio='none'><defs><linearGradient id='x'><stop offset='0' stop-color='#f00'/><stop offset='1' stop-color='#000'/></linearGradient><linearGradient id='y' x2='0' y2='1'><stop offset='0' stop-color='#0f0'/><stop offset='1' stop-color='#000'/></linearGradient><filter id='b' x='-20%' y='-50%' width='140%' height='200%'><feGaussianBlur stdDeviation='7'/></filter></defs><rect width='240' height='80' fill='url(#x)'/><rect width='240' height='80' fill='url(#y)' style='mix-blend-mode:screen'/><rect x='16' y='14' width='208' height='52' rx='26' fill='#808080' filter='url(#b)'/></svg>`,
 );
-function GlassFilter() {
+export function GlassFilter() {
   return (
     <svg className="glass-defs" width="0" height="0" aria-hidden="true" focusable="false">
       {/* Sized to each element (objectBoundingBox), so one map fits any pill. */}
@@ -108,7 +108,7 @@ function GlassFilter() {
   );
 }
 
-function Toast() {
+export function Toast() {
   const [text, setText] = useState("");
   const [leaving, setLeaving] = useState(false);
   useEffect(() => {

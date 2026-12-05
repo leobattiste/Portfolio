@@ -20,136 +20,130 @@
   outline: none;
 }
 
-/* Title bar, top left: back and the name. */
+/* Top: back on the left, share on the right, glass like the site's buttons. */
 .cv-top {
   position: fixed;
   z-index: 5;
   top: calc(0.75rem + env(safe-area-inset-top));
   left: 0.75rem;
+  right: 0.75rem;
   display: flex;
-  align-items: center;
-  gap: 0.125rem;
-  height: var(--control);
-  padding: 0 1.1rem 0 0;
-  border-radius: 999px;
+  justify-content: space-between;
+  pointer-events: none;
 }
-.cv-top h1 {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
+.cv-top > * {
+  pointer-events: auto;
 }
-.cv-back {
-  display: grid;
-  place-items: center;
-  width: var(--control);
-  height: var(--control);
-  border-radius: 50%;
-  color: var(--ink);
+.cv-top button.glass-button {
+  border: 0;
+  cursor: pointer;
 }
 
-/* The floating bar: three views, a rule, the filter. */
-.cv-bar {
-  position: fixed;
-  z-index: 5;
-  left: 50%;
-  bottom: var(--bar-gap);
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  height: var(--bar);
-  padding: 0.3125rem;
-  border-radius: 999px;
-  transform: translateX(-50%);
-  view-transition-name: cv-bar;
-}
-.cv-views {
-  display: flex;
-}
-.cv-bar button {
-  display: grid;
-  place-items: center;
-  width: 3.75rem;
-  height: 100%;
+/* The bottom bar is the site's tab bar: the same pill, the same lens on the
+   current view, and the filter as a round button beside it. */
+.cv-bar .tab {
   border: 0;
-  border-radius: 999px;
   background: none;
-  color: var(--ink);
   cursor: pointer;
-  transition:
-    background-color 0.2s,
-    transform 0.2s var(--ease);
+  font: inherit;
 }
-.cv-bar button[aria-checked="true"] {
+.cv-bar .tab[aria-checked="true"]::before {
   background: color-mix(in srgb, var(--ink) 9%, transparent);
 }
-.cv-bar button:active {
+.cv-filter-button {
+  display: grid;
+  place-items: center;
+  width: var(--bar);
+  height: var(--bar);
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease);
+}
+.cv-filter-button:active {
   transform: scale(0.92);
 }
-.cv-rule {
-  width: 1px;
-  height: 1.5rem;
-  background: color-mix(in srgb, var(--ink) 16%, transparent);
-}
-.cv-filter-button {
-  position: relative;
-}
-.cv-filter-button.is-on::after {
+.cv-filter-button.is-on::before {
   content: "";
   position: absolute;
-  top: 0.6rem;
-  right: 1.05rem;
-  width: 0.4375rem;
-  height: 0.4375rem;
+  top: 0.7rem;
+  right: 0.75rem;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
   background: var(--marigold);
 }
 
-/* Filters open above the bar. */
+/* Filters: four dropdowns above the bar. */
 .cv-filter {
   position: fixed;
   z-index: 6;
   left: 50%;
   bottom: calc(var(--bar) + var(--bar-gap) + 0.75rem);
   display: grid;
-  gap: 0.75rem;
-  width: min(30rem, calc(100% - 1.5rem));
-  padding: 0.875rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  width: min(26rem, calc(100% - 1.5rem));
+  padding: 0.625rem;
   border-radius: 1.625rem;
   transform: translateX(-50%);
   animation: cv-rise 0.3s var(--ease);
 }
-.cv-chips {
+.cv-select {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
+  align-items: center;
 }
-.cv-chips button,
-.cv-clear {
-  height: 2.25rem;
-  padding: 0 0.875rem;
+.cv-select select {
+  width: 100%;
+  height: var(--control);
+  padding: 0 2.25rem 0 1.1rem;
   border: 0;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
   color: var(--ink);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 520;
+  appearance: none;
+  -webkit-appearance: none;
   cursor: pointer;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
+  text-overflow: ellipsis;
 }
-.cv-chips button[aria-pressed="true"] {
+.cv-select svg {
+  position: absolute;
+  right: 0.9rem;
+  pointer-events: none;
+}
+.cv-select.is-on select {
   background: var(--ink);
   color: var(--paper);
 }
+.cv-select.is-on svg {
+  color: var(--paper);
+}
+.cv-select select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
 .cv-clear {
-  justify-self: start;
+  grid-column: 1 / -1;
+  height: 2.25rem;
+  border: 0;
   background: none;
-  padding: 0 0.5rem;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.cv-none {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--graphite);
+  font-size: 0.9375rem;
 }
 @keyframes cv-rise {
   from {
@@ -242,7 +236,7 @@
   inset: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: calc(var(--control) + 1.5rem + env(safe-area-inset-top)) 0.75rem
+  padding: calc(var(--control) + 1.25rem + env(safe-area-inset-top)) 0.75rem
     calc(var(--bar) + var(--bar-gap) + 1.25rem);
 }
 .cv-scroll section + section {

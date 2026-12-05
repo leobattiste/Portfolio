@@ -15,15 +15,18 @@ export type Cover = {
   /** Hue in degrees, or -1 for a cover with little colour (black, white, grey). */
   hue: number;
   light: number;
+  type: string;
 };
 
 export const archive = data as {
   title: string;
   genres: { id: string; label: string }[];
+  types: { id: string; label: string }[];
   albums: Cover[];
 };
 export const covers = archive.albums;
 export const genres = archive.genres;
+export const types = archive.types;
 export const bySlug = (slug: string | null) => covers.find((c) => c.slug === slug) || null;
 
 /* Covers are copies from the Cover Art Archive, served with the site so they
@@ -41,10 +44,38 @@ export const byColour = [...covers].sort((a, b) => {
   return ((a.hue + 345) % 360) - ((b.hue + 345) % 360);
 });
 
-export type Filter = { genres: string[]; decades: number[] };
+/* A colour family from the measured colour, for the colour filter. */
+export const colours = [
+  { id: "red", label: "Red" },
+  { id: "orange", label: "Orange" },
+  { id: "yellow", label: "Yellow" },
+  { id: "green", label: "Green" },
+  { id: "blue", label: "Blue" },
+  { id: "purple", label: "Purple" },
+  { id: "pink", label: "Pink" },
+  { id: "white", label: "White" },
+  { id: "grey", label: "Grey" },
+  { id: "black", label: "Black" },
+];
+export function family(c: Cover) {
+  if (c.hue < 0) return c.light > 70 ? "white" : c.light < 22 ? "black" : "grey";
+  const h = c.hue;
+  if (h < 15 || h >= 345) return "red";
+  if (h < 45) return "orange";
+  if (h < 70) return "yellow";
+  if (h < 165) return "green";
+  if (h < 255) return "blue";
+  if (h < 290) return "purple";
+  return "pink";
+}
+
+export type Filter = { type: string; genre: string; decade: string; colour: string };
+export const noFilter: Filter = { type: "", genre: "", decade: "", colour: "" };
 export const matches = (c: Cover, f: Filter) =>
-  (!f.genres.length || f.genres.includes(c.genre)) &&
-  (!f.decades.length || f.decades.includes(Math.floor(c.year / 10) * 10));
+  (!f.type || c.type === f.type) &&
+  (!f.genre || c.genre === f.genre) &&
+  (!f.decade || Math.floor(c.year / 10) * 10 === Number(f.decade)) &&
+  (!f.colour || family(c) === f.colour);
 
 export const listen = (c: Cover) => ({
   apple: `https://music.apple.com/us/search?term=${encodeURIComponent(`${c.title} ${c.artist}`)}`,

@@ -147,6 +147,6 @@ test('the art of album covers: 100 covers, each served, the app prerendered and 
   for(const f of [`${n}.webp`,`${n}-s.webp`]) await readFile(new URL(`assets/covers/${f}`,out));
  }
  const html=await readFile(new URL('the-art-of-album-covers/index.html',out),'utf8');
- assert.ok(html.includes('The art of album covers'));assert.ok(!html.includes('class="tabbar'),'no site tab bar');
+ assert.ok(html.includes('The art of album covers'));assert.ok(!html.includes('aria-label="Main"'),'no site tab bar');
  assert.ok((await readFile(new URL('sitemap.xml',out),'utf8')).includes('/the-art-of-album-covers/'));
 });
