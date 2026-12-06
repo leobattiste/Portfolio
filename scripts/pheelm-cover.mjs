@@ -1,6 +1,5 @@
 /* The square cover of the Pheelm case study: a wall of posters of films on
-   Pheelm, tilted, fading into black under the wordmark and the line
-   "Discover films by Black directors."
+   Pheelm, tilted, fading into black under the wordmark.
 
    Posters are the ones pheelm.com shows (TMDB images), fetched on deploys
    only (Vercel) and kept in the build cache. Elsewhere the
@@ -108,22 +107,20 @@ export async function pheelmCover(outFile, cacheDir, { online }) {
   const fade = Buffer.from(
     `<svg width="${SIZE}" height="${SIZE}"><defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1">` +
       `<stop offset="0" stop-color="#0b0b0b" stop-opacity="0"/>` +
-      `<stop offset="0.42" stop-color="#0b0b0b" stop-opacity="0"/>` +
-      `<stop offset="0.72" stop-color="#0b0b0b" stop-opacity="0.94"/>` +
+      `<stop offset="0.55" stop-color="#0b0b0b" stop-opacity="0"/>` +
+      `<stop offset="0.82" stop-color="#0b0b0b" stop-opacity="0.94"/>` +
       `<stop offset="1" stop-color="#0b0b0b" stop-opacity="1"/></linearGradient></defs>` +
       `<rect width="${SIZE}" height="${SIZE}" fill="url(#f)"/></svg>`,
   );
   const brand = path.join(path.dirname(new URL(import.meta.url).pathname), "brand/pheelm");
-  const logo = await sharp(path.join(brand, "logo.png")).resize({ width: 250 }).png().toBuffer();
-  const headline = await sharp(path.join(brand, "headline.png")).resize({ width: 600 }).png().toBuffer();
-  const hm = await sharp(headline).metadata();
+  const logo = await sharp(path.join(brand, "logo.png")).resize({ width: 300 }).png().toBuffer();
+  const lm = await sharp(logo).metadata();
 
   await sharp({ create: { width: SIZE, height: SIZE, channels: 3, background: "#0b0b0b" } })
     .composite([
       { input: view, left: 0, top: 0 },
       { input: fade, left: 0, top: 0 },
-      { input: logo, left: 80, top: SIZE - 80 - hm.height - 48 - 100 },
-      { input: headline, left: 80, top: SIZE - 80 - hm.height },
+      { input: logo, left: 80, top: SIZE - 84 - lm.height },
     ])
     .jpeg({ quality: 86, mozjpeg: true })
     .toFile(outFile);
