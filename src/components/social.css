@@ -1841,3 +1841,9 @@
   padding-top: 1rem;
   border-top: 1px solid var(--card-line);
 }
+/* A link among the facts reads as a link. */
+.facts-card dd a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
+}

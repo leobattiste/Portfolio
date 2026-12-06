@@ -3,7 +3,8 @@ import { useContent, host, postTitle } from "@/lib/site";
 import { useLike } from "@/lib/social";
 import { isMediaKind } from "../content-model.mjs";
 import { PostHead, Media, Actions, Tags, PostCard, isWelcome } from "./Feed";
-import { Icon, Link01Icon, Github01Icon } from "./Icon";
+import type { ReactNode } from "react";
+import { Icon, Github01Icon } from "./Icon";
 import { BackButton } from "./Layout";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
@@ -34,11 +35,20 @@ export function PostPage({ post }: { post: Post }) {
   const { posts } = useContent();
   const { like } = useLike(post);
   const d = post.details;
-  const facts = [
-    ["Role", d.role],
-    ["Platform", d.platform],
-    ["Status", d.status],
-  ].filter(([, value]) => value);
+  const facts: [string, ReactNode][] = [
+    ["Role", d.role?.trim()],
+    ["Platform", d.platform?.trim()],
+    ["Status", d.status?.trim()],
+    // The website is a fact like the others: its name, then the link.
+    [
+      "Website",
+      d.liveUrl ? (
+        <a href={d.liveUrl} {...external}>
+          {host(d.liveUrl)}
+        </a>
+      ) : null,
+    ],
+  ].filter(([, value]) => value) as [string, ReactNode][];
   const life = isMediaKind(post.kind);
   const more = related(post, posts);
   return (
@@ -53,7 +63,7 @@ export function PostPage({ post }: { post: Post }) {
           {post.caption && !life ? <p className="post-lead">{post.caption}</p> : null}
         </div>
         <Media post={post} onDoubleTap={like} eager />
-        {facts.length || d.liveUrl || d.sourceUrl ? (
+        {facts.length || d.sourceUrl ? (
           <section className="facts-card" aria-label="Project information">
             {facts.length ? (
               <dl>
@@ -65,14 +75,8 @@ export function PostPage({ post }: { post: Post }) {
                 ))}
               </dl>
             ) : null}
-            {d.liveUrl || d.sourceUrl ? (
+            {d.sourceUrl ? (
               <div className="facts-links">
-                {d.liveUrl ? (
-                  <a className="pill" href={d.liveUrl} {...external}>
-                    <Icon icon={Link01Icon} size={18} />
-                    {host(d.liveUrl)}
-                  </a>
-                ) : null}
                 {d.sourceUrl ? (
                   <a className="pill" href={d.sourceUrl} {...external}>
                     <Icon icon={Github01Icon} size={18} />
