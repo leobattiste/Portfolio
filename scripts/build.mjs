@@ -124,14 +124,6 @@ await cp(path.join(root, "src/assets"), path.join(out, "assets"), {
   recursive: true,
 });
 await writeFile(path.join(out, ".nojekyll"), "");
-// The Pheelm case study's square cover: posters fetched on deploys only.
-{
-  const { pheelmCover } = await import("./pheelm-cover.mjs");
-  const n = await pheelmCover(path.join(out, "assets/pheelm-square.jpg"), path.join(root, "node_modules/.cache/pheelm"), {
-    online: !!process.env.VERCEL,
-  });
-  if (process.env.VERCEL) console.log(`Pheelm cover: ${n} posters.`);
-}
 // Album covers without a stored MusicBrainz ID: look them up on deploys only.
 {
   const { findCoverIds } = await import("./cover-ids.mjs");
