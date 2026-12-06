@@ -44,7 +44,7 @@ async function poster([title], cacheDir) {
   const file = path.join(cacheDir, simple(title).replace(/ /g, "-") + ".jpg");
   if (await exists(file)) return file;
   const res = await fetch(
-    `https://itunes.apple.com/search?entity=movie&limit=10&country=us&term=${encodeURIComponent(title)}`,
+    `https://itunes.apple.com/search?media=movie&entity=movie&limit=10&country=us&term=${encodeURIComponent(title)}`,
     { headers: UA, signal: AbortSignal.timeout(12000) },
   );
   if (!res.ok) throw new Error(`search ${res.status}`);
