@@ -21,6 +21,8 @@ export type Cover = {
   credits: { role: string; name: string }[];
   /** A short story about the cover. */
   note: string;
+  /** The album on Apple Music, once found. */
+  apple?: string;
 };
 
 export const archive = data as {
@@ -244,7 +246,10 @@ function appleMatch(c: Cover, x: AppleHit) {
   const title = simple(c.title);
   const name = simple(x.collectionName || "");
   if (!(name === title || name.startsWith(title + " "))) return false;
-  if (SKIP.test(name.slice(title.length))) return false;
+  // Version words anywhere after the title, brackets included.
+  const rest = (x.collectionName || "").toLowerCase().replace(/[’']/g, "'");
+  const tail = rest.slice(Math.max(0, rest.indexOf(title.split(" ").pop() || "") + 1));
+  if (SKIP.test(name.slice(title.length)) || SKIP.test(tail.replace(/[^a-z ]+/g, " "))) return false;
   if (c.artist === "Various artists") return true;
   const want = simple(c.artist).split(" ").filter((w) => w.length > 2 && !["and", "the"].includes(w));
   const got = simple(x.artistName || "");
@@ -252,10 +257,10 @@ function appleMatch(c: Cover, x: AppleHit) {
 }
 
 export function appleLink(c: Cover) {
-  return appleLinks[c.n] || null;
+  return c.apple || appleLinks[c.n] || null;
 }
 export function findApple(c: Cover): Promise<string | null> {
-  if (appleLinks[c.n]) return Promise.resolve(appleLinks[c.n]);
+  if (appleLink(c)) return Promise.resolve(appleLink(c));
   return new Promise((resolve) => {
     const name = `cvApple${c.n}_${Date.now()}`;
     const script = document.createElement("script");
@@ -279,7 +284,7 @@ export function findApple(c: Cover): Promise<string | null> {
 }
 
 export const listen = (c: Cover) => ({
-  apple: appleLinks[c.n] || `https://music.apple.com/us/search?term=${encodeURIComponent(`${c.title} ${c.artist}`)}`,
+  apple: appleLink(c) || `https://music.apple.com/us/search?term=${encodeURIComponent(`${c.title} ${c.artist}`)}`,
   spotify: `https://open.spotify.com/search/${encodeURIComponent(`${c.title} ${c.artist}`)}`,
 });
 

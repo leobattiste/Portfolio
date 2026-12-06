@@ -43,7 +43,10 @@ export function appleMatch(a, x) {
   const title = simple(a.title);
   const name = simple(x.collectionName || "");
   if (!(name === title || name.startsWith(title + " "))) return false;
-  if (SKIP.test(name.slice(title.length))) return false;
+  // Version words anywhere after the title, brackets included.
+  const rest = (x.collectionName || "").toLowerCase().replace(/[’']/g, "'");
+  const tail = rest.slice(Math.max(0, rest.indexOf(title.split(" ").pop() || "") + 1));
+  if (SKIP.test(name.slice(title.length)) || SKIP.test(tail.replace(/[^a-z ]+/g, " "))) return false;
   if (a.artist === "Various artists") return true;
   const want = simple(a.artist).split(" ").filter((w) => w.length > 2 && !["and", "the"].includes(w));
   const got = simple(x.artistName || "");
@@ -74,7 +77,7 @@ export async function findCoverIds(dataFile, outDir, cacheDir, { budgetMs = 3600
   const metaFile = path.join(cacheDir, "meta.json");
   const meta = await readFile(metaFile, "utf8").then(JSON.parse, () => ({}));
   meta.ids ||= {};
-  if (meta.appleVersion !== 2) Object.assign(meta, { apple: {}, art: {}, appleTried: {}, appleVersion: 2 });
+  if (meta.appleVersion !== 3) Object.assign(meta, { apple: {}, art: {}, appleTried: {}, appleVersion: 3 });
   meta.appleTried ||= {};
   meta.missed ||= {};
   const until = Date.now() + budgetMs;
@@ -96,6 +99,7 @@ export async function findCoverIds(dataFile, outDir, cacheDir, { budgetMs = 3600
 
   // 2. Apple Music: album link for every cover, and art as a fallback.
   for (const a of albums) {
+    if (a.apple) meta.apple[a.n] = a.apple;
     if (meta.apple[a.n] || meta.appleTried[a.n] || Date.now() > until) continue;
     try {
       const hit = await apple(a);
