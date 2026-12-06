@@ -30,8 +30,8 @@
 .glass {
   position: relative;
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(18px) saturate(1.8);
-  backdrop-filter: blur(18px) saturate(1.8);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  backdrop-filter: blur(28px) saturate(1.8);
   box-shadow:
     var(--glass-shade),
     inset 0 0 0 0.5px var(--glass-line),
@@ -66,11 +66,11 @@
 }
 /* Chromium bends what's behind the bar at its edges, like a lens. */
 :root[data-refract] .glass-lens {
-  -webkit-backdrop-filter: blur(10px) saturate(1.9) brightness(1.04);
-  backdrop-filter: url(#glass-lens) blur(10px) saturate(1.9) brightness(1.04);
+  -webkit-backdrop-filter: blur(18px) saturate(1.9) brightness(1.04);
+  backdrop-filter: url(#glass-lens) blur(18px) saturate(1.9) brightness(1.04);
 }
 :root[data-refract][data-theme="dark"] .glass-lens {
-  backdrop-filter: url(#glass-lens) blur(12px) saturate(1.6) brightness(0.9);
+  backdrop-filter: url(#glass-lens) blur(20px) saturate(1.6) brightness(0.9);
 }
 .glass-defs {
   position: absolute;
@@ -323,8 +323,8 @@
   position: absolute;
   inset: -0.5rem 0 -0.75rem;
   background: linear-gradient(var(--paper) 55%, color-mix(in srgb, var(--paper) 0%, transparent));
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   -webkit-mask: linear-gradient(#000 60%, transparent);
   mask: linear-gradient(#000 60%, transparent);
   pointer-events: none;
