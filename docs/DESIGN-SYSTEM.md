@@ -30,7 +30,9 @@ One family, Schibsted Grotesk Variable, served with the site.
 
 One centred column, 40rem wide, like a phone held in the middle of the screen. There is no header. The site follows the device's light or dark setting, live, unless the visitor picks Light or Dark on the Settings page. Post pages, Settings, Privacy and Terms have a back button at the top: it returns to the page you came from on this site, or to a sensible parent (the feed for posts, Profile for Settings, Settings for the legal pages). On case studies and writing the hashtags sit above the like and share buttons, as on feed cards; images and videos keep the Instagram order (actions, then description). Tapping a post's kind label (Project, Writing…) sets the Show menu, not the hashtag menu. An empty filter names what's missing ("No images yet."). A floating tab bar at the bottom holds Feed, DM and Profile.
 
-The legal pages keep the older wide layout: an 11rem label rail beside the content (`<Section label="…">` and `<Intro>` in `Layout.tsx`).
+On desktop the column keeps its 40rem reading width and the screen fills around it. From 64rem the tab bar stands up as a vertical glass rail beside the column, sticky and centred on the screen height, and nothing floats over the bottom of the page any more (`--bar` and `--bar-gap` become 0, `--bar-clear` 2.5rem). From 80rem a 20rem panel joins on the right (`Aside` in `Layout.tsx`): who Leo is with a Send a message button, or on Profile and Settings the latest posts. Rail, column and panel are centred together as one grid. Phones are unchanged, and The art of album covers stays full screen.
+
+The legal pages keep the older label layout, inside the column on desktop: an 11rem label rail beside the content (`<Section label="…">` and `<Intro>` in `Layout.tsx`).
 
 ## Liquid glass
 

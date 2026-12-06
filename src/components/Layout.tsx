@@ -8,6 +8,7 @@ import {
   Home01Icon,
   Chat01Icon,
   ArrowLeft01Icon,
+  Location01Icon,
 } from "./Icon";
 import "./social.css";
 
@@ -137,6 +138,55 @@ export function Toast() {
   );
 }
 
+/* The panel beside the feed on wide screens: who this is, or on the profile
+   (which already says that) the latest posts. Hidden by CSS below 80rem. */
+function Aside({ section }: { section: string | null }) {
+  const { posts } = useContent();
+  if (section === "profile") {
+    const latest = posts.slice(0, 4);
+    if (!latest.length) return <aside className="aside" aria-hidden="true" />;
+    return (
+      <aside className="aside" aria-label="Latest posts">
+        <div className="aside-card">
+          <h2>Latest posts</h2>
+          <ul className="aside-list">
+            {latest.map((p) => (
+              <li key={p.slug}>
+                <a href={href(`/p/${p.slug}/`)}>{p.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    );
+  }
+  return (
+    <aside className="aside" aria-label="About">
+      <div className="aside-card">
+        <a className="aside-who" href={href("/profile/")}>
+          <Avatar size={52} />
+          <span>
+            <strong>{site.name}</strong>
+            <span>{site.role}</span>
+          </span>
+        </a>
+        {site.location ? (
+          <p className="aside-place">
+            <Icon icon={Location01Icon} size={16} />
+            {site.location}
+          </p>
+        ) : null}
+        <p className="aside-text">{site.bio}</p>
+        {section === "dm" ? null : (
+          <a className="pill aside-cta" href={href("/contact/")}>
+            Send a message
+          </a>
+        )}
+      </div>
+    </aside>
+  );
+}
+
 export function Layout({ path, children }: { path: string; children: ReactNode }) {
   const section = sectionOf(path);
   useEffect(() => recordView(path), [path]);
@@ -178,6 +228,7 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
           ))}
         </div>
       </nav>
+      <Aside section={section} />
       <Toast />
       <Tour path={path} />
       <GlassFilter />
