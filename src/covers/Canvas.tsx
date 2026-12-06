@@ -253,7 +253,7 @@ export function Canvas({
                 } as CSSProperties
               }
             >
-              <Img cover={cover} eager />
+              <Img cover={cover} />
             </button>
           );
         })}

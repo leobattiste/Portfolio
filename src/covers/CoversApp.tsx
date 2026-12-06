@@ -82,26 +82,47 @@ export function CoversApp() {
     if (next !== location.pathname + location.search) history.replaceState(history.state, "", next);
   }, [view, open]);
 
-  const switchTo = (v: View) => v !== view && animate(() => setView(v), "reorder");
+  /* Every change here animates only a few named covers: the ones given in
+     `keep`. Naming all 200 made the browser picture 200 images at once,
+     which ran phones out of memory mid-switch (Safari reloads the page with
+     an error). Everything else simply crossfades. */
+  const morph = (update: () => void, keep: Element[] = []) => {
+    const root = document.documentElement;
+    root.dataset.cvMorph = "";
+    keep.forEach((el) => ((el as HTMLElement).dataset.morph = ""));
+    return animate(update).finally(() => {
+      delete root.dataset.cvMorph;
+      document.querySelectorAll<HTMLElement>(".cv [data-morph]").forEach((el) => delete el.dataset.morph);
+    });
+  };
+  // Tiles on screen now, at most a screenful, for the wall to reorder.
+  const onScreen = () =>
+    [...document.querySelectorAll(".cv-wall [data-n]")]
+      .filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.bottom > 0 && r.top < innerHeight;
+      })
+      .slice(0, 24);
+  const switchTo = (v: View) => {
+    if (v === view) return;
+    setFiltering(false);
+    setInfo(false);
+    morph(() => setView(v));
+  };
   const openRef = useRef<Cover | null>(null);
   openRef.current = open;
   /* Opening or closing a cover morphs only that cover between its tile and
      the large picture. Every other cover, and the bars, stay part of the page,
      so nothing flies over the open cover. */
-  const show = useCallback((c: Cover | null) => {
+  const show = (c: Cover | null) => {
     const n = (c || openRef.current)?.n;
-    const root = document.documentElement;
-    root.dataset.cvMorph = "";
-    document.querySelectorAll<HTMLElement>(`.cv [data-n="${n}"]`).forEach((el) => (el.dataset.morph = ""));
-    animate(() => setOpen(c)).finally(() => {
-      delete root.dataset.cvMorph;
-      document.querySelectorAll<HTMLElement>(".cv [data-morph]").forEach((el) => delete el.dataset.morph);
-    });
-  }, []);
+    morph(() => setOpen(c), [...document.querySelectorAll(`.cv [data-n="${n}"]`)]);
+  };
   const lit = covers.filter(isLit);
   const step = (d: 1 | -1) => {
     if (!open) return;
-    const list = lit;
+    // Next and previous follow what's on screen: genre order on the wall.
+    const list = view === "wall" ? genres.flatMap((g) => lit.filter((c) => c.genre === g.id)) : lit;
     const i = list.findIndex((c) => c.n === open.n);
     const next = list[(i + d + list.length) % list.length];
     if (next) setOpen(next);
@@ -149,7 +170,10 @@ export function CoversApp() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  const choose = (key: keyof Filter, value: string) => animate(() => setFilter((f) => ({ ...f, [key]: value })));
+  // On the canvas covers fade in CSS; on the wall the visible tiles reorder.
+  const refilter = (next: (f: Filter) => Filter) =>
+    view === "wall" ? morph(() => setFilter(next), onScreen()) : setFilter(next);
+  const choose = (key: keyof Filter, value: string) => refilter((f) => ({ ...f, [key]: value }));
   const menus: { key: keyof Filter; all: string; options: { id: string; label: string }[] }[] = [
     { key: "type", all: "All types", options: types },
     { key: "genre", all: "All genres", options: genres },
@@ -224,7 +248,7 @@ export function CoversApp() {
             </p>
           ) : null}
           {filtered ? (
-            <button type="button" className="cv-clear" onClick={() => animate(() => setFilter(noFilter))}>
+            <button type="button" className="cv-clear" onClick={() => refilter(() => noFilter)}>
               Clear filters
             </button>
           ) : null}

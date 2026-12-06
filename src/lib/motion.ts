@@ -1,7 +1,7 @@
 import { flushSync } from "react-dom";
 import { motionReduced } from "./settings";
 
-type Transition = { finished: Promise<void> };
+type Transition = { finished: Promise<void>; ready?: Promise<void>; updateCallbackDone?: Promise<void> };
 type WithTransitions = Document & {
   startViewTransition?: (update: () => void) => Transition;
 };
@@ -22,6 +22,9 @@ export function animate(update: () => void, kind: "reorder" | "swap" = "swap"): 
   root.dataset.vt = "";
   root.dataset.same = kind;
   const transition = doc.startViewTransition(() => flushSync(update));
+  // A skipped or aborted transition rejects these too; that's not an error.
+  transition.ready?.catch(() => {});
+  transition.updateCallbackDone?.catch(() => {});
   return transition.finished
     .catch(() => {})
     .finally(() => {
