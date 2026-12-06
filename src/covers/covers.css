@@ -8,9 +8,14 @@
   overscroll-behavior: none;
 }
 
+/* Fills the whole screen, under Safari's toolbars too (viewport-fit=cover
+   and the large viewport height), so no frame shows around the covers. */
 .cv {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100lvh;
   background: var(--paper);
   color: var(--ink);
 }
