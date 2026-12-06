@@ -8,14 +8,13 @@
   overscroll-behavior: none;
 }
 
-/* Fills the whole screen, under Safari's toolbars too (viewport-fit=cover
-   and the large viewport height), so no frame shows around the covers. */
+/* Fills the whole screen, under Safari's toolbars too. It sits in the page
+   rather than being fixed: Safari keeps fixed layers out from under its
+   toolbars and paints a solid band there instead. */
 .cv {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: relative;
   height: 100lvh;
+  overflow: hidden;
   background: var(--paper);
   color: var(--ink);
 }
@@ -27,7 +26,7 @@
 
 /* Top: back on the left, share on the right, glass like the site's buttons. */
 .cv-top {
-  position: fixed;
+  position: absolute;
   z-index: 5;
   top: calc(0.75rem + env(safe-area-inset-top));
   left: 0.75rem;
