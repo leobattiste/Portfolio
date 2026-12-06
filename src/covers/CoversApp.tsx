@@ -5,9 +5,9 @@ import {
   ArrowRight01Icon,
   Cancel01Icon,
   ArrowDown01Icon,
-  Album02Icon,
+  SquareIcon,
+  InformationCircleIcon,
   GridViewIcon,
-  ColorsIcon,
   FilterHorizontalIcon,
   AppleMusicIcon,
   SpotifyIcon,
@@ -19,7 +19,6 @@ import { href } from "@/lib/site";
 import { animate } from "@/lib/motion";
 import {
   archive,
-  byColour,
   bySlug,
   covers,
   colours,
@@ -41,18 +40,18 @@ import "@/components/social.css";
 import "./covers.css";
 
 /* The art of album covers: an archive of 100 covers, full screen. Three ways
-   to look (a free canvas, a wall by genre, a field by colour), switched and
+   to look (a free canvas, a wall by genre), switched and
    filtered from one floating bar at the bottom. The address keeps the view and
    the open cover, so any state can be shared. */
 
 const views = [
-  { id: "canvas", label: "Canvas", icon: Album02Icon },
+  { id: "canvas", label: "Canvas", icon: SquareIcon },
   { id: "wall", label: "Wall", icon: GridViewIcon },
-  { id: "colour", label: "Colour", icon: ColorsIcon },
 ] as const;
 type View = (typeof views)[number]["id"];
 
 export function CoversApp() {
+  const [info, setInfo] = useState(false);
   const [view, setView] = useState<View>("canvas");
   const [open, setOpen] = useState<Cover | null>(null);
   const [filter, setFilter] = useState<Filter>(noFilter);
@@ -101,19 +100,22 @@ export function CoversApp() {
   const lit = covers.filter(isLit);
   const step = (d: 1 | -1) => {
     if (!open) return;
-    const list = view === "colour" ? byColour().filter(isLit) : lit;
+    const list = lit;
     const i = list.findIndex((c) => c.n === open.n);
     const next = list[(i + d + list.length) % list.length];
     if (next) setOpen(next);
   };
 
-  // Keyboard: 1–3 switch views, F opens filters, arrows step, Escape closes.
+  // Keyboard: 1–2 switch views, F opens filters, arrows step, Escape closes.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "Escape") {
         if (open) show(null);
-        else setFiltering(false);
+        else {
+          setFiltering(false);
+          setInfo(false);
+        }
         return;
       }
       if (open && e.key === "ArrowRight") step(1);
@@ -121,7 +123,14 @@ export function CoversApp() {
       if (open) return;
       const n = Number(e.key);
       if (n >= 1 && n <= views.length) switchTo(views[n - 1].id);
-      if (e.key === "f") setFiltering((f) => !f);
+      if (e.key === "f") {
+        setInfo(false);
+        setFiltering((f) => !f);
+      }
+      if (e.key === "i") {
+        setFiltering(false);
+        setInfo((f) => !f);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -178,11 +187,6 @@ export function CoversApp() {
             })}
           </div>
         ) : null}
-        {view === "colour" ? (
-          <div className="cv-scroll">
-            <ul className="cv-field">{byColour().filter(isLit).map(tile)}</ul>
-          </div>
-        ) : null}
       </main>
 
       {filtering ? (
@@ -210,6 +214,24 @@ export function CoversApp() {
         </div>
       ) : null}
 
+      {info ? (
+        <div className="cv-filter cv-info glass" role="dialog" aria-label="About this archive">
+          <h2>{archive.title}</h2>
+          <p>
+            Album covers are often the first thing we meet of a record, long before the first song.
+            This is an archive of {covers.length} covers I love, from 1940s jazz to last year’s rap,
+            with the photographers, painters and designers who made them and a short story behind each one.
+          </p>
+          <h3>How it works</h3>
+          <ul>
+            <li><strong>Canvas</strong> lays every cover out on an endless table. Drag, scroll or pinch to wander; it loops in every direction.</li>
+            <li><strong>Wall</strong> lines them up in a grid, grouped by genre.</li>
+            <li><strong>Filter</strong> by type of art, genre, decade or colour. On the canvas the rest fade back; on the wall they step aside.</li>
+            <li>Tap a cover to see it large with its credits and story, step through with the arrows, and play it on Apple Music or Spotify.</li>
+          </ul>
+        </div>
+      ) : null}
+
       <nav className="tabbar cv-bar" aria-label="View and filter">
         <div className="tabs glass glass-lens" role="radiogroup" aria-label="View">
           {views.map((v, i) => (
@@ -233,9 +255,25 @@ export function CoversApp() {
           aria-label={filtered ? "Filter, on" : "Filter"}
           aria-expanded={filtering}
           title="Filter (F)"
-          onClick={() => setFiltering((f) => !f)}
+          onClick={() => {
+            setInfo(false);
+            setFiltering((f) => !f);
+          }}
         >
           <Icon icon={FilterHorizontalIcon} size={24} />
+        </button>
+        <button
+          type="button"
+          className="glass glass-lens cv-filter-button"
+          aria-label="About this archive"
+          aria-expanded={info}
+          title="About (I)"
+          onClick={() => {
+            setFiltering(false);
+            setInfo((f) => !f);
+          }}
+        >
+          <Icon icon={InformationCircleIcon} size={24} />
         </button>
       </nav>
       <Toast />

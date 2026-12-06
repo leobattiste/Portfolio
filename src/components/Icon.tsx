@@ -38,7 +38,8 @@ export {
   Settings01Icon,
   Album02Icon,
   GridViewIcon,
-  ColorsIcon,
+  SquareIcon,
+  InformationCircleIcon,
   AppleMusicIcon,
   SpotifyIcon,
 } from "@hugeicons/core-free-icons";
