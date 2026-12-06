@@ -4,7 +4,7 @@
   --gutter: 20px;
   --card: #ffffff;
   --card-line: var(--mist);
-  --glass-bg: rgb(255 255 255 / 0.8);
+  --glass-bg: rgb(255 255 255 / 0.85);
   --glass-rim: rgb(255 255 255 / 0.85);
   --glass-line: rgb(23 24 28 / 0.08);
   --glass-shade: 0 12px 30px -12px rgb(23 24 28 / 0.28), 0 2px 8px -3px rgb(23 24 28 / 0.1);
@@ -19,7 +19,7 @@
 :root[data-theme="dark"] {
   --card: #1a1b1f;
   --card-line: #25272c;
-  --glass-bg: rgb(22 23 27 / 0.78);
+  --glass-bg: rgb(22 23 27 / 0.85);
   --glass-rim: rgb(255 255 255 / 0.18);
   --glass-line: rgb(0 0 0 / 0.35);
   --glass-shade: 0 14px 34px -12px rgb(0 0 0 / 0.7), 0 2px 8px -3px rgb(0 0 0 / 0.4);
