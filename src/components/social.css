@@ -654,7 +654,9 @@
   background: #000;
   cursor: auto;
 }
-.media {
+/* A video plays where it is; other pictures open their post. */
+.post-video .media,
+.post-page .media {
   cursor: default;
 }
 .media-arrow {

@@ -260,7 +260,7 @@ export function Media({
   function up(e: PointerEvent) {
     const t = tap.current;
     if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10) return;
-    if (!doubleTap || (e.target as HTMLElement).closest("button, video")) return;
+    if (!doubleTap || !onDoubleTap || (e.target as HTMLElement).closest("button, video")) return;
     const now = Date.now();
     if (now - t.at < 320) {
       t.at = 0;
@@ -401,11 +401,13 @@ export function PostCard({
 }) {
   const open = postHref(post);
   const { like } = useLike(post);
-  // Anywhere on the card opens the post, except the pictures, links and buttons.
+  // Anywhere on the card opens the post, pictures included. Links, buttons and
+  // a video (whose taps play it) keep their own.
   function openFromCard(e: MouseEvent) {
     if (!open || e.defaultPrevented) return;
     const target = e.target as HTMLElement;
-    if (target.closest("a, button, video, input, .media")) return;
+    if (target.closest("a, button, video, input")) return;
+    if (post.kind === "video" && target.closest(".media")) return;
     if (window.getSelection()?.toString()) return;
     location.assign(open);
   }
@@ -421,7 +423,7 @@ export function PostCard({
           <h2>{post.title}</h2>
         </a>
       ) : null}
-      <Media post={post} onDoubleTap={like} eager={eager} />
+      <Media post={post} onDoubleTap={post.kind === "video" ? like : undefined} eager={eager} />
       {post.caption ? <p className="post-caption">{post.caption}</p> : null}
       <Tags post={post} onTag={onTag} />
       {isWelcome(post) ? null : <Actions post={post} open={open} />}
