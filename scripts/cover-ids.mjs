@@ -15,7 +15,7 @@ const UA = "LeoBattistePortfolio/1.0 ( https://www.leobattiste.com )";
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const plain = (s) => s.replace(/[’‘]/g, "'").replace(/[“”"]/g, "").replace(/\(.*?\)/g, "").replace(/[.]+$/, "").trim();
 const exists = (f) => stat(f).then((s) => s.size > 1000, () => false);
-const simple = (s) => plain(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const simple = (s) => plain(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
 async function json(url, headers = {}) {
   const res = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json", ...headers }, signal: AbortSignal.timeout(12000) });
@@ -35,11 +35,25 @@ async function musicbrainz(a) {
   return null;
 }
 
+/* An Apple result counts only if its title is the album's (allowing a suffix
+   like "(Remastered)" or "Deluxe Edition") and its artist matches; singles,
+   live and instrumental versions never count. */
+const SKIP = /\b(single|ep|live|instrumentals?|karaoke|tribute|cover|sampler|remix(es)?|acapella|a cappella)\b/;
+export function appleMatch(a, x) {
+  const title = simple(a.title);
+  const name = simple(x.collectionName || "");
+  if (!(name === title || name.startsWith(title + " "))) return false;
+  if (SKIP.test(name.slice(title.length))) return false;
+  if (a.artist === "Various artists") return true;
+  const want = simple(a.artist).split(" ").filter((w) => w.length > 2 && !["and", "the"].includes(w));
+  const got = simple(x.artistName || "");
+  return want.length === 0 || want.some((w) => got.includes(w));
+}
+
 async function apple(a) {
   const term = `${plain(a.title)} ${a.artist === "Various artists" ? "" : plain(a.artist)}`;
-  const r = await json(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=album&limit=5&country=us`);
-  const list = r?.results || [];
-  const hit = list.find((x) => simple(x.collectionName).startsWith(simple(a.title))) || list[0];
+  const r = await json(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=album&limit=15&country=us`);
+  const hit = (r?.results || []).find((x) => appleMatch(a, x));
   if (!hit) return null;
   return {
     url: hit.collectionViewUrl?.split("?")[0],
@@ -60,8 +74,8 @@ export async function findCoverIds(dataFile, outDir, cacheDir, { budgetMs = 3600
   const metaFile = path.join(cacheDir, "meta.json");
   const meta = await readFile(metaFile, "utf8").then(JSON.parse, () => ({}));
   meta.ids ||= {};
-  meta.apple ||= {};
-  meta.art ||= {};
+  if (meta.appleVersion !== 2) Object.assign(meta, { apple: {}, art: {}, appleTried: {}, appleVersion: 2 });
+  meta.appleTried ||= {};
   meta.missed ||= {};
   const until = Date.now() + budgetMs;
   const later = albums.filter((a) => a.n > 100);
@@ -82,11 +96,12 @@ export async function findCoverIds(dataFile, outDir, cacheDir, { budgetMs = 3600
 
   // 2. Apple Music: album link for every cover, and art as a fallback.
   for (const a of albums) {
-    if (meta.apple[a.n] || Date.now() > until) continue;
+    if (meta.apple[a.n] || meta.appleTried[a.n] || Date.now() > until) continue;
     try {
       const hit = await apple(a);
       if (hit?.url) meta.apple[a.n] = hit.url;
       if (hit?.art) meta.art[a.n] = hit.art;
+      if (!hit) meta.appleTried[a.n] = 1;
       stats.apple++;
     } catch (e) {
       if (String(e.message) === "403" || String(e.message) === "429") await wait(20000);

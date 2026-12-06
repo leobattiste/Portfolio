@@ -225,6 +225,32 @@ export const matches = (c: Cover, f: Filter) =>
 /* Apple Music: the album itself when its link is known. Otherwise the button
    asks Apple's catalogue on the tap (its search pages open the app with no
    search in it), and falls back to the search page if that fails. */
+type AppleHit = { collectionName?: string; artistName?: string; collectionViewUrl?: string };
+const simple = (s: string) =>
+  s
+    .replace(/[’‘]/g, "'")
+    .replace(/[“”"]/g, "")
+    .replace(/\(.*?\)/g, "")
+    .replace(/[.]+$/, "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+const SKIP = /\b(single|ep|live|instrumentals?|karaoke|tribute|cover|sampler|remix(es)?|acapella|a cappella)\b/;
+/* Same rule as the deploy step: the album's own title and artist only. */
+function appleMatch(c: Cover, x: AppleHit) {
+  const title = simple(c.title);
+  const name = simple(x.collectionName || "");
+  if (!(name === title || name.startsWith(title + " "))) return false;
+  if (SKIP.test(name.slice(title.length))) return false;
+  if (c.artist === "Various artists") return true;
+  const want = simple(c.artist).split(" ").filter((w) => w.length > 2 && !["and", "the"].includes(w));
+  const got = simple(x.artistName || "");
+  return want.length === 0 || want.some((w) => got.includes(w));
+}
+
 export function appleLink(c: Cover) {
   return appleLinks[c.n] || null;
 }
@@ -238,13 +264,14 @@ export function findApple(c: Cover): Promise<string | null> {
       script.remove();
       resolve(url);
     };
-    (window as unknown as Record<string, unknown>)[name] = (r: { results?: { collectionViewUrl?: string }[] }) => {
-      const url = r?.results?.[0]?.collectionViewUrl?.split("?")[0] || null;
+    (window as unknown as Record<string, unknown>)[name] = (r: { results?: AppleHit[] }) => {
+      const hit = (r?.results || []).find((x) => appleMatch(c, x));
+      const url = hit?.collectionViewUrl?.split("?")[0] || null;
       if (url) appleLinks[c.n] = url;
       done(url);
     };
     const term = `${c.title} ${c.artist === "Various artists" ? "" : c.artist}`.replace(/[“”"]/g, "");
-    script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=album&limit=1&country=us&callback=${name}`;
+    script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=album&limit=15&country=us&callback=${name}`;
     script.onerror = () => done(null);
     setTimeout(() => done(null), 4000);
     document.head.append(script);
