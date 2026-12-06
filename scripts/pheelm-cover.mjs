@@ -37,6 +37,7 @@ const GAP = 18;
 const SIZE = 1200;
 
 const simple = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const UA = { "User-Agent": "LeoBattistePortfolio/1.0 ( https://www.leobattiste.com )", Accept: "application/json" };
 const exists = (f) => stat(f).then((s) => s.size > 1000, () => false);
 
 async function poster([title], cacheDir) {
@@ -44,16 +45,21 @@ async function poster([title], cacheDir) {
   if (await exists(file)) return file;
   const res = await fetch(
     `https://itunes.apple.com/search?entity=movie&limit=10&country=us&term=${encodeURIComponent(title)}`,
-    { signal: AbortSignal.timeout(12000) },
+    { headers: UA, signal: AbortSignal.timeout(12000) },
   );
-  if (!res.ok) return null;
+  if (!res.ok) throw new Error(`search ${res.status}`);
   const { results = [] } = await res.json();
-  const hit = results.find((r) => simple(r.trackName || "") === simple(title));
-  if (!hit?.artworkUrl100) return null;
+  // The film itself, not a documentary about it: same title, maybe a year after.
+  const want = simple(title);
+  const hit =
+    results.find((r) => simple(r.trackName || "") === want) ||
+    results.find((r) => simple(r.trackName || "").replace(/ \d{4}$/, "") === want);
+  if (!hit?.artworkUrl100) throw new Error(`no match in ${results.length}`);
   const art = await fetch(hit.artworkUrl100.replace(/\/\d+x\d+bb\./, "/600x900bb."), {
+    headers: { "User-Agent": UA["User-Agent"] },
     signal: AbortSignal.timeout(15000),
   });
-  if (!art.ok) return null;
+  if (!art.ok) throw new Error(`art ${art.status}`);
   await writeFile(file, Buffer.from(await art.arrayBuffer()));
   return file;
 }
@@ -79,9 +85,11 @@ export async function pheelmCover(outFile, cacheDir, { online }) {
     for (const film of FILMS) {
       if (found.length >= COLS * ROWS) break;
       try {
-        const file = await poster(film, cacheDir);
-        if (file) found.push(file);
-      } catch {}
+        found.push(await poster(film, cacheDir));
+      } catch (e) {
+        console.log(`Pheelm cover: no poster for ${film[0]} (${e.message})`);
+      }
+      await new Promise((r) => setTimeout(r, 600));
     }
   }
   // Too few posters: fill with plain tiles rather than repeat one film.
