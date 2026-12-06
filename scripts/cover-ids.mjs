@@ -1,78 +1,122 @@
-/* Covers 101 onward: find any missing MusicBrainz release group, then download
-   each cover from the Cover Art Archive so the site serves it itself, like
-   covers 1–100. Runs during the deploy build (Vercel) only. Downloads are kept
-   in the build cache (node_modules/.cache), so later deploys reuse them.
-   Writes dist/assets/covers/found.json: { ids: {n: mbid}, files: [n, …] }. */
+/* Runs during the deploy build (Vercel) only.
+   1. Covers 101 onward: find any missing MusicBrainz release group and
+      download the cover from the Cover Art Archive; if MusicBrainz has no art,
+      use the album artwork from Apple's catalogue instead. Served from the
+      site as assets/covers/NNN.jpg, like covers 1–100.
+   2. Every cover: find the album on Apple Music, so the Apple Music button
+      opens the album itself rather than an empty search.
+   Results and downloads are kept in the build cache (node_modules/.cache), so
+   each deploy only does what's left. Writes assets/covers/found.json:
+   { ids: {n: mbid}, files: [n, …], apple: {n: url} }. */
 import { readFile, writeFile, mkdir, copyFile, stat } from "node:fs/promises";
 import path from "node:path";
 
 const UA = "LeoBattistePortfolio/1.0 ( https://www.leobattiste.com )";
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const clean = (s) => s.replace(/["“”’]/g, "").replace(/\(.*?\)/g, "").trim();
+const plain = (s) => s.replace(/[’‘]/g, "'").replace(/[“”"]/g, "").replace(/\(.*?\)/g, "").replace(/[.]+$/, "").trim();
 const exists = (f) => stat(f).then((s) => s.size > 1000, () => false);
+const simple = (s) => plain(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-async function lookUp(a) {
-  const artist = a.artist === "Various artists" ? "" : ` AND artist:"${clean(a.artist)}"`;
-  const q = `releasegroup:"${clean(a.title)}"${artist}`;
-  const res = await fetch(
-    `https://musicbrainz.org/ws/2/release-group/?query=${encodeURIComponent(q)}&fmt=json&limit=1`,
-    { headers: { "User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(10000) },
-  );
-  if (!res.ok) return null;
-  return (await res.json())?.["release-groups"]?.[0]?.id || null;
+async function json(url, headers = {}) {
+  const res = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json", ...headers }, signal: AbortSignal.timeout(12000) });
+  if (!res.ok) throw new Error(String(res.status));
+  return res.json();
 }
 
-export async function findCoverIds(dataFile, outDir, cacheDir, { budgetMs = 300000 } = {}) {
-  const { albums } = JSON.parse(await readFile(dataFile, "utf8"));
-  const later = albums.filter((a) => a.n > 100);
-  const ids = {};
-  const until = Date.now() + budgetMs;
-  let looked = 0;
-  for (const a of later) {
-    if (a.mbid) {
-      ids[a.n] = a.mbid;
-      continue;
-    }
-    if (Date.now() > until) continue;
-    try {
-      const id = await lookUp(a);
-      if (id) ids[a.n] = id;
-    } catch {
-      /* Tried again on the next deploy, and in the browser. */
-    }
-    looked++;
+async function musicbrainz(a) {
+  const artist = a.artist === "Various artists" ? "" : ` AND artist:(${plain(a.artist).replace(/[&!]/g, " ")})`;
+  for (const q of [`releasegroup:"${plain(a.title)}"${artist}`, `releasegroup:(${plain(a.title).replace(/[^\p{L}\p{N} ]/gu, " ")})${artist}`]) {
+    const r = await json(`https://musicbrainz.org/ws/2/release-group/?query=${encodeURIComponent(q)}&fmt=json&limit=5`);
+    const groups = r?.["release-groups"] || [];
+    const best = groups.find((g) => g["primary-type"] === "Album" && simple(g.title) === simple(a.title)) || groups.find((g) => g["primary-type"] === "Album") || groups[0];
+    if (best?.id) return best.id;
     await wait(1100);
   }
+  return null;
+}
+
+async function apple(a) {
+  const term = `${plain(a.title)} ${a.artist === "Various artists" ? "" : plain(a.artist)}`;
+  const r = await json(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=album&limit=5&country=us`);
+  const list = r?.results || [];
+  const hit = list.find((x) => simple(x.collectionName).startsWith(simple(a.title))) || list[0];
+  if (!hit) return null;
+  return {
+    url: hit.collectionViewUrl?.split("?")[0],
+    art: hit.artworkUrl100?.replace(/\/\d+x\d+bb\./, "/600x600bb."),
+  };
+}
+
+async function download(url, file) {
+  const res = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20000) });
+  if (!res.ok) return false;
+  await writeFile(file, Buffer.from(await res.arrayBuffer()));
+  return true;
+}
+
+export async function findCoverIds(dataFile, outDir, cacheDir, { budgetMs = 360000 } = {}) {
+  const { albums } = JSON.parse(await readFile(dataFile, "utf8"));
   await mkdir(cacheDir, { recursive: true });
-  const files = [];
-  let fetched = 0;
+  const metaFile = path.join(cacheDir, "meta.json");
+  const meta = await readFile(metaFile, "utf8").then(JSON.parse, () => ({}));
+  meta.ids ||= {};
+  meta.apple ||= {};
+  meta.art ||= {};
+  meta.missed ||= {};
+  const until = Date.now() + budgetMs;
+  const later = albums.filter((a) => a.n > 100);
+  const stats = { mb: 0, apple: 0, files: 0 };
+
+  // 1. MusicBrainz IDs still missing (tried at most twice across deploys).
   for (const a of later) {
-    const id = ids[a.n];
-    if (!id) continue;
-    const cached = path.join(cacheDir, `${a.n}-${id}.jpg`);
-    if (!(await exists(cached)) && Date.now() < until + 180000) {
+    if (a.mbid) meta.ids[a.n] = a.mbid;
+    if (meta.ids[a.n] || (meta.missed[a.n] || 0) >= 2 || Date.now() > until) continue;
+    try {
+      const id = await musicbrainz(a);
+      if (id) meta.ids[a.n] = id;
+      else meta.missed[a.n] = (meta.missed[a.n] || 0) + 1;
+      stats.mb++;
+    } catch {}
+    await wait(1100);
+  }
+
+  // 2. Apple Music: album link for every cover, and art as a fallback.
+  for (const a of albums) {
+    if (meta.apple[a.n] || Date.now() > until) continue;
+    try {
+      const hit = await apple(a);
+      if (hit?.url) meta.apple[a.n] = hit.url;
+      if (hit?.art) meta.art[a.n] = hit.art;
+      stats.apple++;
+    } catch (e) {
+      if (String(e.message) === "403" || String(e.message) === "429") await wait(20000);
+    }
+    await wait(3100); // Apple allows about 20 searches a minute.
+  }
+  await writeFile(metaFile, JSON.stringify(meta));
+
+  // 3. Pictures for covers 101 onward: the Cover Art Archive first, then Apple.
+  const files = [];
+  for (const a of later) {
+    const cached = path.join(cacheDir, `${a.n}.jpg`);
+    if (!(await exists(cached))) {
       try {
-        const res = await fetch(`https://coverartarchive.org/release-group/${id}/front-500`, {
-          headers: { "User-Agent": UA },
-          signal: AbortSignal.timeout(20000),
-        });
-        if (res.ok) {
-          await writeFile(cached, Buffer.from(await res.arrayBuffer()));
-          fetched++;
-        }
-      } catch {
-        /* No art for this one yet. */
-      }
+        let ok = false;
+        if (meta.ids[a.n]) ok = await download(`https://coverartarchive.org/release-group/${meta.ids[a.n]}/front-500`, cached);
+        if (!ok && meta.art[a.n]) ok = await download(meta.art[a.n], cached);
+        if (ok) stats.files++;
+      } catch {}
     }
     if (await exists(cached)) {
       await copyFile(cached, path.join(outDir, `${String(a.n).padStart(3, "0")}.jpg`));
       files.push(a.n);
     }
   }
-  await writeFile(path.join(outDir, "found.json"), JSON.stringify({ ids, files }));
+
+  await writeFile(path.join(outDir, "found.json"), JSON.stringify({ ids: meta.ids, files, apple: meta.apple }));
   console.log(
-    `Album covers: ${Object.keys(ids).length} of ${later.length} have IDs (${looked} looked up); ` +
-      `${files.length} served from the site (${fetched} downloaded now).`,
+    `Album covers: ${files.length} of ${later.length} new covers served (${stats.files} downloaded now); ` +
+      `${Object.keys(meta.apple).length} of ${albums.length} have an Apple Music link (${stats.apple} looked up now).`,
   );
   const gaps = later.filter((a) => !files.includes(a.n)).map((a) => `${a.n} ${a.title}`);
   if (gaps.length) console.log(`Album covers without art: ${gaps.join("; ")}`);

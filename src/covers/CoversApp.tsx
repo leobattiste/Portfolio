@@ -29,6 +29,8 @@ import {
   listen,
   matches,
   noFilter,
+  appleLink,
+  findApple,
   types,
   type Cover,
   type Filter,
@@ -303,7 +305,21 @@ function Detail({ cover, close, step }: { cover: Cover; close: () => void; step:
         </figcaption>
       </figure>
       <div className="cv-controls">
-        <a className="cv-round glass" href={links.apple} target="_blank" rel="noreferrer" aria-label="Listen on Apple Music">
+        <a
+          className="cv-round glass"
+          href={links.apple}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Listen on Apple Music"
+          onClick={(e) => {
+            if (appleLink(cover)) return;
+            // Find the album first, then go straight to it.
+            e.preventDefault();
+            findApple(cover).then((url) => {
+              location.href = url || links.apple;
+            });
+          }}
+        >
           <Icon icon={AppleMusicIcon} size={22} />
         </a>
         <button type="button" className="cv-round glass" aria-label="Previous cover" onClick={() => step(-1)}>

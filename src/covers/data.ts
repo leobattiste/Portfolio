@@ -58,6 +58,8 @@ const save = (key: string, value: unknown) => {
 const ids: Record<number, string> = {};
 // Covers the deploy downloaded: served from the site like the first 100.
 const served = new Set<number>();
+// Apple Music album links found at deploy.
+const appleLinks: Record<number, string> = {};
 const missed = new Set<number>();
 const listeners = new Set<() => void>();
 const changed = () => listeners.forEach((l) => l());
@@ -73,7 +75,8 @@ function start() {
   fetch(href("/assets/covers/found.json"))
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({}))
-    .then((built: { ids?: Record<number, string>; files?: number[] }) => {
+    .then((built: { ids?: Record<number, string>; files?: number[]; apple?: Record<number, string> }) => {
+      Object.assign(appleLinks, built.apple || {});
       Object.assign(ids, built.ids || {});
       (built.files || []).forEach((n) => served.add(n));
       changed();
@@ -219,8 +222,37 @@ export const matches = (c: Cover, f: Filter) =>
   (!f.decade || Math.floor(c.year / 10) * 10 === Number(f.decade)) &&
   (!f.colour || family(c) === f.colour);
 
+/* Apple Music: the album itself when its link is known. Otherwise the button
+   asks Apple's catalogue on the tap (its search pages open the app with no
+   search in it), and falls back to the search page if that fails. */
+export function appleLink(c: Cover) {
+  return appleLinks[c.n] || null;
+}
+export function findApple(c: Cover): Promise<string | null> {
+  if (appleLinks[c.n]) return Promise.resolve(appleLinks[c.n]);
+  return new Promise((resolve) => {
+    const name = `cvApple${c.n}_${Date.now()}`;
+    const script = document.createElement("script");
+    const done = (url: string | null) => {
+      delete (window as unknown as Record<string, unknown>)[name];
+      script.remove();
+      resolve(url);
+    };
+    (window as unknown as Record<string, unknown>)[name] = (r: { results?: { collectionViewUrl?: string }[] }) => {
+      const url = r?.results?.[0]?.collectionViewUrl?.split("?")[0] || null;
+      if (url) appleLinks[c.n] = url;
+      done(url);
+    };
+    const term = `${c.title} ${c.artist === "Various artists" ? "" : c.artist}`.replace(/[“”"]/g, "");
+    script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=album&limit=1&country=us&callback=${name}`;
+    script.onerror = () => done(null);
+    setTimeout(() => done(null), 4000);
+    document.head.append(script);
+  });
+}
+
 export const listen = (c: Cover) => ({
-  apple: `https://music.apple.com/us/search?term=${encodeURIComponent(`${c.title} ${c.artist}`)}`,
+  apple: appleLinks[c.n] || `https://music.apple.com/us/search?term=${encodeURIComponent(`${c.title} ${c.artist}`)}`,
   spotify: `https://open.spotify.com/search/${encodeURIComponent(`${c.title} ${c.artist}`)}`,
 });
 
