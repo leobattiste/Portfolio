@@ -40,6 +40,7 @@ export {
   GridViewIcon,
   SquareIcon,
   InformationCircleIcon,
+  ShuffleIcon,
   AppleMusicIcon,
   SpotifyIcon,
 } from "@hugeicons/core-free-icons";

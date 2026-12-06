@@ -10,6 +10,38 @@
    { ids: {n: mbid}, files: [n, …], apple: {n: url} }. */
 import { readFile, writeFile, mkdir, copyFile, stat } from "node:fs/promises";
 import path from "node:path";
+import jpeg from "jpeg-js";
+
+/* The cover's colour, measured as the browser does for the colour filter: a
+   24×24 sample, vivid pixels counting more. Same numbers as data.ts read24. */
+export async function colourOf(file) {
+  const img = jpeg.decode(await readFile(file), { useTArray: true, maxMemoryUsageInMB: 256 });
+  let r = 0, gr = 0, b = 0, w = 0;
+  for (let y = 0; y < 24; y++)
+    for (let x = 0; x < 24; x++) {
+      const i = (Math.floor(((y + 0.5) * img.height) / 24) * img.width + Math.floor(((x + 0.5) * img.width) / 24)) * 4;
+      const px = img.data;
+      const k = 1 + (Math.max(px[i], px[i + 1], px[i + 2]) - Math.min(px[i], px[i + 1], px[i + 2])) / 30;
+      r += px[i] * k; gr += px[i + 1] * k; b += px[i + 2] * k; w += k;
+    }
+  [r, gr, b] = [r / w, gr / w, b / w];
+  const max = Math.max(r, gr, b) / 255, min = Math.min(r, gr, b) / 255;
+  const light = (max + min) / 2;
+  const sat = max === min ? 0 : (max - min) / (1 - Math.abs(2 * light - 1));
+  let hue = 0;
+  if (max !== min) {
+    const [R, G, B] = [r / 255, gr / 255, b / 255];
+    const d = max - min;
+    hue = max === R ? ((G - B) / d) % 6 : max === G ? (B - R) / d + 2 : (R - G) / d + 4;
+    hue = (hue * 60 + 360) % 360;
+  }
+  const vivid = sat * (1 - Math.abs(light - 0.5) * 1.6);
+  return {
+    color: "#" + [r, gr, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join(""),
+    hue: vivid > 0.16 ? Math.round(hue) : -1,
+    light: Math.round(light * 100) === 50 ? 51 : Math.round(light * 100),
+  };
+}
 
 const UA = "LeoBattistePortfolio/1.0 ( https://www.leobattiste.com )";
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -116,6 +148,7 @@ export async function findCoverIds(dataFile, outDir, cacheDir, { budgetMs = 3600
 
   // 3. Pictures for covers 101 onward: the Cover Art Archive first, then Apple.
   const files = [];
+  const colours = {};
   for (const a of later) {
     const cached = path.join(cacheDir, `${a.n}.jpg`);
     if (!(await exists(cached))) {
@@ -129,13 +162,20 @@ export async function findCoverIds(dataFile, outDir, cacheDir, { budgetMs = 3600
     if (await exists(cached)) {
       await copyFile(cached, path.join(outDir, `${String(a.n).padStart(3, "0")}.jpg`));
       files.push(a.n);
+      // Measured unless the JSON already has a real colour for it.
+      if (a.hue === -1 && a.light === 50) {
+        try {
+          colours[a.n] = await colourOf(cached);
+        } catch {}
+      }
     }
   }
 
-  await writeFile(path.join(outDir, "found.json"), JSON.stringify({ ids: meta.ids, files, apple: meta.apple }));
+  await writeFile(path.join(outDir, "found.json"), JSON.stringify({ ids: meta.ids, files, apple: meta.apple, colours }));
   console.log(
     `Album covers: ${files.length} of ${later.length} new covers served (${stats.files} downloaded now); ` +
-      `${Object.keys(meta.apple).length} of ${albums.length} have an Apple Music link (${stats.apple} looked up now).`,
+      `${Object.keys(meta.apple).length} of ${albums.length} have an Apple Music link (${stats.apple} looked up now); ` +
+      `${Object.keys(colours).length} colours measured.`,
   );
   const gaps = later.filter((a) => !files.includes(a.n)).map((a) => `${a.n} ${a.title}`);
   if (gaps.length) console.log(`Album covers without art: ${gaps.join("; ")}`);

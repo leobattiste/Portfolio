@@ -7,6 +7,7 @@ import {
   ArrowDown01Icon,
   SquareIcon,
   InformationCircleIcon,
+  ShuffleIcon,
   GridViewIcon,
   FilterHorizontalIcon,
   AppleMusicIcon,
@@ -106,6 +107,17 @@ export function CoversApp() {
     if (next) setOpen(next);
   };
 
+  // A random cover from those the filters allow, never the one already open.
+  const shuffle = () => {
+    const pool = lit.filter((c) => c.n !== open?.n);
+    if (!pool.length) return;
+    const c = pool[Math.floor(Math.random() * pool.length)];
+    setFiltering(false);
+    setInfo(false);
+    if (open) setOpen(c);
+    else show(c);
+  };
+
   // Keyboard: 1–2 switch views, F opens filters, arrows step, Escape closes.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -127,6 +139,7 @@ export function CoversApp() {
         setInfo(false);
         setFiltering((f) => !f);
       }
+      if (e.key === "s") shuffle();
       if (e.key === "i") {
         setFiltering(false);
         setInfo((f) => !f);
@@ -205,6 +218,11 @@ export function CoversApp() {
               <Icon icon={ArrowDown01Icon} size={18} />
             </label>
           ))}
+          {lit.length ? (
+            <p className="cv-count" aria-live="polite">
+              {lit.length === 1 ? "1 cover" : `${lit.length} covers`}
+            </p>
+          ) : null}
           {filtered ? (
             <button type="button" className="cv-clear" onClick={() => animate(() => setFilter(noFilter))}>
               Clear filters
@@ -248,6 +266,15 @@ export function CoversApp() {
               <Icon icon={v.icon} size={24} />
             </button>
           ))}
+          <button
+            type="button"
+            className="tab"
+            aria-label="Open a random cover"
+            title="Shuffle (S)"
+            onClick={shuffle}
+          >
+            <Icon icon={ShuffleIcon} size={24} />
+          </button>
         </div>
         <button
           type="button"

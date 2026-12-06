@@ -77,7 +77,14 @@ function start() {
   fetch(href("/assets/covers/found.json"))
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({}))
-    .then((built: { ids?: Record<number, string>; files?: number[]; apple?: Record<number, string> }) => {
+    .then((built: {
+      ids?: Record<number, string>;
+      files?: number[];
+      apple?: Record<number, string>;
+      colours?: Record<number, Pick<Cover, "color" | "hue" | "light">>;
+    }) => {
+      // Colours measured at deploy, for covers whose JSON colour is a placeholder.
+      covers.forEach((c) => built.colours?.[c.n] && Object.assign(c, built.colours[c.n]));
       Object.assign(appleLinks, built.apple || {});
       Object.assign(ids, built.ids || {});
       (built.files || []).forEach((n) => served.add(n));
