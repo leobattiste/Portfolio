@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { site } from "@/lib/site";
 import { sendMessage } from "@/lib/backend";
 import { motionReduced } from "@/lib/settings";
-import { Avatar } from "./Layout";
 import { Icon, ArrowUp02Icon, Tick02Icon } from "./Icon";
 
 type Step = "email" | "message" | "sending" | "sent" | "failed";
@@ -134,14 +133,7 @@ export function Messages() {
   const writing = step === "email" || step === "message";
   return (
     <div className="dm">
-      {/* Laid out like a post's byline, with the email where the date would be. */}
-      <header className="dm-head">
-        <Avatar size={44} />
-        <div>
-          <h1>{site.name}</h1>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-        </div>
-      </header>
+      <h1 className="sr-only">Contact</h1>
       <div className="thread" role="log" aria-live="polite" aria-label="Conversation">
         <p className="thread-time" data-wait={arrived ? undefined : ""}>
           Just now
