@@ -311,8 +311,7 @@
 
 /* Feed -------------------------------------------------------------- */
 .tagbar {
-  position: sticky;
-  top: env(safe-area-inset-top);
+  position: relative;
   z-index: 30;
   margin-inline: calc(-1 * var(--gutter));
   scroll-margin-top: 4rem;
