@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -696,6 +697,39 @@ export function Feed() {
       window.scrollBy({ top: top - 120, behavior: "smooth" });
   }
   const shown = arrange(posts, view);
+  useLayoutEffect(() => {
+    const feed = list.current;
+    if (!feed || !shown.length || typeof ResizeObserver === "undefined") return;
+    const cards = [...feed.querySelectorAll<HTMLElement>(":scope > .post")];
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const placeCards = () => {
+      if (!desktop.matches) {
+        delete feed.dataset.mosaic;
+        return;
+      }
+      const gap = Number.parseFloat(getComputedStyle(feed).rowGap);
+      const heights = cards.map((card) => card.getBoundingClientRect().height);
+      const bottoms = [0, 0, 0];
+      // The next post goes in the shortest column. DOM order stays the same.
+      cards.forEach((card, i) => {
+        const column = bottoms.indexOf(Math.min(...bottoms));
+        card.style.setProperty("--mosaic-column", String(column));
+        card.style.setProperty("--mosaic-top", `${bottoms[column]}px`);
+        bottoms[column] += heights[i] + gap;
+      });
+      feed.style.setProperty("--mosaic-height", `${Math.max(...bottoms) - gap}px`);
+      feed.dataset.mosaic = "";
+    };
+    const observer = new ResizeObserver(placeCards);
+    for (const card of cards) observer.observe(card, { box: "border-box" });
+    desktop.addEventListener("change", placeCards);
+    placeCards();
+    return () => {
+      observer.disconnect();
+      desktop.removeEventListener("change", placeCards);
+      delete feed.dataset.mosaic;
+    };
+  }, [shown]);
   // Say what is missing, so an empty filter doesn't read as a broken feed.
   const kindName = types.find((x) => x.id === view.kind)?.label.toLowerCase();
   const emptyText =
