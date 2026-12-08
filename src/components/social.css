@@ -1098,12 +1098,16 @@
 .profile-head {
   display: flex;
   align-items: center;
-  gap: 1.125rem;
-  margin: 1.25rem 0;
+  gap: clamp(0.625rem, 3vw, 1.125rem);
+  margin: 0 0 1.25rem;
   padding: 1.125rem 1rem;
   background: var(--card);
   border: 1px solid var(--card-line);
   border-radius: 1.625rem;
+}
+.profile-head > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .profile-head h1 {
   font-size: 1.75rem;
@@ -1122,6 +1126,38 @@
   margin-top: 0.15rem;
   font-size: 0.9375rem;
   color: var(--graphite);
+}
+.profile-place svg {
+  flex: none;
+}
+.profile-actions {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  margin-inline-start: auto;
+}
+.profile-actions summary {
+  cursor: pointer;
+  list-style: none;
+}
+.profile-actions summary::-webkit-details-marker {
+  display: none;
+}
+.profile-actions .menu-pop {
+  inset-inline: auto 0;
+  transform-origin: top right;
+}
+@media (max-width: 22rem) {
+  .profile-head {
+    gap: 0.5rem;
+  }
+  .profile-head > .avatar {
+    max-inline-size: 4rem;
+    max-block-size: 4rem;
+  }
+  .profile-head h1 {
+    font-size: 1.375rem;
+  }
 }
 .bio-statement {
   margin-bottom: 0.5rem;
@@ -1229,27 +1265,6 @@
 .back {
   margin: 0.25rem 0 0.75rem;
   text-decoration: none;
-}
-.profile-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  /* Sits close to the top edge; the head below it tightens to match. */
-  margin-top: -0.5rem;
-}
-.profile-bar + .profile-head {
-  margin-top: 1.25rem;
-}
-.profile-bar .glass-button {
-  border: 0;
-  padding: 0;
-  font: inherit;
-  text-decoration: none;
-  cursor: pointer;
-}
-.profile-bar .glass-button:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
 }
 .settings {
   display: grid;
