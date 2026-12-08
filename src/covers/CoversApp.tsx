@@ -45,6 +45,16 @@ import "./covers.css";
    filtered from one floating bar at the bottom. The address keeps the view and
    the open cover, so any state can be shared. */
 
+const sortOptions = [
+  { id: "", label: "Sort by" },
+  { id: "added", label: "Recently added" },
+  { id: "oldest", label: "Oldest" },
+  { id: "newest", label: "Newest" },
+  { id: "title", label: "Album A–Z" },
+  { id: "artist", label: "Artist A–Z" },
+] as const;
+type Sort = (typeof sortOptions)[number]["id"];
+
 const views = [
   { id: "canvas", label: "Canvas", icon: SquareIcon },
   { id: "wall", label: "Wall", icon: GridViewIcon },
@@ -57,6 +67,7 @@ export function CoversApp() {
   const [open, setOpen] = useState<Cover | null>(null);
   const [filter, setFilter] = useState<Filter>(noFilter);
   const [filtering, setFiltering] = useState(false);
+  const [sort, setSort] = useState<Sort>("");
   const filtered = Object.values(filter).some(Boolean);
   const isLit = useCallback((c: Cover) => matches(c, filter), [filter]);
 
@@ -118,11 +129,19 @@ export function CoversApp() {
     const n = (c || openRef.current)?.n;
     morph(() => setOpen(c), [...document.querySelectorAll(`.cv [data-n="${n}"]`)]);
   };
-  const lit = covers.filter(isLit);
+  const ordered = [...covers].sort((a, b) => {
+    if (sort === "added") return b.n - a.n;
+    if (sort === "oldest") return a.year - b.year || a.n - b.n;
+    if (sort === "newest") return b.year - a.year || a.n - b.n;
+    if (sort === "title") return a.title.localeCompare(b.title) || a.n - b.n;
+    if (sort === "artist") return a.artist.localeCompare(b.artist) || a.title.localeCompare(b.title);
+    return a.n - b.n;
+  });
+  const lit = ordered.filter(isLit);
   const step = (d: 1 | -1) => {
     if (!open) return;
     // Next and previous follow what's on screen: genre order on the wall.
-    const list = view === "wall" ? genres.flatMap((g) => lit.filter((c) => c.genre === g.id)) : lit;
+    const list = view === "wall" && !sort ? genres.flatMap((g) => lit.filter((c) => c.genre === g.id)) : lit;
     const i = list.findIndex((c) => c.n === open.n);
     const next = list[(i + d + list.length) % list.length];
     if (next) setOpen(next);
@@ -203,17 +222,17 @@ export function CoversApp() {
           type="button"
           className="glass glass-button"
           aria-label="Share"
-          onClick={() => shareLink(archive.title, location.pathname + location.search, "An archive of 100 iconic album covers.")}
+          onClick={() => shareLink(archive.title, location.pathname + location.search, `An archive of ${covers.length} iconic album covers.`)}
         >
           <Icon icon={Share08Icon} size={22} />
         </button>
       </header>
 
       <main id="cv-main" className="cv-main" tabIndex={-1}>
-        <Canvas open={show} isLit={isLit} hidden={view !== "canvas"} opened={open} />
+        <Canvas key={sort} order={sort ? ordered : undefined} open={show} isLit={isLit} hidden={view !== "canvas"} opened={open} />
         {view === "wall" ? (
           <div className="cv-scroll">
-            {genres.map((g) => {
+            {sort ? <ul className="cv-wall">{lit.map(tile)}</ul> : genres.map((g) => {
               const list = lit.filter((c) => c.genre === g.id);
               if (!list.length) return null;
               return (
@@ -242,7 +261,14 @@ export function CoversApp() {
               <Icon icon={ArrowDown01Icon} size={18} />
             </label>
           ))}
-          {lit.length ? (
+          <label className={`cv-select cv-sort ${sort ? "is-on" : ""}`}>
+            <span className="sr-only">Sort by</span>
+            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+              {sortOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+            </select>
+            <Icon icon={ArrowDown01Icon} size={18} />
+          </label>
+          {filtered ? (
             <p className="cv-count" aria-live="polite">
               {lit.length === 1 ? "1 cover" : `${lit.length} covers`}
             </p>

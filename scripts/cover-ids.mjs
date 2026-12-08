@@ -11,6 +11,7 @@
 import { readFile, writeFile, mkdir, copyFile, stat } from "node:fs/promises";
 import path from "node:path";
 import jpeg from "jpeg-js";
+import sharp from "sharp";
 
 /* The cover's colour, measured as the browser does for the colour filter: a
    24×24 sample, vivid pixels counting more. Same numbers as data.ts read24. */
@@ -55,12 +56,26 @@ async function json(url, headers = {}) {
   return res.json();
 }
 
+let lastMusicBrainz = 0;
+async function mbJson(url) {
+  await wait(Math.max(0, 1100 - (Date.now() - lastMusicBrainz)));
+  lastMusicBrainz = Date.now();
+  return json(url);
+}
+const artistKey = s => simple(s).replace(/\b(the|and)\b/g, "").replace(/\s+/g, "");
+const titleAliases = { "led zeppelin iv": ["led zeppelin iv", "untitled"], "metallica": ["metallica"], "a tribute to jack johnson": ["a tribute to jack johnson", "jack johnson"] };
 async function musicbrainz(a) {
   const artist = a.artist === "Various artists" ? "" : ` AND artist:(${plain(a.artist).replace(/[&!]/g, " ")})`;
   for (const q of [`releasegroup:"${plain(a.title)}"${artist}`, `releasegroup:(${plain(a.title).replace(/[^\p{L}\p{N} ]/gu, " ")})${artist}`]) {
-    const r = await json(`https://musicbrainz.org/ws/2/release-group/?query=${encodeURIComponent(q)}&fmt=json&limit=5`);
+    const r = await mbJson(`https://musicbrainz.org/ws/2/release-group/?query=${encodeURIComponent(q)}&fmt=json&limit=25`);
     const groups = r?.["release-groups"] || [];
-    const best = groups.find((g) => g["primary-type"] === "Album" && simple(g.title) === simple(a.title)) || groups.find((g) => g["primary-type"] === "Album") || groups[0];
+    const titles = titleAliases[simple(a.title)] || [simple(a.title)];
+    const best = groups.find(g => {
+      const credited = (g["artist-credit"] || []).map(c => (c.name || c.artist?.name || "") + (c.joinphrase || "")).join("");
+      const date = Number((g["first-release-date"] || "").slice(0, 4));
+      return g["primary-type"] === "Album" && titles.includes(simple(g.title)) &&
+        artistKey(credited) === artistKey(a.artist) && (!date || Math.abs(date - a.year) <= 2);
+    });
     if (best?.id) return best.id;
     await wait(1100);
   }
@@ -99,7 +114,10 @@ async function apple(a) {
 async function download(url, file) {
   const res = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20000) });
   if (!res.ok) return false;
-  await writeFile(file, Buffer.from(await res.arrayBuffer()));
+  // Decode and normalize to a real JPEG; never cache an HTML error or a PNG under a JPG name.
+  const bytes = Buffer.from(await res.arrayBuffer());
+  const image = await sharp(bytes, { limitInputPixels: 40000000 }).resize(600, 600, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 88 }).toBuffer();
+  await writeFile(file, image);
   return true;
 }
 
@@ -116,62 +134,71 @@ export async function findCoverIds(dataFile, outDir, cacheDir, { budgetMs = 3600
   const later = albums.filter((a) => a.n > 100);
   const stats = { mb: 0, apple: 0, files: 0 };
 
-  // 1. MusicBrainz IDs still missing (tried at most twice across deploys).
-  for (const a of later) {
-    if (a.mbid) meta.ids[a.n] = a.mbid;
-    if (meta.ids[a.n] || (meta.missed[a.n] || 0) >= 2 || Date.now() > until) continue;
-    try {
-      const id = await musicbrainz(a);
-      if (id) meta.ids[a.n] = id;
-      else meta.missed[a.n] = (meta.missed[a.n] || 0) + 1;
-      stats.mb++;
-    } catch {}
-    await wait(1100);
-  }
-
-  // 2. Apple Music: album link for every cover, and art as a fallback.
-  for (const a of albums) {
-    if (a.apple) meta.apple[a.n] = a.apple;
-    if (meta.apple[a.n] || meta.appleTried[a.n] || Date.now() > until) continue;
-    try {
-      const hit = await apple(a);
-      if (hit?.url) meta.apple[a.n] = hit.url;
-      if (hit?.art) meta.art[a.n] = hit.art;
-      if (!hit) meta.appleTried[a.n] = 1;
-      stats.apple++;
-    } catch (e) {
-      if (String(e.message) === "403" || String(e.message) === "429") await wait(20000);
-    }
-    await wait(3100); // Apple allows about 20 searches a minute.
-  }
-  await writeFile(metaFile, JSON.stringify(meta));
-
-  // 3. Pictures for covers 101 onward: the Cover Art Archive first, then Apple.
+  // First resolve and download the actual front artwork. Prioritize missing images
+  // over optional Apple Music links. Release-group art may be absent even if an
+  // individual edition has a front image in Cover Art Archive.
+  meta.releaseIds ||= {};
   const files = [];
   const colours = {};
+  const caa = (kind, id) => `https://coverartarchive.org/${kind}/${id}/front-500`;
+  const attempt = async (url, file) => {
+    try { return await download(url, file); } catch { return false; }
+  };
   for (const a of later) {
     const cached = path.join(cacheDir, `${a.n}.jpg`);
-    if (!(await exists(cached))) {
+    if (a.mbid) meta.ids[a.n] = a.mbid;
+    if (!(await exists(cached)) && Date.now() < until) {
       try {
+        // Recheck the search for unresolved entries rather than accepting a random result.
+        if (!a.mbid && !meta.ids[a.n]) {
+          const id = await musicbrainz(a);
+          if (id) { meta.ids[a.n] = id; stats.mb++; }
+        }
+        const id = meta.ids[a.n];
         let ok = false;
-        if (meta.ids[a.n]) ok = await download(`https://coverartarchive.org/release-group/${meta.ids[a.n]}/front-500`, cached);
-        if (!ok && meta.art[a.n]) ok = await download(meta.art[a.n], cached);
+        if (meta.releaseIds[a.n]) ok = await attempt(caa("release", meta.releaseIds[a.n]), cached);
+        if (!ok && id) ok = await attempt(caa("release-group", id), cached);
+        if (!ok && id && Date.now() < until) {
+          const r = await mbJson(`https://musicbrainz.org/ws/2/release?release-group=${id}&fmt=json&limit=100`);
+          const editions = (r.releases || []).filter(x => x["cover-art-archive"]?.front)
+            .sort((x, y) => Math.abs(Number((x.date || "9999").slice(0,4))-a.year) - Math.abs(Number((y.date || "9999").slice(0,4))-a.year));
+          for (const edition of editions.slice(0, 5)) {
+            if (Date.now() > until) break;
+            if (await attempt(caa("release", edition.id), cached)) {
+              meta.releaseIds[a.n] = edition.id;
+              ok = true; break;
+            }
+          }
+        }
         if (ok) stats.files++;
       } catch {}
     }
     if (await exists(cached)) {
       await copyFile(cached, path.join(outDir, `${String(a.n).padStart(3, "0")}.jpg`));
       files.push(a.n);
-      // Measured unless the JSON already has a real colour for it.
       if (a.hue === -1 && a.light === 50) {
-        try {
-          colours[a.n] = await colourOf(cached);
-        } catch {}
+        try { colours[a.n] = await colourOf(cached); } catch {}
       }
     }
+    // Persist incremental progress for subsequent builds.
+    await writeFile(metaFile, JSON.stringify(meta));
   }
-
-  await writeFile(path.join(outDir, "found.json"), JSON.stringify({ ids: meta.ids, files, apple: meta.apple, colours }));
+  // Apple Music is a listening link, not an artwork source for new downloads.
+  for (const a of albums) {
+    if (a.apple) meta.apple[a.n] = a.apple;
+    if (meta.apple[a.n] || meta.appleTried[a.n] || Date.now() > until) continue;
+    try {
+      const hit = await apple(a);
+      if (hit?.url) meta.apple[a.n] = hit.url;
+      if (!hit) meta.appleTried[a.n] = 1;
+      stats.apple++;
+    } catch (e) {
+      if (String(e.message) === "403" || String(e.message) === "429") break;
+    }
+    await wait(3100);
+  }
+  await writeFile(metaFile, JSON.stringify(meta));
+  await writeFile(path.join(outDir, "found.json"), JSON.stringify({ ids: meta.ids, releaseIds: meta.releaseIds, files, apple: meta.apple, colours }));
   console.log(
     `Album covers: ${files.length} of ${later.length} new covers served (${stats.files} downloaded now); ` +
       `${Object.keys(meta.apple).length} of ${albums.length} have an Apple Music link (${stats.apple} looked up now); ` +

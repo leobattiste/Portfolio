@@ -6,7 +6,10 @@ import { measure, useImage, type Cover } from "./data";
 export function Img({ cover, small, alt = "", eager }: { cover: Cover; small?: boolean; alt?: string; eager?: boolean }) {
   const { src } = useImage(cover, small);
   const [broken, setBroken] = useState<string | null>(null);
-  if (!src || broken === src)
+  const alternate = src && broken === src && src.includes("coverartarchive.org/") ? src.replace(/\/front-(250|500)$/, "/front") : null;
+  const [failedAlternate, setFailedAlternate] = useState<string | null>(null);
+  const current = alternate && alternate !== failedAlternate ? alternate : broken === src ? null : src;
+  if (!current)
     return (
       <span className="cv-blank" role={alt ? "img" : undefined} aria-label={alt || undefined}>
         <b>{cover.title}</b>
@@ -15,7 +18,7 @@ export function Img({ cover, small, alt = "", eager }: { cover: Cover; small?: b
     );
   return (
     <img
-      src={src}
+      src={current}
       alt={alt}
       width={small ? 200 : 480}
       height={small ? 200 : 480}
@@ -23,7 +26,7 @@ export function Img({ cover, small, alt = "", eager }: { cover: Cover; small?: b
       decoding="async"
       loading={eager ? "eager" : "lazy"}
       onLoad={() => measure(cover)}
-      onError={() => setBroken(src)}
+      onError={() => { if (alternate) setFailedAlternate(alternate); else setBroken(src); }}
     />
   );
 }

@@ -60,6 +60,7 @@ const save = (key: string, value: unknown) => {
 const ids: Record<number, string> = {};
 // Covers the deploy downloaded: served from the site like the first 100.
 const served = new Set<number>();
+const releaseIds: Record<number, string> = {};
 // Apple Music album links found at deploy.
 const appleLinks: Record<number, string> = {};
 const missed = new Set<number>();
@@ -79,6 +80,7 @@ function start() {
     .catch(() => ({}))
     .then((built: {
       ids?: Record<number, string>;
+      releaseIds?: Record<number, string>;
       files?: number[];
       apple?: Record<number, string>;
       colours?: Record<number, Pick<Cover, "color" | "hue" | "light">>;
@@ -87,6 +89,7 @@ function start() {
       covers.forEach((c) => built.colours?.[c.n] && Object.assign(c, built.colours[c.n]));
       Object.assign(appleLinks, built.apple || {});
       Object.assign(ids, built.ids || {});
+      Object.assign(releaseIds, built.releaseIds || {});
       (built.files || []).forEach((n) => served.add(n));
       changed();
       lookUpMissing();
@@ -102,10 +105,16 @@ async function lookUpMissing() {
     const q = `releasegroup:"${c.title.replace(/["“”]/g, "")}"${artist}`;
     try {
       const res = await fetch(
-        `https://musicbrainz.org/ws/2/release-group/?query=${encodeURIComponent(q)}&fmt=json&limit=1`,
+        `https://musicbrainz.org/ws/2/release-group/?query=${encodeURIComponent(q)}&fmt=json&limit=15`,
         { headers: { Accept: "application/json" } },
       );
-      const id = (await res.json())?.["release-groups"]?.[0]?.id;
+      const groups = (await res.json())?.["release-groups"] || [];
+      const artistKey = (s: string) => simple(s).replace(/\b(the|and)\b/g, "").replace(/\s+/g, "");
+      const id = groups.find((g: { title: string; id: string; "primary-type"?: string; "first-release-date"?: string; "artist-credit"?: { name?: string; artist?: { name?: string }; joinphrase?: string }[] }) => {
+        const credited = (g["artist-credit"] || []).map(a => (a.name || a.artist?.name || "") + (a.joinphrase || "")).join("");
+        const year = Number((g["first-release-date"] || "").slice(0, 4));
+        return g["primary-type"] === "Album" && simple(g.title) === simple(c.title) && artistKey(credited) === artistKey(c.artist) && (!year || Math.abs(year - c.year) <= 2);
+      })?.id;
       if (id) {
         ids[c.n] = store[c.n] = id;
         save(FOUND, store);
@@ -122,7 +131,8 @@ export function image(c: Cover, small = false): string | null {
   if (local(c)) return href(`/assets/covers/${String(c.n).padStart(3, "0")}${small ? "-s" : ""}.webp`);
   if (served.has(c.n)) return href(`/assets/covers/${String(c.n).padStart(3, "0")}.jpg`);
   const id = c.mbid || ids[c.n];
-  return id ? `https://coverartarchive.org/release-group/${id}/front-${small ? 250 : 500}` : null;
+  const release = releaseIds[c.n];
+  return release ? `https://coverartarchive.org/release/${release}/front-${small ? 250 : 500}` : id ? `https://coverartarchive.org/release-group/${id}/front-${small ? 250 : 500}` : null;
 }
 
 /* The cover's address, updating as IDs are found. */

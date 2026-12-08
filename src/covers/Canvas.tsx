@@ -19,11 +19,11 @@ const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 type Spot = { cover: Cover; x: number; y: number; size: number; tilt: number };
 
-function layout(): Spot[] {
+function layout(sorted?: Cover[]): Spot[] {
   const rand = seeded(1973);
   // Mix the genres so wandering turns up something different each step.
-  const order = [...covers];
-  for (let i = order.length - 1; i > 0; i--) {
+  const order = sorted ? [...sorted] : [...covers];
+  for (let i = sorted ? 0 : order.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
     [order[i], order[j]] = [order[j], order[i]];
   }
@@ -40,17 +40,20 @@ function layout(): Spot[] {
 }
 
 export function Canvas({
+  order,
   open,
   isLit,
   hidden,
   opened,
 }: {
+  order?: Cover[];
   open: (c: Cover) => void;
   isLit: (c: Cover) => boolean;
   hidden: boolean;
   opened: Cover | null;
 }) {
-  const spots = useMemo(layout, []);
+  // The parent remounts the canvas on sort changes, so the initial order is stable.
+  const spots = useMemo(() => layout(order), []);
   const stage = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const view = useRef({ x: 0, y: 0, z: 0.6 });
@@ -98,7 +101,9 @@ export function Canvas({
     const s = stage.current;
     if (!s) return;
     const z = Math.min(0.85, Math.max(0.55, s.clientWidth / 1500));
-    view.current = { z, x: s.clientWidth / 2 - (WORLD_W * z) / 2, y: s.clientHeight / 2 - (WORLD_H * z) / 2 };
+    view.current = order && spots[0]
+      ? { z, x: s.clientWidth / 2 - (spots[0].x + spots[0].size / 2) * z, y: s.clientHeight / 2 - (spots[0].y + spots[0].size / 2) * z }
+      : { z, x: s.clientWidth / 2 - (WORLD_W * z) / 2, y: s.clientHeight / 2 - (WORLD_H * z) / 2 };
     apply();
     if (!ready.current) {
       ready.current = true;
