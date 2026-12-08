@@ -1,4 +1,4 @@
-/* The feed: a glass shell around one column of posts ---------------- */
+/* The feed and its glass shell ------------------------------------- */
 :root {
   --column: 40rem;
   --gutter: 20px;
@@ -484,6 +484,23 @@
   padding: 3rem 1rem;
   text-align: center;
   color: var(--graphite);
+}
+
+@media (min-width: 64rem) {
+  .app .page:has(> .feed) {
+    max-width: none;
+  }
+  .tagbar-track {
+    max-width: calc(var(--column) + 2 * var(--gutter));
+    margin-inline: auto;
+  }
+  .app .page > .feed {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+  .app .page > .feed > .empty {
+    grid-column: 1 / -1;
+  }
 }
 
 /* A post ------------------------------------------------------------ */
