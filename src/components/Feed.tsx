@@ -114,20 +114,27 @@ export function PostHead({ post, onTag }: { post: Post; onTag?: (tag: string) =>
       <div className="post-byline">
         <a href={href("/profile/")}>{site.name}</a>
         <span>
-          {isWelcome(post) ? null : (
-            <a
-              href={href(`/?type=${post.kind}`)}
-              onClick={(e) => {
-                if (!onTag) return;
-                e.preventDefault();
-                onTag(post.kind);
-              }}
-            >
-              {kindLabel[post.kind]}
-            </a>
+          {isWelcome(post) ? (
+            <>
+              <span>Project Designer</span>
+              <span>Miami, FL</span>
+            </>
+          ) : (
+            <>
+              <a
+                href={href(`/?type=${post.kind}`)}
+                onClick={(e) => {
+                  if (!onTag) return;
+                  e.preventDefault();
+                  onTag(post.kind);
+                }}
+              >
+                {kindLabel[post.kind]}
+              </a>
+              <time dateTime={post.date}>{shortDate(post.date)}</time>
+              {post.kind === "journal" ? <span>{post.minutes} min read</span> : null}
+            </>
           )}
-          <time dateTime={post.date}>{shortDate(post.date)}</time>
-          {post.kind === "journal" && !isWelcome(post) ? <span>{post.minutes} min read</span> : null}
         </span>
       </div>
       {post.pinned ? (
