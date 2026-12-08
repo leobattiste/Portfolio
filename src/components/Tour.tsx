@@ -29,7 +29,7 @@ const steps: Step[] = [
   {
     target: '.tabbar a[href="/profile/"]',
     title: "About me, and your settings",
-    body: "My profile has my background and how I work. The gear there switches on dark mode, video autoplay and more.",
+    body: "My profile has my background and how I work. Open Settings from the three-dot menu for dark mode, video autoplay and more.",
   },
 ];
 

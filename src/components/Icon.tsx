@@ -36,6 +36,7 @@ export {
   WorkflowSquare01Icon,
   StarIcon,
   Settings01Icon,
+  MoreHorizontalIcon,
   Album02Icon,
   GridViewIcon,
   SquareIcon,
