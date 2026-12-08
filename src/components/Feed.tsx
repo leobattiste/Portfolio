@@ -35,23 +35,22 @@ import {
   PinIcon,
   ArrowLeft01Icon,
   ArrowRight01Icon,
-  Briefcase01Icon,
-  BookOpen01Icon,
-  Camera01Icon,
-  Video01Icon,
   FilterHorizontalIcon,
   HashtagIcon,
   ArrowUpDownIcon,
   Search01Icon,
   Tick02Icon,
+  ContentWritingIcon,
   Image01Icon,
+  PlaySquareIcon,
+  Shapes01Icon,
 } from "./Icon";
 
-export const kindIcon = {
-  work: Briefcase01Icon,
-  journal: BookOpen01Icon,
+const kindIcon = {
+  work: Shapes01Icon,
+  journal: ContentWritingIcon,
   photo: Image01Icon,
-  video: Video01Icon,
+  video: PlaySquareIcon,
 };
 const openLabel = (p: Post) =>
   p.kind === "work"
@@ -102,32 +101,48 @@ export function Tags({ post, onTag }: { post: Post; onTag?: (tag: string) => voi
   );
 }
 
-/* The welcome is a note, not an entry: no kind label, reading time or buttons. */
+/* The welcome is a short note with no reading time or action buttons. */
 export const isWelcome = (p: Post) => p.slug === "welcome";
 
-export function PostHead({ post, onTag }: { post: Post; onTag?: (tag: string) => void }) {
+export function PostHead({
+  post,
+  card = false,
+  onTag,
+}: {
+  post: Post;
+  card?: boolean;
+  onTag?: (tag: string) => void;
+}) {
+  const welcome = isWelcome(post);
+  const typeLink = (
+    <a
+      href={href(`/?type=${post.kind}`)}
+      onClick={(e) => {
+        if (!onTag) return;
+        e.preventDefault();
+        onTag(post.kind);
+      }}
+    >
+      {kindLabel[post.kind]}
+    </a>
+  );
   return (
     <header className="post-head">
-      <a href={href("/profile/")} className="post-avatar" tabIndex={-1} aria-hidden="true">
-        <Avatar size={36} />
-      </a>
+      {card ? (
+        <span className="post-type-icon">
+          <Icon icon={kindIcon[post.kind]} size={18} />
+        </span>
+      ) : (
+        <a href={href("/profile/")} className="post-avatar" tabIndex={-1} aria-hidden="true">
+          <Avatar size={36} />
+        </a>
+      )}
       <div className="post-byline">
-        <a href={href("/profile/")}>{site.name}</a>
+        {card ? typeLink : <a href={href("/profile/")}>{site.name}</a>}
         <span>
-          {isWelcome(post) ? null : (
-            <a
-              href={href(`/?type=${post.kind}`)}
-              onClick={(e) => {
-                if (!onTag) return;
-                e.preventDefault();
-                onTag(post.kind);
-              }}
-            >
-              {kindLabel[post.kind]}
-            </a>
-          )}
+          {!card && !welcome ? typeLink : null}
           <time dateTime={post.date}>{shortDate(post.date)}</time>
-          {post.kind === "journal" && !isWelcome(post) ? <span>{post.minutes} min read</span> : null}
+          {post.kind === "journal" && !welcome ? <span>{post.minutes} min read</span> : null}
         </span>
       </div>
       {post.pinned ? (
@@ -417,7 +432,7 @@ export function PostCard({
       onClick={openFromCard}
       style={{ "--vt-card": `card-${post.slug}` } as CSSProperties}
     >
-      <PostHead post={post} onTag={onTag} />
+      <PostHead post={post} onTag={onTag} card />
       {post.title ? (
         <a className="post-title" href={open}>
           <h2>{post.title}</h2>
