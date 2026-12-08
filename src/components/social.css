@@ -894,13 +894,6 @@
 :root[data-theme] .thread [data-wait] {
   display: none;
 }
-.thread-time {
-  align-self: center;
-  margin-bottom: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--graphite);
-}
 .thread {
   flex: 1;
   display: flex;

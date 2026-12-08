@@ -135,9 +135,6 @@ export function Messages() {
     <div className="dm">
       <h1 className="sr-only">Contact</h1>
       <div className="thread" role="log" aria-live="polite" aria-label="Conversation">
-        <p className="thread-time" data-wait={arrived ? undefined : ""}>
-          Just now
-        </p>
         {thread.map((b, i) => (
           <div
             key={i}
