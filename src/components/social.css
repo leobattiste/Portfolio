@@ -503,15 +503,6 @@
 .post-avatar {
   border-radius: 50%;
 }
-.post-type-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid var(--card-line);
-  border-radius: 50%;
-}
 .post-byline {
   display: grid;
   line-height: 1.3;
