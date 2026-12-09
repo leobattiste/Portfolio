@@ -171,6 +171,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  overflow: clip;
   touch-action: none;
   cursor: grab;
   user-select: none;
@@ -187,7 +188,6 @@
   top: 0;
   left: 0;
   transform-origin: 0 0;
-  will-change: transform;
 }
 .cv-spot {
   position: absolute;
@@ -233,8 +233,14 @@
   filter: grayscale(1);
   pointer-events: none;
 }
-/* The one entrance: covers drop onto the table, from the middle outward. */
-.cv-canvas[data-ready=""] .cv-spot {
+.cv-spot[data-far] {
+  background: none;
+  box-shadow: none;
+  filter: none;
+  pointer-events: none;
+}
+/* The covers near the starting view drop onto the table once. */
+.cv-canvas[data-ready=""] .cv-spot[data-enter]:not([data-far]) {
   animation: cv-drop 0.7s var(--ease) both;
   animation-delay: calc(var(--i) * 9ms);
 }
