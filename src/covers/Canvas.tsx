@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { flushSync } from "react-dom";
 import { covers, seeded, type Cover } from "./data";
 import { Img } from "./Img";
 import { motionReduced } from "@/lib/settings";
@@ -15,6 +16,7 @@ const COLS = 10;
 const ROWS = Math.ceil(covers.length / COLS);
 const WORLD_W = COLS * CELL + CELL / 2;
 const WORLD_H = ROWS * CELL;
+const IMAGE_MARGIN = 320;
 const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 type Spot = { cover: Cover; x: number; y: number; size: number; tilt: number };
@@ -60,27 +62,61 @@ export function Canvas({
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const gesture = useRef({ moved: 0, vx: 0, vy: 0, t: 0, pinch: 0, z: 1 });
   const fling = useRef(0);
+  const frame = useRef(0);
   const ready = useRef(false);
   const items = useRef<(HTMLButtonElement | null)[]>([]);
+  const nearby = useRef<Set<number> | null>(null);
+  const [drawn, setDrawn] = useState<Set<number> | null>(null);
 
   const apply = () => {
     const el = world.current;
     const s = stage.current;
     if (!el || !s) return;
     const v = view.current;
-    el.style.transform = `translate3d(${v.x}px, ${v.y}px, 0) scale(${v.z})`;
+    const width = s.clientWidth;
+    const height = s.clientHeight;
+    el.style.transform = `translate(${v.x}px, ${v.y}px) scale(${v.z})`;
     // The middle of the screen, in surface units; each cover jumps to the
     // repeat of itself that sits within half a surface of it.
-    const cx = (s.clientWidth / 2 - v.x) / v.z;
-    const cy = (s.clientHeight / 2 - v.y) / v.z;
+    const cx = (width / 2 - v.x) / v.z;
+    const cy = (height / 2 - v.y) / v.z;
+    const halfWidth = (width / 2 + IMAGE_MARGIN) / v.z;
+    const halfHeight = (height / 2 + IMAGE_MARGIN) / v.z;
+    const next = new Set<number>();
     spots.forEach((spot, i) => {
       const node = items.current[i];
       if (!node) return;
       const mx = spot.x + spot.size / 2;
       const my = spot.y + spot.size / 2;
-      const kx = Math.round((cx - mx) / WORLD_W);
-      const ky = Math.round((cy - my) / WORLD_H);
-      node.style.translate = `${kx * WORLD_W}px ${ky * WORLD_H}px`;
+      const dx = Math.round((cx - mx) / WORLD_W) * WORLD_W;
+      const dy = Math.round((cy - my) / WORLD_H) * WORLD_H;
+      if (
+        Math.abs(mx + dx - cx) > halfWidth + spot.size / 2 ||
+        Math.abs(my + dy - cy) > halfHeight + spot.size / 2
+      ) return;
+
+      // Keep every button reachable by keyboard, but only move and paint nearby covers.
+      next.add(spot.cover.n);
+      const translate = dy ? `${dx}px ${dy}px` : `${dx}px`;
+      if (node.style.translate !== translate) node.style.translate = translate;
+      if (!ready.current) {
+        node.dataset.enter = "";
+        node.style.setProperty("--i", String(next.size - 1));
+      }
+    });
+    const previous = nearby.current;
+    if (!previous || previous.size !== next.size || [...next].some((id) => !previous.has(id))) {
+      nearby.current = next;
+      setDrawn(next);
+    }
+  };
+
+  const schedule = () => {
+    if (frame.current) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      // Present the new position and its nearby artwork in the same frame.
+      flushSync(apply);
     });
   };
 
@@ -93,46 +129,52 @@ export function Canvas({
     v.x = cx - ((cx - v.x) / v.z) * next;
     v.y = cy - ((cy - v.y) / v.z) * next;
     v.z = next;
-    apply();
+    schedule();
   };
 
   // Start in the middle, at a size where a few covers fill a phone.
   useIso(() => {
     const s = stage.current;
-    if (!s) return;
-    const z = Math.min(0.85, Math.max(0.55, s.clientWidth / 1500));
-    view.current = order && spots[0]
-      ? { z, x: s.clientWidth / 2 - (spots[0].x + spots[0].size / 2) * z, y: s.clientHeight / 2 - (spots[0].y + spots[0].size / 2) * z }
-      : { z, x: s.clientWidth / 2 - (WORLD_W * z) / 2, y: s.clientHeight / 2 - (WORLD_H * z) / 2 };
+    if (!s || hidden) return;
+    if (!ready.current) {
+      const z = Math.min(0.85, Math.max(0.55, s.clientWidth / 1500));
+      view.current = order && spots[0]
+        ? { z, x: s.clientWidth / 2 - (spots[0].x + spots[0].size / 2) * z, y: s.clientHeight / 2 - (spots[0].y + spots[0].size / 2) * z }
+        : { z, x: s.clientWidth / 2 - (WORLD_W * z) / 2, y: s.clientHeight / 2 - (WORLD_H * z) / 2 };
+    }
     apply();
     if (!ready.current) {
       ready.current = true;
       s.dataset.ready = motionReduced() ? "still" : "";
     }
-  }, []);
+  }, [hidden]);
 
   useEffect(() => {
     const s = stage.current;
-    if (!s) return;
+    if (!s || hidden) return;
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       cancelAnimationFrame(fling.current);
-      const r = s.getBoundingClientRect();
-      if (e.ctrlKey || e.metaKey) zoomAt(view.current.z * Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
-      else {
+      if (e.ctrlKey || e.metaKey) {
+        const r = s.getBoundingClientRect();
+        zoomAt(view.current.z * Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
+      } else {
         view.current.x -= e.deltaX;
         view.current.y -= e.deltaY;
-        apply();
+        schedule();
       }
     };
-    const onResize = () => apply();
     s.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("resize", onResize);
+    window.addEventListener("resize", schedule);
     return () => {
       s.removeEventListener("wheel", onWheel);
-      window.removeEventListener("resize", onResize);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame.current);
+      cancelAnimationFrame(fling.current);
+      frame.current = 0;
+      pointers.current.clear();
     };
-  }, []);
+  }, [hidden]);
 
   const down = (e: React.PointerEvent) => {
     cancelAnimationFrame(fling.current);
@@ -169,7 +211,7 @@ export function Canvas({
     g.moved += Math.abs(dx) + Math.abs(dy);
     view.current.x += dx;
     view.current.y += dy;
-    apply();
+    schedule();
   };
   const up = (e: React.PointerEvent) => {
     pointers.current.delete(e.pointerId);
@@ -192,7 +234,7 @@ export function Canvas({
       vy *= 0.94;
       view.current.x += vx;
       view.current.y += vy;
-      apply();
+      flushSync(apply);
       if (Math.abs(vx) + Math.abs(vy) > 0.3) fling.current = requestAnimationFrame(step);
     };
     if (Math.abs(vx) + Math.abs(vy) > 1) fling.current = requestAnimationFrame(step);
@@ -213,12 +255,14 @@ export function Canvas({
         e.preventDefault();
         view.current.x += by[0];
         view.current.y += by[1];
-        apply();
+        schedule();
       }}
     >
       <div ref={world} className="cv-world">
         {spots.map(({ cover, x, y, size, tilt }, i) => {
           const lit = isLit(cover);
+          // The prerender shows the rows at the top of the canvas before hydration.
+          const visible = !hidden && (drawn?.has(cover.n) ?? y < 3 * CELL);
           return (
             <button
               key={cover.n}
@@ -227,6 +271,7 @@ export function Canvas({
               }}
               type="button"
               data-n={cover.n}
+              data-far={visible ? undefined : ""}
               className={`cv-spot ${lit ? "" : "is-dim"}`}
               tabIndex={lit ? 0 : -1}
               aria-label={`${cover.title}, ${cover.artist}, ${cover.year}`}
@@ -239,10 +284,8 @@ export function Canvas({
                 const s = stage.current;
                 if (!s || e.currentTarget.matches(":hover")) return;
                 const v = view.current;
-                const r = e.currentTarget.getBoundingClientRect();
-                const box = s.getBoundingClientRect();
-                v.x += box.left + s.clientWidth / 2 - (r.left + r.width / 2);
-                v.y += box.top + s.clientHeight / 2 - (r.top + r.height / 2);
+                v.x = s.clientWidth / 2 - (x + size / 2) * v.z;
+                v.y = s.clientHeight / 2 - (y + size / 2) * v.z;
                 apply();
               }}
               style={
@@ -252,13 +295,12 @@ export function Canvas({
                   width: size,
                   height: size,
                   "--tilt": `${tilt}deg`,
-                  "--i": i,
                   "--c": cover.color,
-                  viewTransitionName: hidden || opened?.n === cover.n || !lit ? undefined : `cv-${cover.n}`,
+                  viewTransitionName: visible && lit && opened?.n !== cover.n ? `cv-${cover.n}` : undefined,
                 } as CSSProperties
               }
             >
-              <Img cover={cover} />
+              {visible ? <Img cover={cover} /> : null}
             </button>
           );
         })}
