@@ -30,6 +30,8 @@ One family, Schibsted Grotesk Variable, served with the site.
 
 One centred column, 40rem wide, like a phone held in the middle of the screen. There is no header. The site follows the device's light or dark setting, live, unless the visitor picks Light or Dark on the Settings page. Post pages, Settings, Privacy and Terms have a back button at the top: it returns to the page you came from on this site, or to a sensible parent (the feed for posts, Profile for Settings, Settings for the legal pages). On case studies and writing the hashtags sit above the like and share buttons, as on feed cards; images and videos keep the Instagram order (actions, then description). Tapping a post's kind label (Project, Writing…) sets the Show menu, not the hashtag menu. An empty filter names what's missing ("No images yet."). A floating tab bar at the bottom holds Feed, DM and Profile.
 
+On desktop (from 64rem) the feed page widens: a sticky about card on the left (`FeedAside` in Feed.tsx), the posts in two columns (three from 90rem). Tapping a post there opens it over the feed in a sheet (`PostOverlay.tsx`); the address changes to the post's own, and Back, Escape, the close button or a click outside close it. Other pages and phones keep the single column.
+
 The legal pages keep the older wide layout: an 11rem label rail beside the content (`<Section label="…">` and `<Intro>` in `Layout.tsx`).
 
 ## Liquid glass

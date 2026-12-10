@@ -3,6 +3,7 @@ import { ContentProvider, useContent, getPage, site, href } from "@/lib/site";
 import { Layout } from "@/components/Layout";
 import { Feed } from "@/components/Feed";
 import { PostPage } from "@/components/PostPage";
+import { PostOverlay } from "@/components/PostOverlay";
 import { Messages } from "@/components/Messages";
 import { Profile } from "@/components/Profile";
 import { Privacy, Terms } from "@/components/Legal";
@@ -29,7 +30,13 @@ function Site({ path }: { path: string }) {
     if (content.settled) document.title = getPage(path, content).title;
   }, [path, content]);
   let page;
-  if (path === "/") page = <Feed />;
+  if (path === "/")
+    page = (
+      <>
+        <Feed />
+        <PostOverlay />
+      </>
+    );
   else if (path === "/contact/") page = <Messages />;
   else if (path === "/profile/") page = <Profile />;
   else if (path === "/settings/") page = <Settings />;

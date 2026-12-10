@@ -43,6 +43,7 @@ import {
   HashtagIcon,
   ArrowUpDownIcon,
   Search01Icon,
+  Location01Icon,
   Tick02Icon,
   Image01Icon,
 } from "./Icon";
@@ -416,6 +417,9 @@ export function PostCard({
     if (target.closest("a, button, video, input")) return;
     if (post.kind === "video" && target.closest(".media")) return;
     if (window.getSelection()?.toString()) return;
+    // On desktop the feed may open it over itself (PostOverlay cancels this).
+    const event = new CustomEvent("open-post", { detail: post.slug, cancelable: true });
+    if (!window.dispatchEvent(event)) return;
     location.assign(open);
   }
   return (
@@ -714,10 +718,12 @@ export function Feed() {
           ? `No posts tagged #${view.tag} yet.`
           : "Nothing here yet.";
   return (
-    <>
+    <div className="feed-desk">
       <h1 className="sr-only">
         {site.name}, {site.role.toLowerCase()} in {site.location}
       </h1>
+      <FeedAside />
+      <div className="feed-main">
       <Toolbar view={view} posts={posts} onChange={update} />
       <div className="feed" ref={list}>
         <h2 className="sr-only">Posts</h2>
@@ -733,6 +739,37 @@ export function Feed() {
           </div>
         ) : null}
       </div>
-    </>
+      </div>
+    </div>
+  );
+}
+
+/* Desktop only (hidden by CSS below 64rem): who this is, beside the feed. */
+function FeedAside() {
+  return (
+    <aside className="feed-aside" aria-label="About">
+      <a className="feed-aside-who" href={href("/profile/")}>
+        <Avatar size={72} />
+        <span>
+          <strong>{site.name}</strong>
+          <span>{site.role}</span>
+        </span>
+      </a>
+      {site.location ? (
+        <p className="feed-aside-place">
+          <Icon icon={Location01Icon} size={16} />
+          {site.location}
+        </p>
+      ) : null}
+      {site.bio ? <p className="feed-aside-bio">{site.bio}</p> : null}
+      <div className="feed-aside-actions">
+        <a className="pill feed-aside-primary" href={href("/contact/")}>
+          Message
+        </a>
+        <a className="pill" href={href("/profile/")}>
+          Profile
+        </a>
+      </div>
+    </aside>
   );
 }
