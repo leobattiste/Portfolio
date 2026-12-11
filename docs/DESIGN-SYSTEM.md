@@ -19,7 +19,7 @@ Posts sit on `--card` (`#ffffff` / `#1a1b1f`) with a `--card-line` hairline.
 
 ## Type
 
-One family, Schibsted Grotesk Variable, served with the site.
+One family, Archivo from Fontshare, served locally in regular and italic variable styles (weights 100–900).
 
 - Large titles (post pages, profile name): weight 650–700, tracking -0.035em, like iOS.
 - The feed opens with a statement: weight 600, tracking -0.03em, the `h1`.
@@ -46,10 +46,10 @@ Glass is for controls that float over content: the bars, the feed filter, the co
 
 - **Projects:** title first, then the cover, caption, hashtags and "Read case study".
 - **Writings:** title first, read time in the byline, no picture needed.
-- **Images, Videos** (and older posts): the title (optional) above, the pictures, then the description.
+- **Photos, Videos** (and older posts): the title (optional) above, the pictures, then the description.
 - Tapping a picture or video stays in the feed (double-tap a photo to like it; videos have their own controls, with sound). Tapping anywhere else on the card opens the post.
 - Pictures are framed between 4:5 and 1.91:1, set by the first one. Swipe or use the arrows.
-- The feed has three equal-width icon menus above the posts: filter (All, Projects, Writings, Images, Videos), hashtag (#: All, then every hashtag alphabetically, with a search box) and sort (up-and-down arrows: Newest, Oldest, Featured). A menu set to something other than All or Newest turns dark; its accessible name says what it is set to. Tapping a hashtag on a post sets the tag menu. Pinned posts stay on top in every order. The choices are kept in the address (`/?type=journal&tag=film&sort=oldest`).
+- The feed has three equal-width icon menus above the posts: filter (All, Projects, Writings, Photos, Videos), hashtag (#: All, then every hashtag alphabetically, with a search box) and sort (up-and-down arrows: Newest, Oldest, Featured). A menu set to something other than All or Newest turns dark; its accessible name says what it is set to. Tapping a hashtag on a post sets the tag menu. Pinned posts stay on top in every order. The choices are kept in the address (`/?type=journal&tag=film&sort=oldest`).
 - The pinned post (the welcome) leads with its title when it has no picture.
 
 ## Interaction

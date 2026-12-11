@@ -1,6 +1,6 @@
 {
   "index.html": {
-    "file": "assets/index-Ba8weJov.js",
+    "file": "assets/index-CgPFEiVq.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -8,23 +8,15 @@
       "src/admin/Admin.tsx"
     ],
     "css": [
-      "assets/index-Da5EC7Cu.css"
+      "assets/index-C_aftEj1.css"
     ],
     "assets": [
-      "assets/schibsted-grotesk-latin-ext-wght-normal-hsMS0n0O.woff2",
-      "assets/schibsted-grotesk-latin-wght-normal-Bb8VGrTG.woff2"
+      "assets/archivo-variable-B74ytzVH.woff2",
+      "assets/archivo-variable-italic-D4YGNAeO.woff2"
     ]
   },
-  "node_modules/.pnpm/@fontsource-variable+schibsted-grotesk@5.3.0/node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-ext-wght-normal.woff2": {
-    "file": "assets/schibsted-grotesk-latin-ext-wght-normal-hsMS0n0O.woff2",
-    "src": "node_modules/.pnpm/@fontsource-variable+schibsted-grotesk@5.3.0/node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-ext-wght-normal.woff2"
-  },
-  "node_modules/.pnpm/@fontsource-variable+schibsted-grotesk@5.3.0/node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2": {
-    "file": "assets/schibsted-grotesk-latin-wght-normal-Bb8VGrTG.woff2",
-    "src": "node_modules/.pnpm/@fontsource-variable+schibsted-grotesk@5.3.0/node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2"
-  },
   "src/admin/Admin.tsx": {
-    "file": "assets/Admin-CTc-z51f.js",
+    "file": "assets/Admin-CunRILkm.js",
     "name": "Admin",
     "src": "src/admin/Admin.tsx",
     "isDynamicEntry": true,
@@ -34,5 +26,13 @@
     "css": [
       "assets/Admin-D0fJX5-p.css"
     ]
+  },
+  "src/assets/archivo-variable-italic.woff2": {
+    "file": "assets/archivo-variable-italic-D4YGNAeO.woff2",
+    "src": "src/assets/archivo-variable-italic.woff2"
+  },
+  "src/assets/archivo-variable.woff2": {
+    "file": "assets/archivo-variable-B74ytzVH.woff2",
+    "src": "src/assets/archivo-variable.woff2"
   }
 }

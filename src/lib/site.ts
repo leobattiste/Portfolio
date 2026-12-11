@@ -92,7 +92,7 @@ export const host = (url: string) => {
 export const kindLabel = {
   work: "Project",
   journal: "Writing",
-  photo: "Image",
+  photo: "Photo",
   video: "Video",
 } as const;
 export const postTitle = (p: Post) =>

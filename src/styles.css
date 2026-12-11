@@ -1,4 +1,17 @@
-@import "@fontsource-variable/schibsted-grotesk";
+@font-face {
+  font-family: Archivo;
+  src: url("./assets/archivo-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Archivo;
+  src: url("./assets/archivo-variable-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
 
 /* Tokens ------------------------------------------------------------ */
 :root {
@@ -10,7 +23,7 @@
   --marigold: #ffc233;
   --on-marigold: #17181c;
 
-  --font: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --rail: 11rem;
   --gap: 2rem;
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);

@@ -85,7 +85,7 @@ export function RichText({
         );
         if (video) editor.chain().focus().insertContent({ type: "video", attrs: { src } }).run();
         else editor.chain().focus().setImage({ src, alt: "" }).run();
-        setNote(video ? "" : "Image added. Select it to describe it for people who can’t see it.");
+        setNote(video ? "" : "Photo added. Select it to describe it for people who can’t see it.");
       } catch (error) {
         setNote(`${item.name} didn’t upload. ${problem(error)}`);
       }
@@ -162,7 +162,7 @@ export function RichText({
         <Tool label="Code" active={editor.isActive("codeBlock")} onClick={() => chain().toggleCodeBlock().run()} />
         <Tool label="Divider" onClick={() => chain().setHorizontalRule().run()} />
         <i />
-        <Tool label="Image or video" onClick={() => file.current?.click()} />
+        <Tool label="Photo or video" onClick={() => file.current?.click()} />
         <span className="toolbar-end">
           <Tool label="Undo" disabled={!editor.can().undo()} onClick={() => chain().undo().run()} />
           <Tool label="Redo" disabled={!editor.can().redo()} onClick={() => chain().redo().run()} />
@@ -205,7 +205,7 @@ export function RichText({
           <input
             value={editor.getAttributes("image").alt || ""}
             placeholder="Describe this image for people who can’t see it"
-            aria-label="Image description"
+            aria-label="Photo description"
             onChange={(e) => editor.commands.updateAttributes("image", { alt: e.target.value })}
           />
         </div>

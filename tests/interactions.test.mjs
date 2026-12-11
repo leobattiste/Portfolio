@@ -114,7 +114,7 @@ test("Feed filters, likes and the contact page work together", async () => {
     await click(menu("Show"));
     assert.deepEqual(
       [...document.querySelectorAll(".menu-pop [role=option]")].map((b) => b.textContent.trim()),
-      ["All", "Projects", "Writings", "Images", "Videos"],
+      ["All", "Projects", "Writings", "Photos", "Videos"],
     );
     await click(option("Writings"));
     assert.ok(!document.querySelector(".menu-pop"), "the menu closes after a choice");

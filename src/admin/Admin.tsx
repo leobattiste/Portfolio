@@ -332,7 +332,7 @@ function ImageSlot({
 const kindNames = {
   work: "Projects",
   journal: "Writings",
-  photo: "Images",
+  photo: "Photos",
   video: "Videos",
 } as const;
 // The kinds offered when posting.
@@ -476,7 +476,7 @@ function PostList() {
             ["all", "All"],
             ["work", "Projects"],
             ["journal", "Writings"],
-            ["photo", "Images"],
+            ["photo", "Photos"],
             ["video", "Videos"],
             ["draft", "Drafts and scheduled"],
           ] as const
@@ -1009,14 +1009,14 @@ function PostEditor({ id }: { id: string }) {
           : kind === "journal"
             ? "Writing, shown title first."
             : kind === "photo"
-              ? "Images, posted like Instagram. Several swipe as a carousel."
+              ? "Photos, posted like Instagram. Several swipe as a carousel."
               : kind === "video"
                 ? "Video, posted like Instagram. Several swipe as a carousel."
-                : "An older post. Pick a kind above to file it under Projects, Writings, Images or Videos."}
+                : "An older post. Pick a kind above to file it under Projects, Writings, Photos or Videos."}
       </p>
       {isMediaKind(kind) ? (
         <section className="admin-section">
-          <h2 className="label">{kind === "video" ? "Videos" : kind === "photo" ? "Images" : "Images and video"}</h2>
+          <h2 className="label">{kind === "video" ? "Videos" : kind === "photo" ? "Photos" : "Photos and video"}</h2>
           <MediaPicker
             items={row.media || []}
             onChange={(m) => set({ media: m })}

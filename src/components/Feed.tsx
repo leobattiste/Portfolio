@@ -448,7 +448,7 @@ const types = [
   { id: "", label: "All" },
   { id: "work", label: "Projects" },
   { id: "journal", label: "Writings" },
-  { id: "photo", label: "Images" },
+  { id: "photo", label: "Photos" },
   { id: "video", label: "Videos" },
 ];
 const orders: Record<string, string> = { newest: "Newest", oldest: "Oldest", featured: "Featured" };
