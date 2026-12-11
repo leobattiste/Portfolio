@@ -1,6 +1,6 @@
 {
   "index.html": {
-    "file": "assets/index-DsQdAQgU.js",
+    "file": "assets/index-C_wQ_79n.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -8,15 +8,25 @@
       "src/admin/Admin.tsx"
     ],
     "css": [
-      "assets/index-C_aftEj1.css"
+      "assets/index-QRHML7Kx.css"
     ],
     "assets": [
-      "assets/archivo-variable-B74ytzVH.woff2",
-      "assets/archivo-variable-italic-D4YGNAeO.woff2"
+      "assets/PPNeueMontreal-Extrabold-BRRxWXVS.woff2",
+      "assets/PPNeueMontreal-ExtraboldItalic-Cu4silrl.woff2",
+      "assets/PPNeueMontreal-Hairline-C_7kcFpv.woff2",
+      "assets/PPNeueMontreal-HairlineItalic-DnpCa-7k.woff2",
+      "assets/PPNeueMontreal-Italic-D8JsAMy_.woff2",
+      "assets/PPNeueMontreal-Light-D9wgXA-H.woff2",
+      "assets/PPNeueMontreal-LightItalic-Dm9yqE19.woff2",
+      "assets/PPNeueMontreal-Regular-ayQvP--4.woff2",
+      "assets/PPNeueMontreal-Semibold-DRoTQXpZ.woff2",
+      "assets/PPNeueMontreal-SemiboldItalic-CY84baVd.woff2",
+      "assets/PPNeueMontrealText-Book-k2c_NjuQ.woff2",
+      "assets/PPNeueMontrealText-BookItalic-DIm0_p_3.woff2"
     ]
   },
   "src/admin/Admin.tsx": {
-    "file": "assets/Admin-BbPcO4F2.js",
+    "file": "assets/Admin-B_U9hgGN.js",
     "name": "Admin",
     "src": "src/admin/Admin.tsx",
     "isDynamicEntry": true,
@@ -27,12 +37,52 @@
       "assets/Admin-D0fJX5-p.css"
     ]
   },
-  "src/assets/archivo-variable-italic.woff2": {
-    "file": "assets/archivo-variable-italic-D4YGNAeO.woff2",
-    "src": "src/assets/archivo-variable-italic.woff2"
+  "src/assets/neue-montreal/PPNeueMontreal-Extrabold.woff2": {
+    "file": "assets/PPNeueMontreal-Extrabold-BRRxWXVS.woff2",
+    "src": "src/assets/neue-montreal/PPNeueMontreal-Extrabold.woff2"
   },
-  "src/assets/archivo-variable.woff2": {
-    "file": "assets/archivo-variable-B74ytzVH.woff2",
-    "src": "src/assets/archivo-variable.woff2"
+  "src/assets/neue-montreal/PPNeueMontreal-ExtraboldItalic.woff2": {
+    "file": "assets/PPNeueMontreal-ExtraboldItalic-Cu4silrl.woff2",
+    "src": "src/assets/neue-montreal/PPNeueMontreal-ExtraboldItalic.woff2"
+  },
+  "src/assets/neue-montreal/PPNeueMontreal-Hairline.woff2": {
+    "file": "assets/PPNeueMontreal-Hairline-C_7kcFpv.woff2",
+    "src": "src/assets/neue-montreal/PPNeueMontreal-Hairline.woff2"
+  },
+  "src/assets/neue-montreal/PPNeueMontreal-HairlineItalic.woff2": {
+    "file": "assets/PPNeueMontreal-HairlineItalic-DnpCa-7k.woff2",
+    "src": "src/assets/neue-montreal/PPNeueMontreal-HairlineItalic.woff2"
+  },
+  "src/assets/neue-montreal/PPNeueMontreal-Italic.woff2": {
+    "file": "assets/PPNeueMontreal-Italic-D8JsAMy_.woff2",
+    "src": "src/assets/neue-montreal/PPNeueMontreal-Italic.woff2"
+  },
+  "src/assets/neue-montreal/PPNeueMontreal-Light.woff2": {
+    "file": "assets/PPNeueMontreal-Light-D9wgXA-H.woff2",
+    "src": "src/assets/neue-montreal/PPNeueMontreal-Light.woff2"
+  },
+  "src/assets/neue-montreal/PPNeueMontreal-LightItalic.woff2": {
+    "file": "assets/PPNeueMontreal-LightItalic-Dm9yqE19.woff2",
+    "src": "src/assets/neue-montreal/PPNeueMontreal-LightItalic.woff2"
+  },
+  "src/assets/neue-montreal/PPNeueMontreal-Regular.woff2": {
+    "file": "assets/PPNeueMontreal-Regular-ayQvP--4.woff2",
+    "src": "src/assets/neue-montreal/PPNeueMontreal-Regular.woff2"
+  },
+  "src/assets/neue-montreal/PPNeueMontreal-Semibold.woff2": {
+    "file": "assets/PPNeueMontreal-Semibold-DRoTQXpZ.woff2",
+    "src": "src/assets/neue-montreal/PPNeueMontreal-Semibold.woff2"
+  },
+  "src/assets/neue-montreal/PPNeueMontreal-SemiboldItalic.woff2": {
+    "file": "assets/PPNeueMontreal-SemiboldItalic-CY84baVd.woff2",
+    "src": "src/assets/neue-montreal/PPNeueMontreal-SemiboldItalic.woff2"
+  },
+  "src/assets/neue-montreal/PPNeueMontrealText-Book.woff2": {
+    "file": "assets/PPNeueMontrealText-Book-k2c_NjuQ.woff2",
+    "src": "src/assets/neue-montreal/PPNeueMontrealText-Book.woff2"
+  },
+  "src/assets/neue-montreal/PPNeueMontrealText-BookItalic.woff2": {
+    "file": "assets/PPNeueMontrealText-BookItalic-DIm0_p_3.woff2",
+    "src": "src/assets/neue-montreal/PPNeueMontrealText-BookItalic.woff2"
   }
 }

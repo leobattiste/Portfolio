@@ -19,7 +19,7 @@ Posts sit on `--card` (`#ffffff` / `#1a1b1f`) with a `--card-line` hairline.
 
 ## Type
 
-One family, Archivo from Fontshare, served locally in regular and italic variable styles (weights 100–900).
+One family, PP Neue Montreal, served locally as WOFF2 in the supplied upright and italic weights. The existing medium and bold UI weights use the matching supplied static faces.
 
 - Large titles (post pages, profile name): weight 650–700, tracking -0.035em, like iOS.
 - The feed opens with a statement: weight 600, tracking -0.03em, the `h1`.

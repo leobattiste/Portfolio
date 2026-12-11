@@ -1,4 +1,4 @@
-
-Archivo by Omnibus-Type, from https://www.fontshare.com/fonts/archivo.
-Variable regular and italic WOFF2 from https://api.fontshare.com/v2/fonts/download/archivo.
-License: SIL Open Font License 1.1, included in Archivo-OFL.txt.
+PP Neue Montreal by Pangram Pangram.
+Source: font files supplied by the portfolio owner.
+The owner confirmed a webfont license covering the public portfolio.
+WOFF2 files preserve the original glyphs and metadata.
