@@ -1,6 +1,6 @@
 {
   "index.html": {
-    "file": "assets/index-CgPFEiVq.js",
+    "file": "assets/index-DsQdAQgU.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -16,7 +16,7 @@
     ]
   },
   "src/admin/Admin.tsx": {
-    "file": "assets/Admin-CunRILkm.js",
+    "file": "assets/Admin-BbPcO4F2.js",
     "name": "Admin",
     "src": "src/admin/Admin.tsx",
     "isDynamicEntry": true,

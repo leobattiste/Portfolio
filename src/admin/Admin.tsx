@@ -583,7 +583,7 @@ function MediaPicker({
   accept?: "image" | "video" | "both";
 }) {
   const allowed = accept === "both" ? /^(image|video)\// : accept === "image" ? /^image\// : /^video\//;
-  const noun = accept === "both" ? "images or video" : accept === "image" ? "images" : "videos";
+  const noun = accept === "both" ? "photos or video" : accept === "image" ? "photos" : "videos";
   const input = useRef<HTMLInputElement>(null);
   const [state, setState] = useState("");
   const [over, setOver] = useState(false);
@@ -1097,10 +1097,10 @@ function PostEditor({ id }: { id: string }) {
           onChange={(body) => set({ body })}
           placeholder={
             kind === "work"
-              ? "Tell the story: the problem, the decisions, what changed. Drop in images or video anywhere."
+              ? "Tell the story: the problem, the decisions, what changed. Drop in photos or video anywhere."
               : isMediaKind(kind)
-                ? "Optional. Write more for people who open the full post. Drop in images or video anywhere."
-                : "Write the entry. Drop in images or video anywhere."
+                ? "Optional. Write more for people who open the full post. Drop in photos or video anywhere."
+                : "Write the entry. Drop in photos or video anywhere."
           }
         />
       </section>

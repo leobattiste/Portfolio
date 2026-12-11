@@ -75,7 +75,7 @@ export function RichText({
     for (const item of files) {
       const video = item.type.startsWith("video/");
       if (!video && !item.type.startsWith("image/")) {
-        setNote("Only images and video can be added here.");
+        setNote("Only photos and video can be added here.");
         continue;
       }
       setNote(`Uploading ${item.name}`);
@@ -173,7 +173,7 @@ export function RichText({
           accept="image/*,video/*"
           multiple
           hidden
-          aria-label="Upload images or video"
+          aria-label="Upload photos or video"
           onChange={(e) => {
             addFiles([...(e.target.files || [])]);
             e.target.value = "";
@@ -204,7 +204,7 @@ export function RichText({
         <div className="toolbar-row">
           <input
             value={editor.getAttributes("image").alt || ""}
-            placeholder="Describe this image for people who can’t see it"
+            placeholder="Describe this photo for people who can’t see it"
             aria-label="Photo description"
             onChange={(e) => editor.commands.updateAttributes("image", { alt: e.target.value })}
           />

@@ -14,7 +14,7 @@ const steps: Step[] = [
   {
     target: ".tagbar",
     title: "Filter the feed",
-    body: "Show only projects, writings, images or videos, pick a hashtag, or change the order.",
+    body: "Show only projects, writings, photos or videos, pick a hashtag, or change the order.",
   },
   {
     target: ["article.post .media", "article.post"],
