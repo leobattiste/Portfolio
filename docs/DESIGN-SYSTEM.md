@@ -19,12 +19,16 @@ Posts sit on `--card` (`#ffffff` / `#1a1b1f`) with a `--card-line` hairline.
 
 ## Type
 
-One family, PP Neue Montreal, served locally as WOFF2 in the supplied upright and italic weights. The existing medium and bold UI weights use the matching supplied static faces.
+One family, PP Neue Montreal, served locally as WOFF2 in the supplied upright and italic weights. Emphasized text uses the supplied Semibold face (600), including headings and strong text.
 
-- Large titles (post pages, profile name): weight 650–700, tracking -0.035em, like iOS.
-- The feed opens with a statement: weight 600, tracking -0.03em, the `h1`.
-- Body: 1rem / 1.55. Long-form prose: 1.0625rem / 1.6, 38rem measure.
-- Labels and metadata: 0.9375rem in graphite, sentence case. No capitals, no letter-spacing.
+Four type roles, at the default 16px browser base:
+
+- Large: keep the existing responsive page-title, profile, Settings and large-statistic sizes.
+- Small titles: `--text-title`, 1.125rem (18px), semibold.
+- Normal text: `--text-body`, 1rem (16px), including captions, prose, controls, hashtags, and non-time metadata.
+- Time text: `--text-time`, 0.75rem (12px), including dates, reading times and message delivery metadata.
+
+The Large text preference still increases the root size by 12.5%, so these rem-based roles respect the visitor's text settings.
 
 ## Layout
 

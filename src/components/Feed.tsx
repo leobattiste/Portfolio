@@ -133,7 +133,7 @@ export function PostHead({ post, onTag }: { post: Post; onTag?: (tag: string) =>
                 {kindLabel[post.kind]}
               </a>
               <time dateTime={post.date}>{shortDate(post.date)}</time>
-              {post.kind === "journal" ? <span>{post.minutes} min read</span> : null}
+              {post.kind === "journal" ? <span className="post-reading-time">{post.minutes} min read</span> : null}
             </>
           )}
         </span>

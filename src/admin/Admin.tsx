@@ -507,7 +507,7 @@ function PostList() {
                 <span className="post-row-text">
                   <strong>{rowTitle(row)}</strong>
                   <small>
-                    {kindNames[row.kind as KindId]}, {prettyDate(String(row.published_at).slice(0, 10))}
+                    {kindNames[row.kind as KindId]}, <time dateTime={String(row.published_at)}>{prettyDate(String(row.published_at).slice(0, 10))}</time>
                     {row.tags?.length ? `, ${row.tags.map((t: string) => "#" + t).join(" ")}` : ""}
                   </small>
                 </span>
@@ -1385,7 +1385,7 @@ function Inbox({ onCount }: { onCount: (n: number) => void }) {
                 {m.post ? `Feedback on /p/${m.post}/ · ` : ""}
                 {m.message}
               </span>
-              <span className="line-end">{when(m.created_at)}</span>
+              <time className="line-end" dateTime={m.created_at}>{when(m.created_at)}</time>
             </button>
             {open === m.id ? (
               <div className="message">

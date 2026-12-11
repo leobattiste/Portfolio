@@ -12,7 +12,7 @@
   top: 1.5rem;
   display: grid;
   gap: 0.15rem;
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   padding-top: 0.5rem;
 }
 .admin-nav a,
@@ -39,7 +39,7 @@
   border-radius: 99px;
   background: var(--marigold);
   color: var(--on-marigold);
-  font-size: 0.8125rem;
+  font-size: var(--text-body);
   font-weight: 500;
 }
 .admin-nav hr {
@@ -178,7 +178,7 @@ a.button {
 .fact small {
   display: block;
   margin-top: 0.2rem;
-  font-size: 0.8125rem;
+  font-size: var(--text-body);
   color: var(--graphite);
 }
 .admin .facts {
@@ -218,7 +218,7 @@ a.button {
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--mist);
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .about-grid {
   display: grid;
@@ -241,11 +241,11 @@ a.button {
 .portrait-slot .slot-actions {
   left: 0.4rem;
   bottom: 0.4rem;
-  font-size: 0.8125rem;
+  font-size: var(--text-body);
 }
 .portrait-slot .chip {
   padding: 0.15rem 0.55rem;
-  font-size: 0.8125rem;
+  font-size: var(--text-body);
 }
 
 /* Rich text editor */
@@ -263,7 +263,7 @@ a.button {
   padding-block: 0.6rem;
   background: var(--paper);
   border-bottom: 1px solid var(--mist);
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .toolbar button {
   padding: 0.25rem 0.5rem;
@@ -289,7 +289,7 @@ a.button {
   background: var(--mist);
 }
 .tool-bold {
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .tool-italic {
   font-style: italic;
@@ -303,7 +303,7 @@ a.button {
   gap: 1rem;
   padding: 0.6rem 0;
   border-bottom: 1px solid var(--mist);
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
 }
 .editor-body {
   min-height: 16rem;
@@ -323,7 +323,7 @@ a.button {
   outline-offset: 2px;
 }
 .editor-note {
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   color: var(--graphite);
 }
 
@@ -340,7 +340,7 @@ a.button {
   padding-block: 1rem;
   background: var(--paper);
   border-top: 1px solid var(--mist);
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
 }
 .savebar-note {
   flex: 1;
@@ -350,7 +350,7 @@ a.button {
 
 /* Inbox */
 .inbox .unread .line-title {
-  font-weight: 650;
+  font-weight: var(--weight-semibold);
 }
 .inbox .unread .line-title::before {
   content: "";
@@ -371,7 +371,7 @@ a.button {
 }
 .message-body {
   white-space: pre-wrap;
-  font-size: 1.0625rem;
+  font-size: var(--text-body);
   line-height: 1.6;
 }
 .message-end {
@@ -380,7 +380,7 @@ a.button {
   align-items: center;
   gap: 0.75rem 1.5rem;
   margin-top: 1.25rem;
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
 }
 
 /* Insights */
@@ -390,7 +390,7 @@ a.button {
   margin-bottom: 2.5rem;
 }
 .totals dt {
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   color: var(--graphite);
 }
 .totals dd {
@@ -419,7 +419,7 @@ a.button {
   display: flex;
   justify-content: space-between;
   margin-top: 0.5rem;
-  font-size: 0.8125rem;
+  font-size: var(--text-body);
   color: var(--graphite);
 }
 .ranked li {
@@ -529,7 +529,7 @@ a.button {
   background: var(--wash);
   display: grid;
   place-items: center;
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   color: var(--graphite);
 }
 .post-row-thumb img {
@@ -549,7 +549,7 @@ a.button {
   white-space: nowrap;
 }
 .post-row-text small {
-  font-size: 0.8125rem;
+  font-size: var(--text-body);
   color: var(--graphite);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -559,7 +559,7 @@ a.button {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.8125rem;
+  font-size: var(--text-body);
   white-space: nowrap;
 }
 .post-row-end .tag {
@@ -608,7 +608,7 @@ a.button {
   margin-bottom: 0.5rem;
 }
 .kind-hint {
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   margin-bottom: 1.5rem;
 }
 .media-picker {
@@ -661,11 +661,11 @@ a.button {
   border-radius: 99px;
   background: rgb(0 0 0 / 0.55);
   color: #fff;
-  font-size: 0.75rem;
+  font-size: var(--text-body);
   text-align: center;
 }
 .media-list input {
-  font-size: 0.8125rem;
+  font-size: var(--text-body);
   padding-block: 0.2rem !important;
   border-bottom: 1px solid var(--mist) !important;
 }
@@ -676,7 +676,7 @@ a.button {
 }
 .media-tools .chip {
   padding: 0.1rem 0.55rem;
-  font-size: 0.75rem;
+  font-size: var(--text-body);
 }
 .media-tools .chip:disabled {
   opacity: 0.4;
@@ -686,7 +686,7 @@ a.button {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1rem;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .tag-input {
   display: flex;
@@ -701,7 +701,7 @@ a.button {
 }
 .tag-input .chip button {
   color: var(--graphite);
-  font-size: 1rem;
+  font-size: var(--text-body);
   line-height: 1;
 }
 .tag-input input {
@@ -721,7 +721,7 @@ a.button {
   padding: 0.35rem 0.85rem;
   border-radius: 99px;
   border: 1px solid var(--mist);
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   color: var(--graphite);
 }
 .cats button:hover {
@@ -746,7 +746,7 @@ a.button {
   width: 100%;
 }
 .expertise-item input {
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   padding-block: 0.2rem !important;
   border-bottom: 1px solid var(--mist) !important;
 }
@@ -765,7 +765,7 @@ a.button {
   margin-bottom: 1rem;
   background: var(--wash);
   border-radius: 12px;
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
 }
 .quick {
   margin-bottom: 1.25rem;
@@ -775,7 +775,7 @@ a.button {
 }
 .quick > summary {
   cursor: pointer;
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 .quick[open] > summary {
   margin-bottom: 0.75rem;
