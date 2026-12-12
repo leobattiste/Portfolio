@@ -1,7 +1,6 @@
 import type { Post } from "@/types";
 import { useContent, host, postTitle } from "@/lib/site";
 import { useLike } from "@/lib/social";
-import { isMediaKind } from "../content-model.mjs";
 import { PostHead, Media, Actions, Tags, PostCard, isWelcome } from "./Feed";
 import type { ReactNode } from "react";
 import { Icon, Github01Icon } from "./Icon";
@@ -49,18 +48,15 @@ export function PostPage({ post }: { post: Post }) {
       ) : null,
     ],
   ].filter(([, value]) => value) as [string, ReactNode][];
-  const life = isMediaKind(post.kind);
   const more = related(post, posts);
   return (
     <>
       <article className={`post-page post-${post.kind}`}>
         <BackButton fallback="/" />
         <PostHead post={post} />
-        {/* The title always sits above the pictures. Images and videos keep
-            their description below them, like the feed. */}
+        {/* Descriptions belong to cards; the individual page shows the full body. */}
         <div className="post-page-heading">
           {post.title ? <h1>{post.title}</h1> : <h1 className="sr-only">{postTitle(post)}</h1>}
-          {post.caption && !life ? <p className="post-lead">{post.caption}</p> : null}
         </div>
         <Media post={post} onDoubleTap={like} eager />
         {facts.length || d.sourceUrl ? (
@@ -87,7 +83,6 @@ export function PostPage({ post }: { post: Post }) {
             ) : null}
           </section>
         ) : null}
-        {life && post.caption ? <p className="post-lead post-caption-below">{post.caption}</p> : null}
         {post.html ? (
           <div className="prose post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
         ) : null}

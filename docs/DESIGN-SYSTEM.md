@@ -51,12 +51,13 @@ Glass is for controls that float over content: the bars, the feed filter, the co
 ## Posts
 
 - Author names and avatars appear only on pinned posts, both in the feed and on individual pages. Other posts start with their compact type/date metadata.
-- Individual pages show all content first, then hashtags, then one like/comment/share row. The pinned welcome remains a note without actions.
+- Individual pages show the full body without repeating the card description, then hashtags and one like/comment/share row. The separator sits below that row. Recommendation headings use the same responsive size and semibold styling as the large post title. The pinned welcome remains a note without actions.
 - Text uses its container’s full available width with natural wrapping. Headlines, descriptions, prose and bios have no balanced/pretty line breaks; long words wrap instead of clipping, and admin text rows wrap rather than truncate.
 
-- **Projects:** title first, then the cover, caption, hashtags and "Read case study".
-- **Writings:** title first, read time in the byline, no picture needed.
-- **Photos, Videos** (and older posts): the title (optional) above, the pictures, then the description.
+- **Projects:** title, description or excerpt, cover, hashtags and "Read case study".
+- **Writings:** title first, description or excerpt next, read time in the byline, no picture needed.
+- A supplied description stays complete on cards. With no description, the card shows decoded plain text from the body, limited to two responsive lines with an ellipsis. Empty rich text produces no excerpt; full bodies remain complete on individual pages.
+- **Photos, Videos** (and older posts): the title (optional), then description or excerpt, then media.
 - Tapping a picture or video stays in the feed (double-tap a photo to like it; videos have their own controls, with sound). Tapping anywhere else on the card opens the post.
 - Pictures are framed between 4:5 and 1.91:1, set by the first one. Swipe or use the arrows.
 - The feed has three equal-width icon menus above the posts: filter (All, Projects, Writings, Photos, Videos), hashtag (#: All, then every hashtag alphabetically, with a search box) and sort (up-and-down arrows: Newest, Oldest, Featured). A menu set to something other than All or Newest turns dark; its accessible name says what it is set to. Tapping a hashtag on a post sets the tag menu. Pinned posts stay on top in every order. The choices are kept in the address (`/?type=journal&tag=film&sort=oldest`).

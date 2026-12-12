@@ -168,6 +168,8 @@ test('post identity belongs only to pinned posts, with hashtags and one action r
   const dom=new JSDOM(await readFile(new URL(`p/${post.slug}/index.html`,out),'utf8'));
   const article=dom.window.document.querySelector('article.post-page');
   assert.ok(article,post.slug);
+  assert.equal(article.querySelectorAll('.post-lead, .post-caption, .post-excerpt').length,0,post.slug+': descriptions stay on cards');
+  if(post.html.trim())assert.equal(article.querySelector('.post-body')?.textContent,JSDOM.fragment(post.html).textContent,post.slug+': full body stays complete');
   assert.equal(!!article.querySelector('.post-avatar'),post.pinned,post.slug+': avatar');
   assert.equal(!!article.querySelector('.post-byline > a'),post.pinned,post.slug+': name');
   const count=post.slug==='welcome'?0:1;
@@ -184,4 +186,27 @@ test('post identity belongs only to pinned posts, with hashtags and one action r
   }
   dom.window.close();
  }
+});
+
+
+test('feed descriptions and body excerpts appear directly below titles and before media',async()=>{
+ const {JSDOM}=await import('jsdom');
+ const {posts}=JSON.parse(await readFile(new URL('../.build/content.json',import.meta.url),'utf8'));
+ const {postPreview}=await import('../src/lib/post-preview.ts');
+ const dom=new JSDOM(await readFile(new URL('index.html',out),'utf8'));
+ for(const card of dom.window.document.querySelectorAll('.feed .post')){
+  const title=card.querySelector('.post-title');
+  const post=posts.find(p=>title?.getAttribute('href')===postPath(p));
+  if(!post)continue;
+  const preview=postPreview(post),description=card.querySelector('.post-caption');
+  assert.equal(!!description,!!preview.text,post.slug+': preview presence');
+  if(description){
+   assert.equal(description.textContent.trim(),preview.text+(preview.excerpt?'…':''),post.slug+': preview text');
+   assert.equal(description.classList.contains('post-excerpt'),preview.excerpt,post.slug+': clamp only fallback body text');
+   if(title)assert.equal(title.nextElementSibling,description,post.slug+': description immediately follows title');
+   const media=card.querySelector('.media');
+   if(media)assert.ok(description.compareDocumentPosition(media)&dom.window.Node.DOCUMENT_POSITION_FOLLOWING,post.slug+': media follows preview');
+  }
+ }
+ dom.window.close();
 });

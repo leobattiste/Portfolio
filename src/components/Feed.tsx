@@ -24,6 +24,7 @@ import {
 import { useLike, share } from "@/lib/social";
 import { useSettings } from "@/lib/settings";
 import { animate } from "@/lib/motion";
+import { postPreview } from "@/lib/post-preview";
 import { arrange, allTags, feedOrders, isMediaKind, kinds } from "../content-model.mjs";
 import { Avatar } from "./Layout";
 import { FeedbackSheet } from "./Feedback";
@@ -412,6 +413,7 @@ export function PostCard({
 }) {
   const open = postHref(post);
   const { like } = useLike(post);
+  const preview = postPreview(post);
   // Anywhere on the card opens the post, pictures included. Links, buttons and
   // a video (whose taps play it) keep their own.
   function openFromCard(e: MouseEvent) {
@@ -437,8 +439,12 @@ export function PostCard({
           <h2>{post.title}</h2>
         </a>
       ) : null}
+      {preview.text ? (
+        <p className={`post-caption${preview.excerpt ? " post-excerpt" : ""}`}>
+          {preview.text}{preview.excerpt ? "…" : null}
+        </p>
+      ) : null}
       <Media post={post} onDoubleTap={post.kind === "video" ? like : undefined} eager={eager} />
-      {post.caption ? <p className="post-caption">{post.caption}</p> : null}
       <Tags post={post} onTag={onTag} />
       {isWelcome(post) ? null : <Actions post={post} open={open} />}
     </article>

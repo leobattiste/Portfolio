@@ -571,6 +571,13 @@
   line-height: 1.5;
   text-wrap: wrap;
 }
+.post-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
 .post-journal .post-caption,
 .post-work .post-caption {
   color: var(--graphite);
@@ -835,18 +842,12 @@
   gap: 1rem;
   padding-top: 0.5rem;
 }
-.post-page-heading h1 {
+.post-page-heading h1,
+.related > h2 {
   font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.375rem);
   font-weight: var(--weight-semibold);
   letter-spacing: -0.035em;
   line-height: 1.08;
-  text-wrap: wrap;
-}
-.post-lead {
-  margin-top: 0.75rem;
-  font-size: var(--text-body);
-  line-height: 1.55;
-  color: var(--graphite);
   text-wrap: wrap;
 }
 .facts-card {
@@ -881,10 +882,8 @@
 .related {
   margin-top: 2.5rem;
 }
-.related h2 {
+.related > h2 {
   margin-bottom: 0.75rem;
-  font-size: var(--text-title);
-  font-weight: var(--weight-semibold);
 }
 
 /* DM ---------------------------------------------------------------- */
@@ -1823,8 +1822,8 @@
   display: grid;
   gap: 0.75rem;
   margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--card-line);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--card-line);
 }
 /* A link among the facts reads as a link. */
 .facts-card dd a {
