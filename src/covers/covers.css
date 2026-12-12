@@ -376,7 +376,7 @@
   text-wrap: balance;
 }
 .cv-detail p {
-  color: rgb(244 244 246 / 0.7);
+  color: #f4f4f6;
 }
 /* The text lines up with the cover's left edge, at its width. */
 .cv-detail figcaption {
@@ -384,7 +384,7 @@
 }
 .cv-detail .cv-note {
   margin-top: 0.75rem;
-  color: rgb(244 244 246 / 0.92);
+  color: #f4f4f6;
   font-size: var(--text-body);
   line-height: 1.5;
   text-wrap: pretty;
@@ -402,7 +402,7 @@
   flex-wrap: wrap;
 }
 .cv-credits dt {
-  color: rgb(244 244 246 / 0.6);
+  color: #f4f4f6;
 }
 .cv-credits dd {
   margin: 0;

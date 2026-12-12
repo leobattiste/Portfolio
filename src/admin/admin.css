@@ -91,10 +91,7 @@
   color: var(--ink);
 }
 .text-button.danger {
-  color: #c2261d;
-}
-[data-theme="dark"] .text-button.danger {
-  color: #ff8a80;
+  color: var(--ink);
 }
 .confirm {
   display: inline-flex;
@@ -126,7 +123,7 @@ a.button {
 }
 .admin input::placeholder,
 .admin textarea::placeholder {
-  color: color-mix(in srgb, var(--graphite) 60%, transparent);
+  color: var(--ink);
 }
 .admin :where(input, textarea):focus {
   outline: none;
@@ -315,7 +312,7 @@ a.button {
   float: left;
   height: 0;
   pointer-events: none;
-  color: color-mix(in srgb, var(--graphite) 60%, transparent);
+  color: var(--ink);
 }
 .editor-body img.ProseMirror-selectednode,
 .editor-body video.ProseMirror-selectednode {
@@ -570,14 +567,11 @@ a.button {
 }
 .post-row-end .status-published {
   background: color-mix(in srgb, #34c759 18%, transparent);
-  color: color-mix(in srgb, #1d7a35 100%, var(--ink));
+  color: var(--ink);
 }
 .post-row-end .status-scheduled {
   background: color-mix(in srgb, var(--marigold) 35%, transparent);
   color: var(--ink);
-}
-[data-theme="dark"] .post-row-end .status-published {
-  color: #6fdc8c;
 }
 .post-row-likes {
   min-width: 2.5rem;

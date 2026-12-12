@@ -87,7 +87,7 @@
 :root {
   --paper: #fafafb;
   --ink: #17181c;
-  --graphite: #62656e;
+  --graphite: var(--ink);
   --mist: #e4e5e9;
   --wash: #f0f1f4;
   --marigold: #ffc233;
@@ -106,7 +106,7 @@
 :root[data-theme="dark"] {
   --paper: #131417;
   --ink: #ecedef;
-  --graphite: #9a9da6;
+  --graphite: var(--ink);
   --mist: #2a2c32;
   --wash: #1d1e23;
   color-scheme: dark;
@@ -192,6 +192,11 @@ select {
   font: inherit;
   letter-spacing: inherit;
   color: inherit;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink);
+  opacity: 1;
 }
 button {
   background: none;
@@ -284,7 +289,6 @@ main {
 .label span {
   margin-left: 0.4em;
   font-variant-numeric: tabular-nums;
-  opacity: 0.7;
 }
 
 main .row > .rail-empty,

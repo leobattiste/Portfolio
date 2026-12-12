@@ -8,7 +8,7 @@ The design lives in `src/styles.css` (tokens, type, prose, forms) and `src/compo
 | --- | --- | --- | --- |
 | `--paper` | `#fafafb` | `#131417` | Page background |
 | `--ink` | `#17181c` | `#ecedef` | Text, focus rings |
-| `--graphite` | `#62656e` | `#9a9da6` | Secondary text, labels |
+| `--graphite` | `var(--ink)` | `var(--ink)` | Secondary text, labels |
 | `--mist` | `#e4e5e9` | `#2a2c32` | Hairlines |
 | `--wash` | `#f0f1f4` | `#1d1e23` | Hover fills, inputs |
 | `--marigold` | `#ffc233` | `#ffc233` | The highlighter: keyboard position, saved state, selection |
@@ -16,6 +16,8 @@ The design lives in `src/styles.css` (tokens, type, prose, forms) and `src/compo
 Marigold is the only accent: the ring around the profile picture, the underline on the feed's links, the send button in DM, and selected text. A liked heart is red, because that's what a like means everywhere.
 
 Posts sit on `--card` (`#ffffff` / `#1a1b1f`) with a `--card-line` hairline.
+
+Body text, captions, dates, labels, links, placeholders and text statuses all use the existing site foreground: ink on light surfaces and the site’s off-white on dark surfaces. Secondary text uses the same foreground without grey or transparency. Solid inverse controls use the existing paper color for contrast; yellow accents retain the existing dark ink. The album-detail overlay uses its existing off-white for every text level on its always-dark background.
 
 ## Type
 
