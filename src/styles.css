@@ -1,4 +1,4 @@
-@import url("https://api.fontshare.com/v2/css?f[]=plus-jakarta-sans@200,201,300,301,400,401,500,501,600,601,700,701,800,801&display=swap");
+@import url("https://api.fontshare.com/v2/css?f[]=archivo@100,101,200,201,300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap");
 
 /* Tokens ------------------------------------------------------------ */
 :root {
@@ -10,7 +10,7 @@
   --marigold: #ffc233;
   --on-marigold: #17181c;
 
-  --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --text-title: 1.125rem;
   --text-body: 1rem;
   --text-time: 0.75rem;
