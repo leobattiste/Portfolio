@@ -342,7 +342,7 @@ const now = () => new Date().toISOString();
 const isScheduled = (r: Row) => r.published && new Date(r.published_at) > new Date();
 const statusOf = (r: Row) => (!r.published ? "Draft" : isScheduled(r) ? "Scheduled" : "Published");
 const rowTitle = (r: Row) =>
-  r.title || String(r.caption || "").split(/(?<=[.!?])\s/)[0].slice(0, 80) || "Untitled post";
+  r.title || String(r.caption || "").split(/(?<=[.!?])\s/)[0] || "Untitled post";
 const thumb = (r: Row) => (Array.isArray(r.media) ? r.media : []).find((m: Row) => m?.src);
 // <input type="datetime-local"> works in local time; the database keeps UTC.
 const toLocal = (iso: string) => {

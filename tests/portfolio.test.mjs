@@ -152,3 +152,36 @@ test('the art of album covers: 200 covers, the first 100 served from the site, t
  assert.ok(html.includes('The art of album covers'));assert.ok(!html.includes('aria-label="Main"'),'no site tab bar');
  assert.ok((await readFile(new URL('sitemap.xml',out),'utf8')).includes('/the-art-of-album-covers/'));
 });
+
+
+test('post identity belongs only to pinned posts, with hashtags and one action row after the content',async()=>{
+ const {JSDOM}=await import('jsdom');
+ const {posts}=JSON.parse(await readFile(new URL('../.build/content.json',import.meta.url),'utf8'));
+ const home=new JSDOM(await readFile(new URL('index.html',out),'utf8'));
+ for(const card of home.window.document.querySelectorAll('.feed .post')){
+  const pinned=!!card.querySelector('.post-pin');
+  assert.equal(!!card.querySelector('.post-avatar'),pinned,'feed avatar follows pinned state');
+  assert.equal(!!card.querySelector('.post-byline > a'),pinned,'feed name follows pinned state');
+ }
+ home.window.close();
+ for(const post of posts.filter(p=>!p.details?.link)){
+  const dom=new JSDOM(await readFile(new URL(`p/${post.slug}/index.html`,out),'utf8'));
+  const article=dom.window.document.querySelector('article.post-page');
+  assert.ok(article,post.slug);
+  assert.equal(!!article.querySelector('.post-avatar'),post.pinned,post.slug+': avatar');
+  assert.equal(!!article.querySelector('.post-byline > a'),post.pinned,post.slug+': name');
+  const count=post.slug==='welcome'?0:1;
+  assert.equal(article.querySelectorAll('.actions').length,count,post.slug+': one bottom action row');
+  assert.equal(article.querySelectorAll('.post-actions-end > .actions').length,count,post.slug+': actions are in footer');
+  assert.equal(article.querySelectorAll('.post-actions-end .tags a').length,post.tags.length,post.slug+': hashtags are in footer');
+  const footer=article.querySelector('.post-actions-end');
+  if(footer){
+   assert.equal(footer,article.lastElementChild,post.slug+': footer follows all content');
+   const body=article.querySelector('.post-body');
+   if(body)assert.ok(body.compareDocumentPosition(footer)&dom.window.Node.DOCUMENT_POSITION_FOLLOWING,post.slug+': footer follows body');
+   const tags=footer.querySelector('.tags'),actions=footer.querySelector('.actions');
+   if(tags&&actions)assert.ok(tags.compareDocumentPosition(actions)&dom.window.Node.DOCUMENT_POSITION_FOLLOWING,post.slug+': actions follow hashtags');
+  }
+  dom.window.close();
+ }
+});

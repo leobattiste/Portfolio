@@ -1,6 +1,6 @@
 {
   "index.html": {
-    "file": "assets/index-7OfAekSG.js",
+    "file": "assets/index-DcA1H1lF.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -8,7 +8,7 @@
       "src/admin/Admin.tsx"
     ],
     "css": [
-      "assets/index-DpKx_pEx.css"
+      "assets/index-bYLz7TVD.css"
     ],
     "assets": [
       "assets/PPNeueMontreal-Extrabold-BRRxWXVS.woff2",
@@ -26,7 +26,7 @@
     ]
   },
   "src/admin/Admin.tsx": {
-    "file": "assets/Admin-CjkoV_OC.js",
+    "file": "assets/Admin-CoBeJRt_.js",
     "name": "Admin",
     "src": "src/admin/Admin.tsx",
     "isDynamicEntry": true,
@@ -34,7 +34,7 @@
       "index.html"
     ],
     "css": [
-      "assets/Admin-Bfm6QoRx.css"
+      "assets/Admin-CFlWOkJH.css"
     ]
   },
   "src/assets/neue-montreal/PPNeueMontreal-Extrabold.woff2": {

@@ -17,7 +17,7 @@ Marigold is the only accent: the ring around the profile picture, the underline 
 
 Posts sit on `--card` (`#ffffff` / `#1a1b1f`) with a `--card-line` hairline.
 
-Body text, captions, dates, labels, links, placeholders and text statuses all use the existing site foreground: ink on light surfaces and the site’s off-white on dark surfaces. Secondary text uses the same foreground without grey or transparency. Solid inverse controls use the existing paper color for contrast; yellow accents retain the existing dark ink. The album-detail overlay uses its existing off-white for every text level on its always-dark background.
+Body text, captions, dates, labels, links, placeholders and text statuses all use the existing site foreground: ink on light surfaces and the site’s off-white on dark surfaces. Secondary text uses the same foreground without grey or transparency. Hashtags are the requested exception: their text matches `--card-line` in each theme. Solid inverse controls use the existing paper color for contrast; yellow accents retain the existing dark ink. The album-detail overlay uses its existing off-white for every text level on its always-dark background.
 
 ## Type
 
@@ -27,14 +27,14 @@ Four type roles, at the default 16px browser base:
 
 - Large: keep the existing responsive page-title, profile, Settings and large-statistic sizes.
 - Small titles: `--text-title`, 1.125rem (18px), semibold.
-- Normal text: `--text-body`, 1rem (16px), including captions, prose, controls, hashtags, and non-time metadata.
-- Time text: `--text-time`, 0.75rem (12px), including dates, reading times and message delivery metadata.
+- Normal text: `--text-body`, 1rem (16px), including captions, prose, controls, hashtags, and other metadata.
+- Compact metadata: `--text-time`, 0.75rem (12px), including post types, dates, reading times and message delivery metadata.
 
 The Large text preference still increases the root size by 12.5%, so these rem-based roles respect the visitor's text settings.
 
 ## Layout
 
-One centred column, 40rem wide, like a phone held in the middle of the screen. There is no header. The site follows the device's light or dark setting, live, unless the visitor picks Light or Dark on the Settings page. Post pages, Settings, Privacy and Terms have a back button at the top: it returns to the page you came from on this site, or to a sensible parent (the feed for posts, Profile for Settings, Settings for the legal pages). On case studies and writing the hashtags sit above the like and share buttons, as on feed cards; images and videos keep the Instagram order (actions, then description). Tapping a post's kind label (Project, Writing…) sets the Show menu, not the hashtag menu. An empty filter names what's missing ("No images yet."). A floating tab bar at the bottom holds Feed, DM and Profile.
+One centred column, 40rem wide, like a phone held in the middle of the screen. There is no header. The site follows the device's light or dark setting, live, unless the visitor picks Light or Dark on the Settings page. Post pages, Settings, Privacy and Terms have a back button at the top: it returns to the page you came from on this site, or to a sensible parent (the feed for posts, Profile for Settings, Settings for the legal pages). Individual post pages and desktop post sheets put hashtags and a single like/comment/share row after all content. Feed cards retain their own action row. Tapping a post's kind label (Project, Writing…) sets the Show menu, not the hashtag menu. An empty filter names what's missing ("No images yet."). A floating tab bar at the bottom holds Feed, DM and Profile.
 
 On desktop (from 64rem) the feed page widens: a sticky about card on the left (`FeedAside` in Feed.tsx), the posts in two columns (three from 90rem). Tapping a post there opens it over the feed in a sheet (`PostOverlay.tsx`); the address changes to the post's own, and Back, Escape, the close button or a click outside close it. Other pages and phones keep the single column.
 
@@ -49,6 +49,10 @@ Don't give the tab bar, or anything that contains it, a `view-transition-name`, 
 Glass is for controls that float over content: the bars, the feed filter, the composer, small badges. Content itself sits on cards, not glass.
 
 ## Posts
+
+- Author names and avatars appear only on pinned posts, both in the feed and on individual pages. Other posts start with their compact type/date metadata.
+- Individual pages show all content first, then hashtags, then one like/comment/share row. The pinned welcome remains a note without actions.
+- Text uses its container’s full available width with natural wrapping. Headlines, descriptions, prose and bios have no balanced/pretty line breaks; long words wrap instead of clipping, and admin text rows wrap rather than truncate.
 
 - **Projects:** title first, then the cover, caption, hashtags and "Read case study".
 - **Writings:** title first, read time in the byline, no picture needed.

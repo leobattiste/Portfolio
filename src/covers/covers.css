@@ -373,21 +373,21 @@
   font-weight: var(--weight-semibold);
   letter-spacing: -0.022em;
   line-height: 1.2;
-  text-wrap: balance;
+  text-wrap: wrap;
 }
 .cv-detail p {
   color: #f4f4f6;
 }
-/* The text lines up with the cover's left edge, at its width. */
+/* Details use the overlay's full available width, independently of the artwork. */
 .cv-detail figcaption {
-  width: min(84vw, 54vh, 30rem);
+  width: 100%;
 }
 .cv-detail .cv-note {
   margin-top: 0.75rem;
   color: #f4f4f6;
   font-size: var(--text-body);
   line-height: 1.5;
-  text-wrap: pretty;
+  text-wrap: wrap;
 }
 .cv-credits {
   display: grid;

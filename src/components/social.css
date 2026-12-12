@@ -521,6 +521,9 @@
   font-size: var(--text-body);
   color: var(--graphite);
 }
+.post-type {
+  font-size: var(--text-time);
+}
 .post-byline > span > * + *::before {
   content: "";
   display: inline-block;
@@ -594,10 +597,10 @@
   display: inline-block;
   padding-block: 0.4rem;
   margin-block: -0.4rem;
-  color: var(--ink);
+  color: var(--card-line);
 }
 .tags a:hover {
-  color: var(--ink);
+  color: var(--card-line);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -836,14 +839,14 @@
   font-weight: var(--weight-semibold);
   letter-spacing: -0.035em;
   line-height: 1.08;
-  text-wrap: balance;
+  text-wrap: wrap;
 }
 .post-lead {
   margin-top: 0.75rem;
   font-size: var(--text-body);
   line-height: 1.55;
   color: var(--graphite);
-  text-wrap: pretty;
+  text-wrap: wrap;
 }
 .facts-card {
   display: grid;
@@ -1185,7 +1188,7 @@
 }
 .expertise p {
   line-height: 1.55;
-  text-wrap: pretty;
+  text-wrap: wrap;
 }
 .related .feed {
   margin-top: 0.75rem;
@@ -1223,7 +1226,7 @@
 }
 .approach p {
   line-height: 1.55;
-  text-wrap: pretty;
+  text-wrap: wrap;
 }
 
 /* Settings and the top back button ---------------------------------- */
@@ -1814,8 +1817,10 @@
   }
 }
 
-/* The actions again at the end of a post, set off from the text above. */
+/* Hashtags and a single action row follow the complete post content. */
 .post-actions-end {
+  display: grid;
+  gap: 0.75rem;
   margin-top: 1.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--card-line);
@@ -1903,7 +1908,7 @@
 .feed-aside-bio {
   font-size: var(--text-body);
   line-height: 1.5;
-  text-wrap: pretty;
+  text-wrap: wrap;
 }
 .feed-aside-actions {
   display: grid;
@@ -1952,11 +1957,10 @@
 .post-overlay-close {
   position: sticky;
   top: 0;
-  float: right;
   z-index: 2;
   width: var(--control);
   height: var(--control);
-  margin: -0.25rem -0.5rem 0 0.5rem;
+  margin: -0.25rem -0.5rem 0.75rem auto;
   border-radius: 50%;
 }
 @keyframes overlay-in {

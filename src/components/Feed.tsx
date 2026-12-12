@@ -109,11 +109,13 @@ export const isWelcome = (p: Post) => p.slug === "welcome";
 export function PostHead({ post, onTag }: { post: Post; onTag?: (tag: string) => void }) {
   return (
     <header className="post-head">
-      <a href={href("/profile/")} className="post-avatar" tabIndex={-1} aria-hidden="true">
-        <Avatar size={36} />
-      </a>
+      {post.pinned ? (
+        <a href={href("/profile/")} className="post-avatar" tabIndex={-1} aria-hidden="true">
+          <Avatar size={36} />
+        </a>
+      ) : null}
       <div className="post-byline">
-        <a href={href("/profile/")}>{site.name}</a>
+        {post.pinned ? <a href={href("/profile/")}>{site.name}</a> : null}
         <span>
           {isWelcome(post) ? (
             <>
@@ -123,6 +125,7 @@ export function PostHead({ post, onTag }: { post: Post; onTag?: (tag: string) =>
           ) : (
             <>
               <a
+                className="post-type"
                 href={href(`/?type=${post.kind}`)}
                 onClick={(e) => {
                   if (!onTag) return;

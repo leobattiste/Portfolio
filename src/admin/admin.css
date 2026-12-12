@@ -364,7 +364,7 @@ a.button {
 }
 .message {
   padding: 0.5rem 0 1.75rem;
-  max-width: 38rem;
+  max-width: none;
 }
 .message-body {
   white-space: pre-wrap;
@@ -439,9 +439,7 @@ a.button {
 }
 .ranked li span:first-child {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 @media (max-width: 47.99rem) {
@@ -541,16 +539,12 @@ a.button {
 }
 .post-row-text strong {
   font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
 }
 .post-row-text small {
   font-size: var(--text-body);
   color: var(--graphite);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
 }
 .post-row-end {
   display: flex;

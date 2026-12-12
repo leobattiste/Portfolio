@@ -96,7 +96,7 @@ export const kindLabel = {
   video: "Video",
 } as const;
 export const postTitle = (p: Post) =>
-  p.title || p.caption.split(/(?<=[.!?])\s/)[0].slice(0, 80) || kindLabel[p.kind];
+  p.title || p.caption.split(/(?<=[.!?])\s/)[0] || kindLabel[p.kind];
 
 export function getPage(path: string, content: Content = initial) {
   const post = content.posts.find((p) => path === `/p/${p.slug}/`);

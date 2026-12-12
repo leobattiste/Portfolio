@@ -87,20 +87,15 @@ export function PostPage({ post }: { post: Post }) {
             ) : null}
           </section>
         ) : null}
-        {/* Like the feed card: hashtags, then the actions. Images and videos
-            keep Instagram's order: actions, then the description. */}
-        {life ? null : <Tags post={post} />}
-        {isWelcome(post) ? null : <Actions post={post} />}
         {life && post.caption ? <p className="post-lead post-caption-below">{post.caption}</p> : null}
-        {life ? <Tags post={post} /> : null}
         {post.html ? (
           <div className="prose post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
         ) : null}
-        {/* After a long read, the same actions again, so nobody scrolls back up. */}
-        {post.html ? (
-          <div className="post-actions-end">
-            <Actions post={post} />
-          </div>
+        {post.tags.length || !isWelcome(post) ? (
+          <footer className="post-actions-end">
+            <Tags post={post} />
+            {isWelcome(post) ? null : <Actions post={post} />}
+          </footer>
         ) : null}
       </article>
       {more.length ? (
