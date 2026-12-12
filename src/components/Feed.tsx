@@ -430,6 +430,7 @@ export function PostCard({
   return (
     <article
       className={`post post-${post.kind}`}
+      data-feed-post={post.slug}
       onClick={openFromCard}
       style={{ "--vt-card": `card-${post.slug}` } as CSSProperties}
     >
@@ -690,16 +691,94 @@ function Toolbar({
   );
 }
 
+type FeedPosition = { search: string; y: number; slug?: string; top?: number };
+const feedPositionKey = "leo-feed-position";
+
 export function Feed() {
-  const { posts } = useContent();
+  const { posts, settled } = useContent();
   const [view, setView] = useState<View>(everything);
   const list = useRef<HTMLDivElement>(null);
+  const restore = useRef<(FeedPosition & { view: View; applied?: number }) | null>(null);
   useEffect(() => {
     const sync = () => setView(readView());
+    // The tab bar uses ordinary page links. Remember the last feed in this
+    // browser tab, without overriding explicit filter links or native Back.
+    let feedSearch = location.search;
+    try {
+      const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+      const internal = !!document.referrer && new URL(document.referrer).origin === location.origin;
+      const saved = JSON.parse(sessionStorage.getItem(feedPositionKey) || "null") as FeedPosition | null;
+      if (saved && typeof saved.search === "string" && Number.isFinite(saved.y) &&
+          saved.y >= 0 && internal && navigation?.type !== "back_forward" && !location.hash) {
+        if (!location.search && saved.search && navigation?.type !== "reload") {
+          const url = new URL(location.href);
+          url.search = saved.search;
+          history.replaceState(history.state, "", url);
+        }
+        if (saved.search === location.search) restore.current = { ...saved, view: readView() };
+      }
+      feedSearch = location.search;
+    } catch { /* Storage can be disabled. Normal navigation still works. */ }
     sync();
-    window.addEventListener("popstate", sync);
-    return () => window.removeEventListener("popstate", sync);
+    const remember = () => {
+      try {
+        // An open desktop post changes the URL but leaves the feed underneath.
+        if (!history.state?.overlay) feedSearch = location.search;
+        const cards = Array.from(list.current?.querySelectorAll<HTMLElement>("[data-feed-post]") || []);
+        const visible = cards.map((card) => ({ card, rect: card.getBoundingClientRect() }))
+          .filter(({ rect }) => rect.bottom > 0 && rect.top < window.innerHeight)
+          .sort((a, b) => Math.abs(a.rect.top) - Math.abs(b.rect.top))[0];
+        const position: FeedPosition = { search: feedSearch, y: window.scrollY };
+        if (visible) {
+          position.slug = visible.card.dataset.feedPost;
+          position.top = visible.rect.top;
+        }
+        sessionStorage.setItem(feedPositionKey, JSON.stringify(position));
+      } catch { /* Ignore unavailable storage. */ }
+    };
+    const syncHistory = () => {
+      if (!history.state?.overlay) {
+        feedSearch = location.search;
+        sync();
+      }
+    };
+    const cancelRestore = () => { restore.current = null; };
+    window.addEventListener("popstate", syncHistory);
+    window.addEventListener("pagehide", remember);
+    window.addEventListener("pointerdown", cancelRestore, { passive: true });
+    window.addEventListener("wheel", cancelRestore, { passive: true });
+    window.addEventListener("touchstart", cancelRestore, { passive: true });
+    window.addEventListener("keydown", cancelRestore);
+    return () => {
+      window.removeEventListener("popstate", syncHistory);
+      window.removeEventListener("pagehide", remember);
+      window.removeEventListener("pointerdown", cancelRestore);
+      window.removeEventListener("wheel", cancelRestore);
+      window.removeEventListener("touchstart", cancelRestore);
+      window.removeEventListener("keydown", cancelRestore);
+    };
   }, []);
+  useEffect(() => {
+    const saved = restore.current;
+    if (!saved || saved.view.kind !== view.kind || saved.view.tag !== view.tag || saved.view.order !== view.order) return;
+    // Restore against the rendered cards, then correct once if live content
+    // changes their positions. Never pull the user back after they scroll.
+    const frame = requestAnimationFrame(() => {
+      if (restore.current !== saved) return;
+      if (saved.applied !== undefined && Math.abs(window.scrollY - saved.applied) > 8) {
+        restore.current = null;
+        return;
+      }
+      const card = Array.from(list.current?.querySelectorAll<HTMLElement>("[data-feed-post]") || [])
+        .find((item) => item.dataset.feedPost === saved.slug);
+      const top = saved.y === 0 ? 0 : card && typeof saved.top === "number"
+        ? window.scrollY + card.getBoundingClientRect().top - saved.top : saved.y;
+      window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+      saved.applied = window.scrollY;
+      if (settled) restore.current = null;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [view, posts, settled]);
   // Cards glide to their new places when the filter or order changes.
   function update(next: View) {
     animate(() => setView(next), "reorder");
