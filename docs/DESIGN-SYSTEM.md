@@ -17,7 +17,7 @@ Marigold is the only accent: the ring around the profile picture, the underline 
 
 Posts sit on `--card` (`#ffffff` / `#1a1b1f`) with a `--card-line` hairline.
 
-Body text, captions, dates, labels, links, placeholders and text statuses all use the existing site foreground: ink on light surfaces and the site’s off-white on dark surfaces. Secondary text uses the same foreground without grey or transparency. Hashtags are the requested exception: their text matches `--card-line` in each theme. Solid inverse controls use the existing paper color for contrast; yellow accents retain the existing dark ink. The album-detail overlay uses its existing off-white for every text level on its always-dark background.
+Body text, captions, dates, labels, links, placeholders and text statuses all use the existing site foreground: ink on light surfaces and the site’s off-white on dark surfaces. Secondary text uses the same foreground without grey or transparency. Hashtags use `--hashtag`: 80% card-border color mixed with 20% theme foreground, for a subtle increase in visibility in each theme. Solid inverse controls use the existing paper color for contrast; yellow accents retain the existing dark ink. The album-detail overlay uses its existing off-white for every text level on its always-dark background.
 
 ## Type
 

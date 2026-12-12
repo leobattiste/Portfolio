@@ -4,6 +4,7 @@
   --gutter: 20px;
   --card: #ffffff;
   --card-line: var(--mist);
+  --hashtag: color-mix(in srgb, var(--card-line) 80%, var(--ink) 20%);
   --glass-bg: rgb(255 255 255 / 0.85);
   --glass-rim: rgb(255 255 255 / 0.85);
   --glass-line: rgb(23 24 28 / 0.08);
@@ -597,10 +598,10 @@
   display: inline-block;
   padding-block: 0.4rem;
   margin-block: -0.4rem;
-  color: var(--card-line);
+  color: var(--hashtag);
 }
 .tags a:hover {
-  color: var(--card-line);
+  color: var(--hashtag);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
