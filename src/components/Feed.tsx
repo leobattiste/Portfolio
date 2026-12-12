@@ -440,12 +440,12 @@ export function PostCard({
           <h2>{post.title}</h2>
         </a>
       ) : null}
+      <Media post={post} onDoubleTap={post.kind === "video" ? like : undefined} eager={eager} />
       {preview.text ? (
         <p className={`post-caption${preview.excerpt ? " post-excerpt" : ""}`}>
           {preview.text}{preview.excerpt ? "…" : null}
         </p>
       ) : null}
-      <Media post={post} onDoubleTap={post.kind === "video" ? like : undefined} eager={eager} />
       <Tags post={post} onTag={onTag} />
       {isWelcome(post) ? null : <Actions post={post} open={open} />}
     </article>
