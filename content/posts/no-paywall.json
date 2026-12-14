@@ -1,0 +1,32 @@
+{
+  "slug": "no-paywall",
+  "kind": "work",
+  "title": "No Paywall",
+  "caption": "A calmer way to read. Paste an article link to find publicly accessible text, discover authorized reading options, and settle into a distraction-free reader.",
+  "html": "<p>No Paywall brings public article discovery and a clean reading experience together. Paste a link to extract accessible article text, or find publisher, library, and open-access research options when a full public version is unavailable.</p><p>Reading themes, adjustable typography, browser audio, bookmarks, and history let you make the space your own. No account required.</p>",
+  "media": [
+    {
+      "src": "no-paywall-cover.png",
+      "alt": "No Paywall article reader with a URL lookup, warm paper tones, and distraction-free reading controls",
+      "width": 1440,
+      "height": 1100
+    }
+  ],
+  "tags": [
+    "productdesign",
+    "development",
+    "reading"
+  ],
+  "details": {
+    "link": "/no-paywall",
+    "liveUrl": "https://www.leobattiste.com/no-paywall",
+    "sourceUrl": "https://github.com/leobattiste/Portfolio/tree/main/apps/no-paywall",
+    "role": "Product design and development",
+    "platform": "Web",
+    "status": "Live"
+  },
+  "pinned": false,
+  "featured": false,
+  "published": true,
+  "date": "2026-12-14"
+}

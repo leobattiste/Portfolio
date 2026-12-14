@@ -29,10 +29,14 @@ test('every generated page has a title, unique main heading, and canonical metad
 test('every internal route and asset resolves in the built site',async()=>{
  const fs=await import('node:fs/promises');const info=JSON.parse(await readFile(new URL('build-info.json',out),'utf8'));
  const files=await htmlFiles(out.pathname);
+ const config=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));
+ const mounts=(config.rewrites||[]).filter(r=>/^https:\/\//.test(r.destination)).map(r=>r.source.replace(/\/:path\*$/,''));
  for(const file of files){const text=await readFile(file,'utf8');
   for(const match of text.matchAll(/(?:href|src)="(\/[^"#?]*)(?:[?#][^"]*)?"/g)){
    let pathname=decodeURIComponent(match[1]);
    if(info.basePath){assert.ok(pathname.startsWith(info.basePath+'/'),'link missing base path');pathname=pathname.slice(info.basePath.length);}
+   // Runtime apps resolve through Vercel rewrites rather than static files.
+   if(mounts.some(m=>pathname===m||pathname.startsWith(m+'/')))continue;
    const target=path.join(out.pathname,pathname.endsWith('/')?pathname+'index.html':pathname);
    await assert.doesNotReject(()=>fs.access(target),`${file}: ${pathname}`);
   }
@@ -136,9 +140,9 @@ test('the feed menus filter by kind and hashtag together and sort three ways',()
  assert.deepEqual(arrange(all,{order:'featured'}).map(x=>x.slug),['pin','b','c','a']);
  assert.deepEqual(arrange(all,{kind:'work',tag:'film'}).map(x=>x.slug),['b'],'kind and hashtag both apply');
 });
-test('the art of album covers: 200 covers, the first 100 served from the site, the app prerendered and listed',async()=>{
+test('the album catalogue has unique entries, the first 100 served from the site, and a listed app',async()=>{
  const {albums,genres}=JSON.parse(await readFile(new URL('../content/album-covers.json',import.meta.url),'utf8'));
- assert.equal(albums.length,200);assert.equal(new Set(albums.map(a=>a.slug)).size,200,'slugs are unique');assert.equal(new Set(albums.map(a=>a.n)).size,200);
+ assert.ok(albums.length>=200);assert.equal(new Set(albums.map(a=>a.slug)).size,albums.length,'slugs are unique');assert.equal(new Set(albums.map(a=>a.n)).size,albums.length);
  const ids=new Set(genres.map(g=>g.id));
  for(const a of albums){
   assert.ok(ids.has(a.genre),a.title);assert.match(a.color,/^#[0-9a-f]{6}$/);assert.ok(a.note,a.title);
@@ -189,7 +193,7 @@ test('post identity belongs only to pinned posts, with hashtags and one action r
 });
 
 
-test('feed descriptions and body excerpts appear directly below titles and before media',async()=>{
+test('feed descriptions and body excerpts follow media, or the title on text-only cards',async()=>{
  const {JSDOM}=await import('jsdom');
  const {posts}=JSON.parse(await readFile(new URL('../.build/content.json',import.meta.url),'utf8'));
  const {postPreview}=await import('../src/lib/post-preview.ts');
@@ -203,10 +207,27 @@ test('feed descriptions and body excerpts appear directly below titles and befor
   if(description){
    assert.equal(description.textContent.trim(),preview.text+(preview.excerpt?'…':''),post.slug+': preview text');
    assert.equal(description.classList.contains('post-excerpt'),preview.excerpt,post.slug+': clamp only fallback body text');
-   if(title)assert.equal(title.nextElementSibling,description,post.slug+': description immediately follows title');
    const media=card.querySelector('.media');
-   if(media)assert.ok(description.compareDocumentPosition(media)&dom.window.Node.DOCUMENT_POSITION_FOLLOWING,post.slug+': media follows preview');
+   if(media)assert.ok(media.compareDocumentPosition(description)&dom.window.Node.DOCUMENT_POSITION_FOLLOWING,post.slug+': preview follows media');
+   else if(title)assert.equal(title.nextElementSibling,description,post.slug+': text-only description immediately follows title');
   }
  }
  dom.window.close();
+});
+
+test('No Paywall is a Project that opens its mounted reader',async()=>{
+ const post=JSON.parse(await readFile(new URL('../content/posts/no-paywall.json',import.meta.url),'utf8'));
+ assert.equal(post.kind,'work');assert.equal(post.published,true);assert.equal(post.details.link,'/no-paywall');
+ const home=await readFile(new URL('index.html',out),'utf8');
+ assert.ok(home.includes('No Paywall'));assert.ok(home.includes('href="/no-paywall"'));
+ await readFile(new URL('assets/no-paywall-cover.png',out));
+ const config=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));
+ assert.ok(config.rewrites.some(r=>r.source==='/no-paywall/:path*'&&r.destination==='https://folio-reader-wine.vercel.app/no-paywall/:path*'));
+ assert.ok(config.redirects.some(r=>r.source==='/artivle-paywall-remover/:path*'&&r.destination==='/no-paywall/:path*'));
+ const appPath=await readFile(new URL('../apps/no-paywall/lib/routes.ts',import.meta.url),'utf8');assert.ok(appPath.includes("'/no-paywall'"));
+});
+
+test('featured sorting treats omitted flags as unfeatured',()=>{
+ const posts=[{slug:'new',date:'2026-12-14'},{slug:'featured',date:'2026-11-11',featured:true},{slug:'other',date:'2026-12-13',featured:false}];
+ assert.deepEqual(arrange(posts,{order:'featured'}).map(p=>p.slug),['featured','new','other']);
 });

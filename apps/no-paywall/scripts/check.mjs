@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+const origin=process.env.BASE_URL || 'http://localhost:3000';
+const appUrl=origin.replace(/\/$/,'')+'/no-paywall';
+const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+const page=await browser.newPage({viewport:{width:1440,height:1100}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(appUrl);await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:'/workspace/folio-desktop.png',fullPage:true});
+await page.getByRole('button',{name:'Just looking? Try an example'}).click();await page.getByRole('heading',{name:'The quiet art of paying attention'}).waitFor();
+await page.getByRole('button',{name:'Save article',exact:true}).click();await page.getByRole('button',{name:'Reading settings'}).click();await page.getByLabel('Reading theme').selectOption('sepia');await page.getByRole('button',{name:'Increase font size'}).click();
+assert.equal(await page.locator('html').getAttribute('data-theme'),'sepia');
+await page.getByRole('button',{name:'Back to your space'}).click();await page.getByRole('button',{name:/Reading list/}).click();assert.equal(await page.locator('.story-card').count(),1);
+await page.reload();await page.getByRole('button',{name:/Reading list/}).click();assert.equal(await page.locator('.story-card').count(),1);
+await page.getByRole('button',{name:'Discover',exact:true}).click();await page.getByLabel('Article URL').fill('http://127.0.0.1');await page.getByRole('button',{name:'Find article',exact:true}).click();await page.locator('.error').waitFor();assert.match(await page.locator('.error').textContent(),/public/);
+await page.getByLabel('Article URL').fill('https://www.paulgraham.com/greatwork.html');await page.getByRole('button',{name:'Find article',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.reader h1')||document.querySelector('.access-options')||document.querySelector('.error'),null,{timeout:60000});console.log('Live lookup result:',await page.locator('.reader h1,.access-options h2,.error').textContent());
+await page.setViewportSize({width:390,height:844});await page.goto(appUrl);await page.screenshot({path:'/workspace/folio-mobile.png',fullPage:true});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+assert.deepEqual(errors,[]);console.log('PASS: reader, bookmarks persistence, themes, typography, private URL rejection, live lookup, mobile layout; no runtime errors.');await browser.close();

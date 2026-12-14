@@ -209,7 +209,7 @@ export function arrange(posts, { kind = "", tag = "", order = "newest" } = {}) {
     order === "oldest"
       ? (a, b) => -newest(a, b)
       : order === "featured"
-        ? (a, b) => Number(b.featured) - Number(a.featured) || newest(a, b)
+        ? (a, b) => Number(!!b.featured) - Number(!!a.featured) || newest(a, b)
         : newest,
   );
   return [...pinned, ...rest];

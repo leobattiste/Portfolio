@@ -6,6 +6,11 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "redirects": [
     {
+      "source": "/artivle-paywall-remover/:path*",
+      "destination": "/no-paywall/:path*",
+      "permanent": true
+    },
+    {
       "source": "/studio",
       "destination": "/?tag=work",
       "permanent": true
@@ -124,6 +129,12 @@
       "source": "/dm/",
       "destination": "/contact/",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/no-paywall/:path*",
+      "destination": "https://folio-reader-wine.vercel.app/no-paywall/:path*"
     }
   ]
 }

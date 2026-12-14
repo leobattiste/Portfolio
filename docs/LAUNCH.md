@@ -34,3 +34,7 @@ www.leobattiste.com is connected in Vercel and is the site's `origin` in `conten
 `pnpm run check` builds the site from the files in `content/`, type-checks it, and runs the tests: the feed filter, likes, the contact flow, redirects, draft exclusion, metadata, unique headings and IDs, image alt text, and that every internal link and asset in the built site resolves. `python3 scripts/check-built.py` then parses every built page and the sitemap.
 
 Browser QA requires the managed preview/browser tools. If those are unavailable, desktop/mobile visual checks and screen-reader behavior remain unverified; static validation is not a substitute.
+
+## No Paywall project
+
+The article reader is in `apps/no-paywall/` and opens at `/no-paywall`. Its own Vercel project (`folio-reader`) builds that directory with Next.js on Node.js 24; the portfolio remains a Vite site. Root `vercel.json` proxies the path and its API/assets to the reader, and redirects the former `/artivle-paywall-remover` address. The portfolio project entry is `content/posts/no-paywall.json` (`kind: work`), with matching live content in Supabase. See the app's README for development and verification.

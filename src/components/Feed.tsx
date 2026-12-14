@@ -56,7 +56,9 @@ export const kindIcon = {
   video: Video01Icon,
 };
 const openLabel = (p: Post) =>
-  p.kind === "work"
+  p.details.link
+    ? "Open project"
+    : p.kind === "work"
     ? "Read case study"
     : p.kind === "journal"
       ? "Read the entry"
