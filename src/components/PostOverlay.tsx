@@ -19,7 +19,7 @@ export function PostOverlay() {
   const feedTitle = useRef("");
 
   useEffect(() => {
-    const known = (s: string | null) => !!s && posts.some((p) => p.slug === s);
+    const known = (s: string | null) => !!s && posts.some((p) => p.slug === s && !p.details?.link);
     const open = (s: string) => {
       if (!matchMedia(DESK).matches || !known(s)) return false;
       opener.current = document.activeElement;

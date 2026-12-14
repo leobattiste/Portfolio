@@ -97,6 +97,14 @@ test("Feed filters, likes and the contact page work together", async () => {
   try {
     await render("/");
     assert.deepEqual(hydrationErrors, [], "static HTML hydrates without mismatches");
+    // Linked projects launch their tools instead of opening a case-study overlay.
+    globalThis.matchMedia = () => ({ matches: true });
+    const launchTool = new win.CustomEvent("open-post", { detail: "no-paywall", cancelable: true });
+    await React.act(async () => { win.dispatchEvent(launchTool); });
+    assert.equal(launchTool.defaultPrevented, false, "the reader keeps normal navigation");
+    assert.equal(document.querySelector(".post-overlay"), null);
+    delete globalThis.matchMedia;
+
     const posts = () => [...document.querySelectorAll(".feed > article.post")];
     const menu = (label) => document.querySelector(`.menu-button[aria-label^="${label}:"]`);
     const option = (name) =>

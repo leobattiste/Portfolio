@@ -17,6 +17,7 @@ npm test
 npm run build
 npm start
 node scripts/check.mjs
+node scripts/check-portfolio.mjs
 ```
 
 The browser check uses Chromium at `/usr/bin/chromium`. Set `BASE_URL=https://www.leobattiste.com` to check the deployed app.
