@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 const origin=(process.env.BASE_URL||'https://www.leobattiste.com').replace(/\/$/,'');
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
 for(const viewport of [{width:1440,height:1100},{width:390,height:844}]){
- const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ // Keep cross-document animations out of the functional navigation check.
+ const page=await browser.newPage({viewport,reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(origin+'/?type=work');
  const card=page.locator('[data-feed-post="no-paywall"]');await card.waitFor({timeout:30000});
  assert.equal(await card.locator('a.post-title').getAttribute('href'),'/no-paywall');
